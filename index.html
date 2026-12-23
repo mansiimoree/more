@@ -171,6 +171,7 @@ p,li,dd{text-wrap:pretty}
 
 #space .op{position:relative}
 .man{position:absolute;left:0;top:0;z-index:3;padding:0;border:0;background:none;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;will-change:transform}
+.man::after{content:"";position:absolute;inset:-14px}
 .man:active{cursor:grabbing}
 .man img{display:block;width:100%;height:auto;pointer-events:none}
 
@@ -205,8 +206,9 @@ p,li,dd{text-wrap:pretty}
 .cans button{height:93%;width:auto;padding:0;border:0;background:none;touch-action:manipulation;margin-inline:-6px}
 .cans button:nth-child(2){height:100%;z-index:1}
 .cans img{display:block;height:100%;width:auto;max-width:none;transform-origin:50% 100%}
-.cans .shake img{animation:shake .5s ease-in-out}
-@keyframes shake{20%{transform:rotate(-3deg)}40%{transform:rotate(3deg)}60%{transform:rotate(-2deg)}80%{transform:rotate(1.5deg)}}
+.cans img{transition:transform .9s cubic-bezier(.2,.8,.2,1)}.cans.pre img{transform:translateY(34%)}.cans button:nth-child(2) img{transition-delay:.09s}.cans button:nth-child(3) img{transition-delay:.18s}
+.cans .shake img{animation:shake .75s ease-in-out}
+@keyframes shake{15%{transform:translateY(-3%) rotate(-5deg)}32%{transform:translateY(-4%) rotate(5deg)}49%{transform:translateY(-3%) rotate(-4deg)}66%{transform:translateY(-2%) rotate(3deg)}83%{transform:rotate(-1.5deg)}}
 
 /* 06 HALKA */
 #halka{--o:#0B3B28;--oi:#DCEADF;--b:#E6EDE8;--c:#143A2A}
@@ -216,15 +218,18 @@ p,li,dd{text-wrap:pretty}
 #journal{--o:#7ED3C8;--oi:#17302D;--b:#F2EEE6;--c:#1D2F2C}
 #journal .tt{font:italic 400 100px/.92 "Instrument Serif",serif;letter-spacing:-.02em}
 .box{position:relative;height:78%;aspect-ratio:930/1315;padding:0;border:0;background:none;perspective:1800px}
-.box>span{display:block;position:absolute;inset:0;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.3,.7,.2,1)}
-.box[aria-pressed=true]>span{transform:rotateY(180deg)}
+.box>span{display:block;position:absolute;inset:0;transform-style:preserve-3d;transform:rotateY(var(--ry,0deg));transition:transform 1s cubic-bezier(.3,.7,.2,1)}
 .box img{position:absolute;inset:0;width:100%;height:100%;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .box img+img{transform:rotateY(180deg)}
 
 /* ---------- each big project has its own composition ---------- */
-.act{position:absolute;right:16px;bottom:16px;z-index:2;min-height:46px;padding:0 20px;border:0;border-radius:99px;background:var(--o);color:var(--oi);font:600 15px/1 "Archivo",sans-serif}
-.act:hover{filter:brightness(1.12)}
-.cutout .act{background:none;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+.play{position:absolute;z-index:2;width:52px;height:52px;margin:-26px 0 0 -26px;padding:0;border:0;border-radius:50%;background:#F3E6D8;color:#17100C;display:grid;place-items:center;transition:transform .25s ease}
+.play.in{position:static;margin:0}
+.play:hover{transform:scale(1.07)}.play:active{transform:scale(.94)}
+.play i{width:0;height:0;margin-left:4px;border:9px solid transparent;border-left:15px solid currentColor;border-right:0}
+.play.on i{width:14px;height:16px;margin:0;border:solid currentColor;border-width:0 5px}
+.hit{cursor:pointer}
+.box{touch-action:pan-y;cursor:grab}.box.drag{cursor:grabbing}.box.drag>span{transition:none}
 .box{animation:bob 7s ease-in-out infinite alternate}@keyframes bob{from{transform:translateY(5px)}to{transform:translateY(-7px)}}
 .markp{display:grid;place-items:center;background:#17301B;min-height:0}
 .markp svg{width:auto;height:62%;max-width:70%;overflow:visible}
@@ -270,14 +275,13 @@ p,li,dd{text-wrap:pretty}
 .who{padding-bottom:clamp(56px,7vw,120px)}
 .say{font:560 clamp(34px,4.5vw,76px)/1.06 "Bodoni Moda",serif;letter-spacing:-.022em;text-wrap:balance}
 .can{margin-top:clamp(24px,2.6vw,42px);font:450 clamp(17px,1.35vw,21px)/1.5 "Archivo",sans-serif}
-.open2{display:inline-flex;align-items:center;min-height:50px;margin-top:clamp(22px,2.2vw,34px);padding:0 24px;border-radius:99px;background:var(--ink);color:var(--paper);font:600 16px/1 "Archivo",sans-serif;text-decoration:none}
+.now{margin-top:.5em;font-weight:650}
 .about>img{display:block;width:min(100%,500px);height:auto;justify-self:center;margin-bottom:-14px}
 
 @media (max-width:860px){
   .about{grid-template-columns:minmax(0,1fr);padding-top:64px;gap:0}.who{padding-bottom:40px}.about>img{width:78%}
-  .act{right:14px;bottom:14px}#space .act{bottom:auto;top:14px}
+  
   .markp{aspect-ratio:1/1.02}.markp svg{height:auto;width:56%}
-  .cutout{padding-bottom:62px}
   .op{display:block;height:auto}
   .tx{display:block;padding:26px var(--pad) 24px}
   .lb{margin-bottom:26px;font-size:14px}
@@ -292,7 +296,7 @@ p,li,dd{text-wrap:pretty}
   .see{width:100%;justify-content:space-between}
   .duo,.facts{grid-template-columns:minmax(0,1fr)}
   .facts{gap:18px}
-  .strip .pic{width:84vw}
+  .strip .pic{width:84vw}.arrows{display:none}
   .climb .nm{display:none}.climb .alt{font-size:56px}.climb circle.o{r:20px}
 }
 
@@ -428,7 +432,7 @@ dialog button{background:var(--paper);color:var(--ink)}
       <div class="ttl"><h2 class="tt" id="spaceT" aria-label="How to Be Human in Space"><span>How to be</span><span>human in</span><span>space</span></h2>
       <p class="line">A 76 page manual for doing ordinary things with no gravity.</p></div>
     </div>
-    <figure class="hero photo" data-fx="stars"><div class="hit"><img src="img/spa-01.webp" width="1399" height="1964" alt="The book on a plinth in front of Earth: black cover, orange title, an upside-down figure" style="object-position:50% 50%" draggable="false"></div><canvas class="amb" aria-hidden="true"></canvas><button class="act" type="button" data-on="Gravity on" data-off="Gravity off">Gravity off</button></figure>
+    <figure class="hero photo" data-fx="stars"><div class="hit"><img src="img/spa-01.webp" width="1399" height="1964" alt="The book on a plinth in front of Earth: black cover, orange title, an upside-down figure" style="object-position:50% 50%" draggable="false"></div><canvas class="amb" aria-hidden="true"></canvas></figure>
     <button class="man" id="man" type="button" aria-label="Astronaut. Drag to throw him"><img src="img/astro.webp" width="290" height="460" alt="" draggable="false"></button>
   </header>
   <figure class="proof pad" style="background:#F05A22"><img src="img/spa-spread.webp" width="2000" height="998" loading="lazy" alt="A spread from the book: tears don't fall, they grow into a blob"></figure>
@@ -446,7 +450,7 @@ dialog button{background:var(--paper);color:var(--ink)}
       <div class="ttl"><h2 class="tt"><span>pannacea</span></h2>
       <p class="line">Myself as a product: a raw mango cooler. Sour first, sweet after.</p></div>
     </div>
-    <figure class="hero photo" data-fx="fizz"><div class="hit"><img src="img/pan-photo.webp" width="1494" height="2000" alt="A hand holding the green Pannacea carton, with the tube, a glass of water and a cut raw mango" style="object-position:50% 42%" draggable="false"></div><canvas class="amb" aria-hidden="true"></canvas><button class="act" type="button">Drop one in</button></figure><div class="markp"><svg viewBox="380 0 790 850" role="img" aria-label="The Pannacea mark: a green raw mango drawn as a paisley, with a tablet at its centre and amber bubbles at its tip"><g data-k="1"><path d="M937 112C1010 158 1055 240 1055 345C1055 470 1030 556 986 640C928 752 829 830 702 830C541 830 416 702 416 545C416 371 550 247 738 247C776 247 822 250 870 232C922 212 948 170 937 112Z" fill="#6A9A1F"/></g><g data-k="2"><path d="M867.2 259.4C915.1 289.5 944.5 343.2 944.5 412.0C944.5 493.9 928.1 550.2 899.3 605.2C861.3 678.6 796.5 729.6 713.3 729.6C607.9 729.6 526.0 645.8 526.0 543.0C526.0 429.0 613.8 347.8 736.9 347.8C761.8 347.8 791.9 349.8 823.4 338.0C857.4 324.9 874.4 297.4 867.2 259.4Z" fill="none" stroke="#F7F3E3" stroke-width="12" stroke-linejoin="miter" stroke-miterlimit="8"/><circle cx="473.7" cy="506.0" r="15.500" fill="#F7F3E3"/><circle cx="509.8" cy="674.3" r="15.500" fill="#F7F3E3"/><circle cx="647.7" cy="772.3" r="15.500" fill="#F7F3E3"/><circle cx="813.2" cy="755.6" r="15.500" fill="#F7F3E3"/><circle cx="934.3" cy="637.8" r="15.500" fill="#F7F3E3"/><circle cx="995.9" cy="444.7" r="15.500" fill="#F7F3E3"/></g><g data-k="3"><circle cx="712" cy="548" r="86" fill="#F7F3E3"/><path d="M712 491V605" stroke="#6A9A1F" stroke-width="21" stroke-linecap="round"/></g><g class="fz"><circle cx="1037" cy="125" r="37" fill="#FFB81C"/><circle cx="1119" cy="49" r="19.500" fill="#FFB81C"/><circle cx="981" cy="38" r="9.500" fill="#FFB81C"/></g></svg></div>
+    <figure class="hero photo" data-fx="fizz"><div class="hit"><img src="img/pan-photo.webp" width="1494" height="2000" alt="A hand holding the green Pannacea carton, with the tube, a glass of water and a cut raw mango" style="object-position:50% 42%" draggable="false"></div><canvas class="amb" aria-hidden="true"></canvas></figure><div class="markp"><svg viewBox="380 0 790 850" role="img" aria-label="The Pannacea mark: a green raw mango drawn as a paisley, with a tablet at its centre and amber bubbles at its tip"><g data-k="1"><path d="M937 112C1010 158 1055 240 1055 345C1055 470 1030 556 986 640C928 752 829 830 702 830C541 830 416 702 416 545C416 371 550 247 738 247C776 247 822 250 870 232C922 212 948 170 937 112Z" fill="#6A9A1F"/></g><g data-k="2"><path d="M867.2 259.4C915.1 289.5 944.5 343.2 944.5 412.0C944.5 493.9 928.1 550.2 899.3 605.2C861.3 678.6 796.5 729.6 713.3 729.6C607.9 729.6 526.0 645.8 526.0 543.0C526.0 429.0 613.8 347.8 736.9 347.8C761.8 347.8 791.9 349.8 823.4 338.0C857.4 324.9 874.4 297.4 867.2 259.4Z" fill="none" stroke="#F7F3E3" stroke-width="12" stroke-linejoin="miter" stroke-miterlimit="8"/><circle cx="473.7" cy="506.0" r="15.500" fill="#F7F3E3"/><circle cx="509.8" cy="674.3" r="15.500" fill="#F7F3E3"/><circle cx="647.7" cy="772.3" r="15.500" fill="#F7F3E3"/><circle cx="813.2" cy="755.6" r="15.500" fill="#F7F3E3"/><circle cx="934.3" cy="637.8" r="15.500" fill="#F7F3E3"/><circle cx="995.9" cy="444.7" r="15.500" fill="#F7F3E3"/></g><g data-k="3"><circle cx="712" cy="548" r="86" fill="#F7F3E3"/><path d="M712 491V605" stroke="#6A9A1F" stroke-width="21" stroke-linecap="round"/></g><g class="fz"><circle cx="1037" cy="125" r="37" fill="#FFB81C"/><circle cx="1119" cy="49" r="19.500" fill="#FFB81C"/><circle cx="981" cy="38" r="9.500" fill="#FFB81C"/></g></svg></div>
   </header>
   
   <div class="cta"><button class="see" type="button" aria-expanded="false" aria-controls="pannacea-more"><span>See the project</span><i aria-hidden="true"></i></button></div>
@@ -463,12 +467,12 @@ dialog button{background:var(--paper);color:var(--ink)}
       <div class="ttl"><h2 class="tt"><span>Unplugged</span><span>Altitude</span></h2>
       <p class="line">A tourism campaign for Nagaland, built on its music.</p></div>
     </div>
-    <figure class="hero photo" data-fx="wave"><div class="hit"><picture><source media="(min-width:861px)" srcset="img/unp-hero.webp"><img src="img/unp-01.webp" width="1399" height="1964" alt="The Unplugged Altitude record: a Naga musician on the sleeve beside an orange vinyl" style="object-position:50% 60%" draggable="false"></picture></div><canvas class="amb" aria-hidden="true"></canvas><button class="act" type="button">Play the climb</button></figure>
+    <figure class="hero photo" data-fx="wave"><div class="hit"><picture><source media="(min-width:861px)" srcset="img/unp-hero.webp"><img src="img/unp-01.webp" width="1399" height="1964" alt="The Unplugged Altitude record: a Naga musician on the sleeve beside an orange vinyl" style="object-position:50% 60%" draggable="false"></picture></div><canvas class="amb" aria-hidden="true"></canvas></figure>
   </header>
   <figure class="proof full" style="background:#1A1512"><img src="img/unp-map.webp" width="2000" height="1027" loading="lazy" alt="The SoundMap on a laptop and phone: every pin streams the track recorded there"></figure>
   <div class="cta"><button class="see" type="button" aria-expanded="false" aria-controls="unplugged-more"><span>See the project</span><i aria-hidden="true"></i></button></div>
   <div class="fold" id="unplugged-more" inert><div class="foldin"><div class="wrap">
-    <dl class="facts"><div><dt>Hear</dt><dd>A real record, sent to 300 music cafés, record stores and creators.</dd></div><div><dt>Trace</dt><dd>A billboard that plays, the SoundMap, and a guessing game in Stories.</dd></div><div><dt>Experience</dt><dd>The trip itself, ending at a live session in Pfutsero.</dd></div></dl><div class="striphead"><h3>Every song has an address</h3><button class="btn" id="climbBtn" type="button">Play the climb</button></div><div class="climbwrap"><svg class="climb" id="climb" viewBox="0 0 1200 560" role="group" aria-label="Five recording stops: After Dark, Dimapur, 145 metres; Log Drum, Mon, 655 metres; Harvest Song, Mokokchung, 1,325 metres; First Chord, Kohima, 1,444 metres; The Tati Drone, Pfutsero, 2,133 metres"></svg></div><div class="duo"><button class="pic"><img src="img/unp-04.webp" width="2400" height="1350" loading="lazy" alt="The record: a vinyl gatefold with the musician on the front"></button><button class="pic"><img src="img/unp-06.webp" width="2400" height="1350" loading="lazy" alt="A billboard that plays track 05, then reveals Pfutsero"></button></div><div class="duo"><button class="pic"><img src="img/unp-07.webp" width="2400" height="1350" loading="lazy" alt="A guessing game in three Instagram Stories"></button><button class="pic"><img src="img/unp-10.webp" width="2400" height="1350" loading="lazy" alt="Three campaign routes, with sound as navigation chosen"></button></div><p class="more"><span class="cap">Media are mockups. The notes are made by this page, not taken from the album.</span><span class="lks"><a href="https://claude.ai/artifact/P1fZEbzhiFFQzFUjE8bGiz" target="_blank" rel="noopener">Read the full campaign</a></span></p>
+    <dl class="facts"><div><dt>Hear</dt><dd>A real record, sent to 300 music cafés, record stores and creators.</dd></div><div><dt>Trace</dt><dd>A billboard that plays, the SoundMap, and a guessing game in Stories.</dd></div><div><dt>Experience</dt><dd>The trip itself, ending at a live session in Pfutsero.</dd></div></dl><div class="striphead"><h3>Every song has an address</h3><button class="play in" id="climbBtn" type="button" aria-label="Play the climb, five notes"><i></i></button></div><div class="climbwrap"><svg class="climb" id="climb" viewBox="0 0 1200 560" role="group" aria-label="Five recording stops: After Dark, Dimapur, 145 metres; Log Drum, Mon, 655 metres; Harvest Song, Mokokchung, 1,325 metres; First Chord, Kohima, 1,444 metres; The Tati Drone, Pfutsero, 2,133 metres"></svg></div><div class="duo"><button class="pic"><img src="img/unp-04.webp" width="2400" height="1350" loading="lazy" alt="The record: a vinyl gatefold with the musician on the front"></button><button class="pic"><img src="img/unp-06.webp" width="2400" height="1350" loading="lazy" alt="A billboard that plays track 05, then reveals Pfutsero"></button></div><div class="duo"><button class="pic"><img src="img/unp-07.webp" width="2400" height="1350" loading="lazy" alt="A guessing game in three Instagram Stories"></button><button class="pic"><img src="img/unp-10.webp" width="2400" height="1350" loading="lazy" alt="Three campaign routes, with sound as navigation chosen"></button></div><p class="more"><span class="cap">Media are mockups. The notes are made by this page, not taken from the album.</span><span class="lks"><a href="https://claude.ai/artifact/P1fZEbzhiFFQzFUjE8bGiz" target="_blank" rel="noopener">Read the full campaign</a></span></p>
     <button class="shut" type="button">Close</button>
   </div></div></div>
 </section>
@@ -480,7 +484,7 @@ dialog button{background:var(--paper);color:var(--ink)}
       <div class="ttl"><h2 class="tt"><span>Gh<em>oo<svg viewBox="0 0 120 90" aria-hidden="true"><circle cx="8" cy="82" r="3.6"/><circle cx="28" cy="64" r="6.2"/><circle cx="61" cy="43" r="9"/><circle cx="105" cy="15" r="13"/></svg></em>nt</span></h2>
       <p class="line">Sparkling chai for the 4 pm slump.</p></div>
     </div>
-    <figure class="hero cutout" data-fx="bubbles"><canvas class="amb" aria-hidden="true"></canvas><div class="cans" id="cans"><button type="button" aria-label="Shake the elaichi nimbu can"><img src="img/can1.webp" width="750" height="1900" alt="Ghoont can, elaichi nimbu"></button><button type="button" aria-label="Shake the masala kadak can"><img src="img/can2.webp" width="805" height="2040" alt="Ghoont can, masala kadak"></button><button type="button" aria-label="Shake the adrak tulsi can"><img src="img/can3.webp" width="750" height="1900" alt="Ghoont can, adrak tulsi"></button></div><button class="act" type="button">Shake</button></figure>
+    <figure class="hero cutout" data-fx="bubbles"><canvas class="amb" aria-hidden="true"></canvas><div class="cans" id="cans"><button type="button" aria-label="Shake the elaichi nimbu can"><img src="img/can1.webp" width="750" height="1900" alt="Ghoont can, elaichi nimbu"></button><button type="button" aria-label="Shake the masala kadak can"><img src="img/can2.webp" width="805" height="2040" alt="Ghoont can, masala kadak"></button><button type="button" aria-label="Shake the adrak tulsi can"><img src="img/can3.webp" width="750" height="1900" alt="Ghoont can, adrak tulsi"></button></div></figure>
   </header>
   
   <div class="cta"><button class="see" type="button" aria-expanded="false" aria-controls="ghoont-more"><span>See the project</span><i aria-hidden="true"></i></button></div>
@@ -497,7 +501,7 @@ dialog button{background:var(--paper);color:var(--ink)}
       <div class="ttl"><h2 class="tt"><span>Halka</span></h2>
       <p class="line">Light, refillable gel skincare for humid coastal cities.</p></div>
     </div>
-    <figure class="hero photo" data-fx="fog"><div class="hit"><img src="img/halka-garden.webp" width="1200" height="1501" alt="Halka bottle, dropper, jar and tube on a stone ledge in front of leaves" style="object-position:50% 70%" draggable="false"></div><canvas class="amb" aria-hidden="true"></canvas><button class="act" type="button">Fog the glass</button></figure>
+    <figure class="hero photo" data-fx="fog"><div class="hit"><img src="img/halka-garden.webp" width="1200" height="1501" alt="Halka bottle, dropper, jar and tube on a stone ledge in front of leaves" style="object-position:50% 70%" draggable="false"></div><canvas class="amb" aria-hidden="true"></canvas></figure>
   </header>
   
   <div class="cta"><button class="see" type="button" aria-expanded="false" aria-controls="halka-more"><span>See the project</span><i aria-hidden="true"></i></button></div>
@@ -514,12 +518,12 @@ dialog button{background:var(--paper);color:var(--ink)}
       <div class="ttl"><h2 class="tt"><span>The Vintage</span><span>Chapter</span></h2>
       <p class="line">A craft and journaling box for Unwynd.</p></div>
     </div>
-    <figure class="hero cutout" data-fx="none"><canvas class="amb" aria-hidden="true"></canvas><button class="box" id="box" type="button" aria-pressed="false" aria-label="Turn the box around"><span><img src="img/box-front.webp" width="930" height="1315" alt="Front of the box, The Vintage Chapter"><img src="img/box-back.webp" width="930" height="1315" alt="Back of the box"></span></button><button class="act" type="button">Turn it around</button></figure>
+    <figure class="hero cutout" data-fx="none"><canvas class="amb" aria-hidden="true"></canvas><button class="box" id="box" type="button" aria-label="The Vintage Chapter box. Drag or tap to turn it"><span><img src="img/box-front.webp" width="930" height="1315" alt="Front of the box, The Vintage Chapter"><img src="img/box-back.webp" width="930" height="1315" alt="Back of the box"></span></button></figure>
   </header>
   
   <div class="cta"><button class="see" type="button" aria-expanded="false" aria-controls="journal-more"><span>See the project</span><i aria-hidden="true"></i></button></div>
   <div class="fold" id="journal-more" inert><div class="foldin"><div class="wrap">
-    <dl class="facts"><div><dt>The brief</dt><dd>A vintage theme and a list of contents. Everything else is my work.</dd></div><div><dt>Inside</dt><dd>A 156 page journal, 200+ stickers, 10 papers and 2 washi tapes.</dd></div><div><dt>On sale</dt><dd>Hamleys, Amazon, Unwynd and Blinkit.</dd></div></dl><div class="duo"><button class="pic"><img src="img/journal-items.webp" width="1400" height="1400" loading="lazy" alt="Everything in the box laid out and labelled"></button><button class="pic"><img src="img/journal-front.webp" width="1200" height="1622" loading="lazy" alt="The Vintage Chapter box, front"></button></div><p class="more"><span class="lks"><a href="https://www.amazon.in/dp/B0FZJRG9FJ" target="_blank" rel="noopener">See it on Amazon</a></span></p>
+    <dl class="facts"><div><dt>The brief</dt><dd>A vintage theme and a list of contents. Everything else is my work.</dd></div><div><dt>Inside</dt><dd>A 156 page journal, 200+ stickers, 10 papers and 2 washi tapes.</dd></div><div><dt>On sale</dt><dd>Hamleys, Amazon, Unwynd and Blinkit.</dd></div></dl><div class="duo"><button class="pic"><img src="img/journal-items.webp" width="1400" height="1400" loading="lazy" alt="Everything in the box laid out and labelled"></button><button class="pic"><img src="img/box-back.webp" width="930" height="1315" loading="lazy" alt="Back of the box"></button></div><p class="more"><span class="lks"><a href="https://www.amazon.in/dp/B0FZJRG9FJ" target="_blank" rel="noopener">See it on Amazon</a></span></p>
     <button class="shut" type="button">Close</button>
   </div></div></div>
 </section>
@@ -528,7 +532,7 @@ dialog button{background:var(--paper);color:var(--ink)}
 <section class="about" id="about">
   <div class="who"><p class="say">I start with one idea from everyday life and test it until it can carry a name, a pack and a launch.</p>
   <p class="can">Branding, packaging, editorial and advertising.<br>Illustrator, Photoshop, Figma, Canva and AI tools.</p>
-  <a class="open2" href="#fin">Open to internships</a></div>
+  <p class="can now">Open to internships.</p></div>
   <img src="img/me-cut.webp" width="762" height="1200" loading="lazy" alt="Mansi, chin in her hands">
 </section>
 
@@ -583,18 +587,19 @@ $('#word').addEventListener('input',e=>{const v=e.target.value.trim();if(v)eng.t
 /* ---------- See the project: details unfold in place ---------- */
 $$('.see').forEach(b=>{const f=document.getElementById(b.getAttribute('aria-controls')),lab=b.querySelector('span');
   const set=o=>{b.setAttribute('aria-expanded',o);f.classList.toggle('unfolded',o);f.inert=!o;lab.textContent=o?'Close the project':'See the project'};
-  b.onclick=()=>set(b.getAttribute('aria-expanded')!=='true');
+  b.onclick=()=>{const o=b.getAttribute('aria-expanded')!=='true';set(o);if(o)scrollTo({top:b.getBoundingClientRect().top+scrollY-16,behavior:calm?'auto':'smooth'})};
   f.querySelector('.shut').onclick=()=>{b.scrollIntoView({block:'center',behavior:calm?'auto':'smooth'});set(false);b.focus({preventScroll:true})}});
 
 /* ---------- SPACE: gravity off ---------- */
 const sT=$('#spaceT');
 sT.querySelectorAll('span').forEach(l=>{l.innerHTML=l.textContent.split(' ').map(w=>`<b style="white-space:nowrap;font:inherit">${[...w].map(c=>`<i aria-hidden="true">${c}</i>`).join('')}</b>`).join(' ')});
-const G=[...sT.querySelectorAll('i')].map(el=>({el,y:0,r:0,ty:0,tr:0,p:rnd(0,7)}));let zeroG=false,gOn=0,gt=0,amp=3;
-function gStep(){gt+=.016;let live=zeroG;G.forEach(g=>{const ty=zeroG?g.ty+Math.sin(gt+g.p)*amp:0,tr=zeroG?g.tr+Math.sin(gt*.7+g.p)*2:0;
-    g.y+=(ty-g.y)*.05;g.r+=(tr-g.r)*.05;if(Math.abs(g.y)+Math.abs(g.r)>.1)live=true;
-    g.el.style.transform=live?`translateY(${g.y.toFixed(1)}px) rotate(${g.r.toFixed(1)}deg)`:''});
-  gOn=live?requestAnimationFrame(gStep):0}
-function gravity(){zeroG=!zeroG;if(zeroG){const e=parseFloat(sT.style.fontSize)/100;amp=e*2.4;G.forEach(g=>{g.ty=rnd(-6,3)*e;g.tr=rnd(-3.5,3.5)})};if(!gOn&&!calm)gOn=requestAnimationFrame(gStep)}
+const G=[...sT.querySelectorAll('i')].map(el=>({el,x:0,y:0,r:0,vx:0,vy:0,vr:0,cx:0,cy:0,w:0}));
+function bump(X,Y,R,vx,vy){G.forEach(g=>{const dx=g.cx+g.x-X,dy=g.cy+g.y-Y,d=Math.hypot(dx,dy)||1,q=R+g.w*.5;if(d<q){const f=(1-d/q);
+  const S=g.w/60;g.vx+=(dx/d*.34*S+vx*.045)*f;g.vy+=(dy/d*.34*S+vy*.045)*f;g.vr+=(dx/d*.2+vx*.02)*f}})}
+function stepLetters(){const m=G[0].w*.42;G.forEach(g=>{if(!(g.vx||g.vy||g.vr||g.x||g.y||g.r))return;
+  g.vx=(g.vx-g.x*.0035)*.965;g.vy=(g.vy-g.y*.0035)*.965;g.vr=(g.vr-g.r*.0035)*.965;g.x=clamp(g.x+g.vx,-m,m);g.y=clamp(g.y+g.vy,-m,m);g.r=clamp(g.r+g.vr,-22,22);
+  if(Math.abs(g.x)+Math.abs(g.y)+Math.abs(g.r)<.15&&Math.abs(g.vx)+Math.abs(g.vy)+Math.abs(g.vr)<.02){g.x=g.y=g.r=g.vx=g.vy=g.vr=0;g.el.style.transform='';return}
+  g.el.style.transform=`translate(${g.x.toFixed(1)}px,${g.y.toFixed(1)}px) rotate(${g.r.toFixed(1)}deg)`})}
 const strip=$('#strip');$$('.arrows button').forEach(b=>b.onclick=()=>strip.scrollBy({left:+b.dataset.s*strip.clientWidth*.8,behavior:calm?'auto':'smooth'}));
 
 /* ---------- UNPLUGGED: the climb, real heights ---------- */
@@ -608,13 +613,14 @@ svg.innerHTML=`<path class="ridge2" d="M0 560V470C140 452 230 420 360 400S560 30
     <text class="alt" x="${tx+(rt?18:0)}" y="${y-30+o+2}" text-anchor="${an}">${t[2].toLocaleString('en-IN')} m</text>
     <text class="nm" x="${tx+(rt?18:0)}" y="${y-4+o+2}" text-anchor="${an}">${t[0]}</text></g>`}).join('')}`;
 const pts=$$('#climb g.pt');let ac;
-function play(i){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume?.();const t=ac.currentTime;
+function play(i,mute){if(!mute)try{if(navigator.audioSession)navigator.audioSession.type='playback';ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume?.();const t=ac.currentTime;
   [[notes[i],'triangle',.22,1.7],[notes[i]*2,'sine',.06,1],[notes[i]*1.5,'sine',.03,1.2]].forEach(([f,ty,g0,d])=>{const o=ac.createOscillator(),g=ac.createGain();o.type=ty;o.frequency.value=f;
     g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(g0,t+.01);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d+.05)})}catch(e){}
-  const p=pts[i];p.classList.add('on');p.classList.remove('ping');void p.getBoundingClientRect();p.classList.add('ping');const a=ambOf('unplugged');if(a)a.s.boost=1}
+  const p=pts[i];p.classList.add('on');p.classList.remove('ping');void p.getBoundingClientRect();p.classList.add('ping');const a=ambOf('unplugged');if(a){a.s.boost=1;a.s.lab=[T5[i][2].toLocaleString('en-IN')+' m',T5[i][1]];a.s.la=1}}
 pts.forEach(p=>{const i=+p.dataset.i;p.addEventListener('click',()=>play(i));p.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();play(i)}})});
-let climbing=false;function climb(){if(climbing)return;climbing=true;pts.forEach((p,i)=>setTimeout(()=>play(i),i*450));setTimeout(()=>climbing=false,2400)}
-$('#climbBtn').onclick=climb;
+let climbing=false;const plays=[$('#climbBtn')];
+let quiet=false;function climb(m){if(climbing){if(m!==true)quiet=false;return}quiet=m===true;climbing=true;plays.forEach(b=>b.classList.add('on'));T5.forEach((t,i)=>setTimeout(()=>play(i,quiet),i*750));setTimeout(()=>{climbing=false;plays.forEach(b=>b.classList.remove('on'));pts.forEach(p=>p.classList.remove('on'))},4400)}
+plays.forEach(b=>b.onclick=climb);
 
 /* ---------- videos play only on screen ---------- */
 const vio=new IntersectionObserver(e=>e.forEach(t=>{const v=t.target;if(t.isIntersecting){v.preload='auto';v.play().catch(()=>{})}else v.pause()}),{threshold:.35});
@@ -639,29 +645,40 @@ function spot(a){const i=a.f.querySelector('img'),W=a.c.width,H=a.c.height,iw=i.
 const FX={
   none(){},
   stars(x,w,h,s,a){if(!s.p){s.p=[];const m=spot(a);for(let i=0;i<26;i++){const[X,Y]=m.p(rnd(0,1),rnd(0,.17));s.p.push({X,Y,r:rnd(.6,1.5),t:rnd(0,7),v:rnd(.01,.03)})}}
-    x.clearRect(0,0,w,h);s.p.forEach(p=>{p.t+=p.v;if(zeroG)p.Y-=.15*s.d;if(p.Y<0)p.Y=h*.16;x.fillStyle=`rgba(255,255,255,${.45+.45*Math.sin(p.t)})`;x.beginPath();x.arc(p.X,p.Y,p.r*s.d,0,7);x.fill()})},
-  fizz(x,w,h,s,a){ // real bubbles inside the glass in the photo
-    s.b=s.b||[];const m=spot(a);s.boost=(s.boost||0)*.985;
-    for(let i=0;i<(s.boost>.05?4:Math.random()<.45?1:0);i++)s.b.push({u:rnd(.635,.805),v:rnd(.4,.462),r:rnd(.0012,.0036),s:rnd(.0007,.0018),p:rnd(0,7)});
-    x.clearRect(0,0,w,h);s.b=s.b.filter(b=>{b.v-=b.s;b.p+=.1;const mid=.72,sp=1+(.462-b.v)*.55,[X,Y]=m.p(mid+(b.u-mid)*sp+Math.sin(b.p)*.0012,b.v),r=b.r*m.k;
-      x.strokeStyle='rgba(255,255,255,.75)';x.lineWidth=Math.max(1,r*.35);x.beginPath();x.arc(X,Y,r,0,7);x.stroke();return b.v>.2})},
-  wave(x,w,h,s,a){s.t=(s.t||0)+1;s.boost=(s.boost||0)*.985;const m=spot(a),y=m.p(0,a.f.querySelector('img').currentSrc.includes('hero')?.955:.13)[1];x.clearRect(0,0,w,h);x.strokeStyle='#E07A48';x.lineWidth=2*s.d;x.beginPath();
-    for(let X=0;X<=w;X+=3*s.d){const e=Math.sin(X/w*Math.PI)**2,Y=Math.max(y,h*.08)+Math.sin(X/(9*s.d)+s.t/9)*Math.sin(X/(60*s.d)-s.t/50)*h*.028*e*(1+s.boost*1.5);X?x.lineTo(X,Y):x.moveTo(X,Y)}x.stroke()},
+    x.clearRect(0,0,w,h);s.p.forEach(p=>{p.t+=p.v;x.fillStyle=`rgba(255,255,255,${.45+.45*Math.sin(p.t)})`;x.beginPath();x.arc(p.X,p.Y,p.r*s.d,0,7);x.fill()})},
+  fizz(x,w,h,s,a){ // a tablet falls into the glass in the photo, dissolves, and the water turns raw mango green
+    s.b=s.b||[];const m=spot(a),P=(u,v)=>m.p(u,v),TOP=.236,SUR=.279,BOT=.445;x.clearRect(0,0,w,h);
+    if(s.drop){s.drop=false;s.t={v:-.03,vv:.002,life:1}}
+    const T=s.t;s.g=clamp((s.g||0)+(T&&T.wet?.007:-.0016),0,1);
+    if(s.g>0){const e=s.g*s.g*(3-2*s.g),q=(...c)=>c.map(([u,v])=>P(u,v));let c=q([.593,.262],[.65,.281],[.72,.286],[.79,.281],[.852,.262],[.836,.42],[.79,.468],[.72,.478],[.65,.468],[.607,.42]);
+      const gr=x.createLinearGradient(0,c[0][1],0,c[7][1]);gr.addColorStop(0,`rgba(122,170,30,${.5*e})`);gr.addColorStop(1,`rgba(98,146,24,${.36*e})`);x.fillStyle=gr;
+      x.beginPath();x.moveTo(...c[0]);x.quadraticCurveTo(...c[1],...c[2]);x.quadraticCurveTo(...c[3],...c[4]);x.lineTo(...c[5]);x.quadraticCurveTo(...c[6],...c[7]);x.quadraticCurveTo(...c[8],...c[9]);x.closePath();x.fill();
+      const[ex,ey]=P(.722,.247);x.fillStyle=`rgba(150,190,60,${.3*e})`;x.beginPath();x.ellipse(ex,ey,m.k*.118,m.k*.043,0,0,7);x.fill()}
+    if(T){if(!T.wet){T.vv+=.00042;T.v+=T.vv;if(T.v>TOP){T.wet=true;T.v=SUR+.012;T.vv=.0016;s.ring=.01;for(let i=0;i<16;i++)s.b.push({u:.722+rnd(-.03,.03),v:SUR+rnd(.004,.03),r:rnd(.0015,.004),s:rnd(.0004,.001),p:rnd(0,7)})}}
+      else{T.v=Math.min(BOT,T.v+T.vv);T.life-=.0042;for(let i=0;i<2;i++)s.b.push({u:.722+rnd(-.022,.022),v:T.v+rnd(-.012,.004),r:rnd(.001,.0034),s:rnd(.0009,.0022),p:rnd(0,7)})}
+      const[X,Y]=P(.722+(T.wet?Math.sin(T.v*60)*.006:0),T.v),r=m.k*.03*(T.wet?Math.sqrt(Math.max(0,T.life)):1);
+      if(T.life>0&&r>1){x.save();x.translate(X,Y);x.rotate(T.wet?.25:T.v*6);x.globalAlpha=T.wet?.85:1;x.fillStyle='#A9BC62';x.beginPath();x.ellipse(0,r*.2,r,r*.62,0,0,7);x.fill();x.fillStyle='#E9F0C2';x.beginPath();x.ellipse(0,0,r,r*.62,0,0,7);x.fill();x.strokeStyle='#6A9A1F';x.lineWidth=r*.17;x.lineCap='round';x.beginPath();x.moveTo(-r*.5,0);x.lineTo(r*.5,0);x.stroke();x.restore()}
+      if(T.life<=0)s.t=null}
+    if(s.ring){s.ring+=.0022;const k=s.ring/.12,[X,Y]=P(.722,.24);x.strokeStyle=`rgba(255,255,255,${.8*(1-k)})`;x.lineWidth=1.6*s.d;x.beginPath();x.ellipse(X,Y,m.k*s.ring,m.k*s.ring*.36,0,0,7);x.stroke();if(k>=1)s.ring=0}
+    if(Math.random()<.3)s.b.push({u:rnd(.635,.81),v:rnd(.4,.45),r:rnd(.0008,.0018),s:rnd(.0006,.0014),p:rnd(0,7)});
+    s.b=s.b.filter(b=>{b.v-=b.s;b.u+=(b.u-.722)*.0022;b.p+=.1;const[X,Y]=P(b.u+Math.sin(b.p)*.0012,b.v);x.fillStyle='rgba(255,255,255,.62)';x.beginPath();x.arc(X,Y,b.r*m.k,0,7);x.fill();return b.v>SUR&&b.u>.605&&b.u<.838})},
+  wave(x,w,h,s,a){s.t=(s.t||0)+1;s.boost=(s.boost||0)*.985;s.la=(s.la||0)*(climbing?1:.97);const m=spot(a),big=a.f.querySelector('img').currentSrc.includes('hero'),Y0=Math.max(big?0:h*.09,m.p(0,big?.955:.2)[1]);x.clearRect(0,0,w,h);x.strokeStyle='#E07A48';x.lineWidth=2*s.d;x.beginPath();
+    for(let X=0;X<=w;X+=3*s.d){const e=Math.sin(X/w*Math.PI)**2,Y=Y0+Math.sin(X/(9*s.d)+s.t/9)*Math.sin(X/(60*s.d)-s.t/50)*h*.026*e*(1+s.boost*1.5);X?x.lineTo(X,Y):x.moveTo(X,Y)}x.stroke();
+    if(s.lab&&s.la>.02){x.globalAlpha=Math.min(1,s.la);x.fillStyle='#F3E6D8';x.textAlign='center';const y=Y0-h*(big?.078:.088);x.font=`400 ${(big?34:26)*s.d}px "Bodoni Moda",serif`;x.fillText(s.lab.join('   '),w*(big?.6:.5),y);x.globalAlpha=1}},
   bubbles(x,w,h,s){const nb=any=>{const r=rnd(2,8);return{x:rnd(0,w),y:any?rnd(0,h):h+20*s.d,r,v:rnd(.25,.6)*(1+r/12),p:rnd(0,7)}};
     if(!s.b){s.b=[];const n=clamp(w*h/s.d/s.d/8000,20,60);for(let i=0;i<n;i++)s.b.push(nb(true));s.n=n}
     x.clearRect(0,0,w,h);x.lineWidth=1.4*s.d;s.b=s.b.filter(b=>{b.y-=b.v*s.d;b.p+=.03;const X=b.x+Math.sin(b.p)*4*s.d,f=clamp(b.y/(h*.18),0,1);
       x.strokeStyle=`rgba(44,21,12,${.26*f})`;x.beginPath();x.arc(X,b.y,b.r*s.d,0,7);x.stroke();return b.y>-10});while(s.b.length<s.n)s.b.push(nb(false))},
-  fog(x,w,h,s){ // Halka: a drop or two running down; tap fogs the glass, a finger wipes it
-    s.run=s.run||[];if(!s.f){s.f=document.createElement('canvas');s.f.width=w;s.f.height=h;s.g=s.f.getContext('2d');s.lvl=0}
+  fog(x,w,h,s,a){ // Halka: humid glass that clears by itself as the picture arrives; a touch breathes on it
+    s.run=s.run||[];s.br=s.br||[];const r=a.f.getBoundingClientRect(),seen=calm?1:(innerHeight-r.top)/r.height,k=clamp((seen-.3)/.62,0,1),e=k*k*(3-2*k);
     if(Math.random()<.006&&s.run.length<3)s.run.push({x:rnd(w*.06,w*.94),y:rnd(0,h*.15),r:rnd(2.4,3.8),v:rnd(.7,1.4),tr:[]});
     x.clearRect(0,0,w,h);
-    if(s.lvl>0){s.lvl-=1/480;x.globalAlpha=clamp(s.lvl*3,0,1);x.drawImage(s.f,0,0);x.globalAlpha=1}
+    if(e<1){x.fillStyle=`rgba(226,236,229,${.86*(1-e*.55)})`;x.fillRect(0,0,w,h);if(e>0){const R=Math.hypot(w,h)*.95*e,g=x.createRadialGradient(w/2,h*.6,R*.45,w/2,h*.6,R);g.addColorStop(0,'rgba(0,0,0,1)');g.addColorStop(1,'rgba(0,0,0,0)');x.globalCompositeOperation='destination-out';x.fillStyle=g;x.fillRect(0,0,w,h);x.globalCompositeOperation='source-over'}}
+    s.br=s.br.filter(b=>{b.t+=1/60;const G=Math.min(1,b.t/.5),al=.88*G*clamp((3-b.t)/1.9,0,1),R=Math.min(w,h)*(.2+.3*G);const g=x.createRadialGradient(b.x,b.y,R*.2,b.x,b.y,R);g.addColorStop(0,`rgba(230,239,233,${al})`);g.addColorStop(1,'rgba(230,239,233,0)');x.fillStyle=g;x.fillRect(b.x-R,b.y-R,R*2,R*2);return b.t<3});
     s.run=s.run.filter(d=>{d.y+=d.v*s.d;d.tr.push([d.x,d.y]);if(d.tr.length>70)d.tr.shift();x.strokeStyle='rgba(255,255,255,.22)';x.lineCap='round';x.lineWidth=d.r*s.d;x.beginPath();d.tr.forEach(([X,Y],i)=>i?x.lineTo(X,Y):x.moveTo(X,Y));x.stroke();
       x.fillStyle='rgba(255,255,255,.7)';x.beginPath();x.arc(d.x,d.y,d.r*s.d,0,7);x.fill();return d.y<h+20})},
-  paper(x,w,h,s){const C=['#F2EEE6','#C9B08A','#3E7F77'],np=any=>({x:rnd(0,w),y:any?rnd(0,h):-30*s.d,w:rnd(16,34),h:rnd(6,10),r:rnd(-.4,.4),v:rnd(.15,.35),p:rnd(0,7),c:C[Math.floor(rnd(0,3))]});
-    if(!s.p){s.p=[];for(let i=0;i<10;i++)s.p.push(np(true))}
-    x.clearRect(0,0,w,h);s.p.forEach((p,i)=>{p.y+=p.v*s.d;p.p+=.01;x.save();x.translate(p.x+Math.sin(p.p)*14*s.d,p.y);x.rotate(p.r);x.globalAlpha=.5*clamp(p.y/(h*.15),0,1);x.fillStyle=p.c;x.fillRect(-p.w*s.d/2,-p.h*s.d/2,p.w*s.d,p.h*s.d);x.restore();if(p.y>h+30)s.p[i]=np(false)})}
 };
+
 const amb=$$('.hero[data-fx]').map(f=>{const c=f.querySelector('.amb');return{f,c,x:c.getContext('2d'),fx:FX[f.dataset.fx],s:{},on:false}});
 function ambOf(id){return amb.find(a=>a.f.closest('.pj').id===id)}
 function sizeAmb(){amb.forEach(a=>{const d=Math.min(devicePixelRatio||1,2);a.c.width=a.f.clientWidth*d;a.c.height=a.f.clientHeight*d;a.s={d};if(calm)a.fx(a.x,a.c.width,a.c.height,a.s,a)})}
@@ -670,30 +687,31 @@ amb.forEach(a=>ambIO.observe(a.f));
 let last=0;function ambLoop(t){requestAnimationFrame(ambLoop);if(calm||document.hidden||t-last<15)return;last=t;amb.forEach(a=>{if(a.on&&a.c.width)a.fx(a.x,a.c.width,a.c.height,a.s,a)})}
 requestAnimationFrame(ambLoop);
 
-/* ---------- one tap action per project ---------- */
-const actB=id=>$('#'+id+' .act');
-$('#space .hit').onclick=actB('space').onclick=()=>{gravity();const b=actB('space');b.textContent=zeroG?b.dataset.on:b.dataset.off};
-$('#pannacea .hit').onclick=actB('pannacea').onclick=()=>{ambOf('pannacea').s.boost=1};
-$('#unplugged .hit').onclick=actB('unplugged').onclick=climb;
-actB('ghoont').onclick=()=>$$('#cans button').forEach((b,i)=>setTimeout(()=>b.click(),i*110));
-$$('#cans button').forEach(b=>b.onclick=()=>{b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');
-  const a=ambOf('ghoont'),r=a.c.getBoundingClientRect(),q=b.getBoundingClientRect(),d=a.s.d;if(a.s.b)for(let i=0;i<22;i++)a.s.b.push({x:(q.left+q.width/2-r.left+rnd(-50,50))*d,y:(q.top-r.top+rnd(0,60))*d,r:rnd(2,7),v:rnd(.8,1.8),p:rnd(0,7)})});
-$('#box').onclick=actB('journal').onclick=()=>{const b=$('#box');b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true')};
-{const h=$('#halka .hit'),a=ambOf('halka');let l=null,mv=0;
-  const at=e=>{const r=h.getBoundingClientRect();return[(e.clientX-r.left)*a.s.d,(e.clientY-r.top)*a.s.d]};
-  actB('halka').onclick=()=>{mv=0;h.click()};
-  h.addEventListener('click',()=>{if(mv>8){mv=0;return}if(!a.s.g)return;const g=a.s.g,w=a.c.width,H=a.c.height;g.globalCompositeOperation='source-over';g.clearRect(0,0,w,H);g.fillStyle='rgba(226,236,229,.8)';g.fillRect(0,0,w,H);a.s.lvl=1});
-  h.addEventListener('pointerdown',e=>{mv=0;l=at(e)});
-  h.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'&&!l)return;const p=at(e);if(l&&a.s.g&&a.s.lvl>0){const g=a.s.g;mv+=Math.hypot(p[0]-l[0],p[1]-l[1]);g.globalCompositeOperation='destination-out';g.lineCap='round';g.lineWidth=64*a.s.d;g.beginPath();g.moveTo(...l);g.lineTo(...p);g.stroke()}l=p});
-  ['pointerup','pointercancel','pointerleave'].forEach(n=>h.addEventListener(n,()=>{l=null}))}
+/* ---------- each picture plays once by itself when it arrives, and again when touched ---------- */
+function arrive(el,at,fn){if(calm)return;let armed=true;new IntersectionObserver(e=>e.forEach(t=>{if(t.intersectionRatio>=at&&armed){armed=false;fn()}else if(!t.isIntersecting)armed=true}),{threshold:[0,at]}).observe(el)}
+const drop=()=>{const s=ambOf('pannacea').s;if(!s.t)s.drop=true};
+arrive($('#pannacea .hero'),.5,drop);$('#pannacea .hit').onclick=drop;
+$('#unplugged .hit').onclick=climb;arrive($('#unplugged .hero'),.5,()=>climb(true));
+function fizzUp(b,n){const a=ambOf('ghoont'),r=a.c.getBoundingClientRect(),q=b.getBoundingClientRect(),d=a.s.d;if(a.s.b)for(let i=0;i<n;i++)a.s.b.push({x:(q.left-r.left+rnd(0,q.width))*d,y:(q.top-r.top+rnd(-6,30))*d,r:rnd(2,8),v:rnd(.8,2.2),p:rnd(0,7)})}
+const cans=$('#cans'),canB=$$('#cans button');
+canB.forEach(b=>b.onclick=()=>{b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');fizzUp(b,26)});
+if(!calm){cans.classList.add('pre');arrive($('#ghoont .hero'),.25,()=>{cans.classList.remove('pre');setTimeout(()=>canB.forEach(b=>fizzUp(b,9)),500)})}
+$('#halka .hit').addEventListener('click',e=>{const a=ambOf('halka'),r=a.c.getBoundingClientRect();a.s.br.push({x:(e.clientX-r.left)*a.s.d,y:(e.clientY-r.top)*a.s.d,t:0})});
+{const b=$('#box');let ry=0,x0=0,r0=0,mv=0,down=false;const set=v=>{ry=v;b.style.setProperty('--ry',v.toFixed(1)+'deg')};
+  b.addEventListener('pointerdown',e=>{down=true;x0=e.clientX;r0=ry;mv=0});
+  b.addEventListener('pointermove',e=>{if(!down)return;const d=e.clientX-x0;mv=Math.max(mv,Math.abs(d));if(mv>6){if(!b.classList.contains('drag')){b.classList.add('drag');try{b.setPointerCapture(e.pointerId)}catch(_){}}set(r0+d*.75)}});
+  const up=()=>{if(!down)return;down=false;b.classList.remove('drag');if(mv>6){const d=ry-r0;set(r0+(Math.abs(d)>40?Math.sign(d)*Math.max(180,Math.round(Math.abs(d)/180)*180):0))}};
+  ['pointerup','pointercancel','lostpointercapture'].forEach(n=>b.addEventListener(n,up));
+  b.addEventListener('click',()=>{if(mv>6){mv=0;return}set(Math.round(ry/180)*180+180)});
+  arrive($('#journal .hero'),.35,()=>{if(ry===0){set(-52);setTimeout(()=>{if(!down&&ry===-52)set(0)},620)}})}
 
 /* ---------- SPACE: the astronaut. Floats beside the title; drag or throw him and he tumbles, bounces and drifts home ---------- */
 const man=$('#man'),mop=man.parentNode,M={x:0,y:0,r:-10,vx:0,vy:0,vr:.05,hx:0,hy:0,w:60,h:95,t:0,held:false,on:false};
 function homeMan(){const o=mop.getBoundingClientRect(),l=sT.lastElementChild.getBoundingClientRect(),c=sT.parentNode.getBoundingClientRect();
   M.h=l.height*.9;M.w=M.h*290/460;man.style.width=M.w+'px';
-  M.hx=(l.right+c.right)/2-o.left-M.w/2;M.hy=l.top+l.height*.44-o.top-M.h/2;if(!M.set||calm){M.x=M.hx;M.y=M.hy;M.set=true}putMan()}
+  G.forEach(g=>{g.el.style.transform='';g.x=g.y=g.r=g.vx=g.vy=g.vr=0});G.forEach(g=>{const q=g.el.getBoundingClientRect();g.cx=(q.left+q.right)/2-o.left;g.cy=(q.top+q.bottom)/2-o.top;g.w=q.width});M.hx=(l.right+c.right)/2-o.left-M.w/2;M.hy=l.top+l.height*.44-o.top-M.h/2;if(!M.set||calm){M.x=M.hx;M.y=M.hy;M.set=true}putMan()}
 function putMan(){man.style.transform=`translate(${M.x.toFixed(1)}px,${M.y.toFixed(1)}px) rotate(${M.r.toFixed(1)}deg)`}
-function stepMan(){if(!M.on||calm)return;requestAnimationFrame(stepMan);if(M.held)return;M.t+=.016;
+function stepMan(){if(!M.on||calm)return;requestAnimationFrame(stepMan);const now=performance.now();if(now-(M.last||0)<14)return;M.last=now;{const v=Math.hypot(M.vx,M.vy);if(v>.55)bump(M.x+M.w/2,M.y+M.h/2,M.h*.42,M.vx,M.vy);stepLetters()}if(M.held){M.vx*=.9;M.vy*=.9;return}M.t+=.016;
   const tx=M.hx+Math.sin(M.t*.5)*7,ty=M.hy+Math.sin(M.t*.8)*5,sp=Math.hypot(M.vx,M.vy),pull=sp>2?.0002:.0011;
   M.vx=(M.vx+(tx-M.x)*pull)*.985;M.vy=(M.vy+(ty-M.y)*pull)*.985;M.vr*=.99;
   const near=Math.hypot(tx-M.x,ty-M.y)<40&&sp<1.2;if(near){const rest=-10+Math.sin(M.t*.4)*9,d=((rest-M.r)%360+540)%360-180;M.vr+=d*.0006;M.vr*=.96}
@@ -713,6 +731,10 @@ function stepMan(){if(!M.on||calm)return;requestAnimationFrame(stepMan);if(M.hel
 /* ---------- one scroll loop ---------- */
 let tick=false;addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(()=>{tick=false;develop()})}},{passive:true});
 let lw=0;const rs=()=>{if(innerWidth!==lw){lw=innerWidth;fitTitles();sizeAmb();homeMan()}develop()};addEventListener('resize',rs);document.fonts.ready.then(()=>{lw=0;rs()});rs();
+/* he drifts in across the title once, so it is clear that he moves and the letters give way */
+arrive($('#space .tx'),.6,()=>{if(M.held||M.done)return;M.done=true;const f=G[0];M.x=0;M.y=f.cy-M.h*.5;M.r=-40;M.vx=(M.hx-M.x)*.0185;M.vy=(M.hy-M.y)*.0165;M.vr=1.6});
+{const at=e=>{const o=mop.getBoundingClientRect();if(M.on)bump(e.clientX-o.left,e.clientY-o.top,M.h*.4,e.movementX||0,e.movementY||0)};
+  sT.addEventListener('pointermove',e=>{if(e.pointerType==='mouse')at(e)});sT.addEventListener('pointerdown',at)}
 }
 </script>
 </body>
