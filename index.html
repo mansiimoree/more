@@ -94,120 +94,124 @@ p,li,dd{text-wrap:pretty}
 .peek img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:4px;background:var(--navy);transition:opacity .25s}
 .peek figcaption{margin-top:12px;font:540 clamp(17px,1.3vw,21px) "Bodoni Moda",serif}
 
-/* ---------- every project opens like a magazine section ---------- */
-.pg{position:relative;padding:clamp(70px,8vw,130px) 0 clamp(70px,8vw,120px);background:var(--b);color:var(--c);overflow:clip}
-.wrap{max-width:1440px;margin:0 auto;padding-inline:var(--pad)}
-.sh{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding-bottom:12px;border-bottom:1.5px solid currentColor;font:540 clamp(17px,1.35vw,22px)/1.2 "Bodoni Moda",serif}
-.sh b{font-weight:700}
-.tt{margin:clamp(22px,3vw,44px) 0 0;line-height:.86}
-.lede{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px 48px;align-items:end;margin:clamp(18px,2.4vw,36px) 0 clamp(32px,4.4vw,68px)}
-.lede p{font:540 clamp(23px,2.5vw,40px)/1.16 "Bodoni Moda",serif;letter-spacing:-.018em;max-width:21em;text-wrap:balance}
-.lede ul{list-style:none;padding:0;justify-self:end;text-align:right;font-weight:600;line-height:1.35}
-.pic{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;overflow:hidden;border-radius:var(--r,3px)}
+/* ---------- every project: a full-colour chapter opener with a living background, then one compact spread ---------- */
+.pj{position:relative;background:var(--b);color:var(--c)}
+.op{position:relative;min-height:min(88svh,860px);display:flex;align-items:flex-end;background:var(--o);color:var(--oi);overflow:hidden;isolation:isolate}
+.amb{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.wrap{max-width:1440px;margin:0 auto;padding-inline:var(--pad);width:100%}
+.opin{padding-top:clamp(70px,8vw,110px);padding-bottom:clamp(36px,5vw,72px)}
+.sh{position:absolute;left:var(--pad);right:var(--pad);top:clamp(20px,3vw,40px);display:flex;justify-content:space-between;gap:16px;padding-bottom:10px;border-bottom:1px solid currentColor;font:450 14px/1.2 "Archivo",sans-serif;max-width:calc(1440px - var(--pad)*2);margin:0 auto}
+.sh b{font-weight:650}
+.tt{line-height:.84;margin:0 0 clamp(20px,2.6vw,40px)}
+.tt span{display:block;width:max-content;white-space:nowrap}
+.lede{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px 48px;align-items:end}
+.lede p{font:450 clamp(19px,1.6vw,25px)/1.35 "Archivo",sans-serif;letter-spacing:-.01em;max-width:30em}
+.lede ul{list-style:none;padding:0;justify-self:end;text-align:right;font:550 15px/1.5 "Archivo",sans-serif}
+.spread{padding-top:clamp(36px,5vw,80px);padding-bottom:clamp(48px,6vw,100px);display:grid;gap:clamp(16px,2vw,28px)}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,2vw,28px);align-items:center}
+.duo.d57{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+.duo.d75{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.pic{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;overflow:hidden;border-radius:var(--r,4px)}
 .pic img{width:100%;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
 .pic:hover img{transform:scale(1.015)}
-.vid{position:relative;border-radius:var(--r,3px);overflow:hidden;background:#000}
+.vid{position:relative;border-radius:var(--r,4px);overflow:hidden;background:#000}
 .vid video{width:100%;aspect-ratio:16/9;object-fit:cover}
-.cap{font-size:14px;opacity:.72;margin-top:10px}
-.gap{margin-top:clamp(40px,6vw,96px)}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,2.6vw,40px);align-items:start}
-.two.mid{align-items:center;gap:clamp(28px,5vw,88px)}
-.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.6vw,44px)}
-.facts.two-col{grid-template-columns:repeat(2,minmax(0,1fr))}
-.facts div{padding-top:14px;border-top:3px solid var(--k,currentColor)}
-.facts dt{font-weight:650;font-size:15px;margin-bottom:6px}
-.facts dd{font:540 clamp(19px,1.6vw,26px)/1.25 "Bodoni Moda",serif;letter-spacing:-.008em}
-.more{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:clamp(36px,4.6vw,68px);font-weight:650}
-.more a{text-underline-offset:5px;text-decoration-thickness:2px}
+.facts{display:grid;gap:clamp(14px,1.6vw,22px)}
+.facts.row3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.facts.row4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.facts div{padding-top:12px;border-top:1px solid var(--k,currentColor)}
+.facts dt{font:650 13px/1.3 "Archivo",sans-serif;margin-bottom:5px;opacity:.75}
+.facts dd{font:450 clamp(16px,1.2vw,19px)/1.4 "Archivo",sans-serif}
+.more{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:10px 28px;font-weight:650}
+.more a{text-underline-offset:5px;text-decoration-thickness:1.5px}
 .more a small{font-weight:450;opacity:.75;margin-left:6px}
-.btn{display:inline-flex;align-items:center;min-height:48px;padding:10px 22px;border:2px solid currentColor;border-radius:99px;background:none;font-weight:650;font-size:17px;transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.cap{font-weight:400;font-size:14px;opacity:.7}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:8px 20px;border:1.5px solid currentColor;border-radius:99px;background:none;font:600 15px "Archivo",sans-serif;transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
 .btn:hover{transform:rotate(-2deg)}
-.btn[aria-pressed=true]{background:var(--c);color:var(--b)}
-.hint{font-size:15px;opacity:.75;margin-top:8px}
+.btn[aria-pressed=true]{background:currentColor}.btn[aria-pressed=true]{color:var(--o)}
+.hint{font-size:14px;opacity:.75;margin-top:6px}
+.striphead{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+.striphead h3{font:700 clamp(22px,2vw,30px)/1.1 "Archivo",sans-serif;letter-spacing:-.015em}
+.strip{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;margin-inline:calc(var(--pad)*-1);padding-inline:var(--pad);scrollbar-width:thin}
+.strip .pic{flex:none;width:min(62vw,720px);scroll-snap-align:start}
+.arrows{display:flex;gap:8px}
+.arrows button{width:44px;height:44px;border-radius:50%;border:1.5px solid currentColor;background:none;font-size:18px}
 
-/* 01 HALIDE */
-#halide{--b:#0B0B0D;--c:#ECECEE;--k:#FF3B30;--r:2px}
-#halide .tt{font:650 clamp(64px,14vw,240px)/.86 "Anek Latin",sans-serif;font-stretch:125%;letter-spacing:.02em}
-.silver{position:relative;display:grid;place-items:center;min-height:min(78svh,720px);padding:70px var(--pad);border-radius:2px;overflow:hidden;color:#111;
-  background:linear-gradient(100deg,#8f9298 0%,#e4e5e8 20%,#b7babf 38%,#f6f6f7 56%,#a3a6ab 76%,#d8d9dc 100%)}
+/* 01 HALIDE: black, silver, one red spot. Title in Anek Latin, set wide */
+#halide{--o:#0B0B0D;--oi:#ECECEE;--b:#141416;--c:#ECECEE;--k:#FF3B30;--r:2px}
+#halide .tt{font:650 100px/.84 "Anek Latin",sans-serif;font-stretch:125%;letter-spacing:.02em}
+.silver{position:relative;display:grid;place-items:center;min-height:min(60svh,560px);padding:70px var(--pad);border-radius:2px;overflow:hidden;color:#111;background:linear-gradient(100deg,#8f9298 0%,#e4e5e8 20%,#b7babf 38%,#f6f6f7 56%,#a3a6ab 76%,#d8d9dc 100%)}
 .silver::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.12) 0 1px,rgba(0,0,0,.045) 1px 2px,transparent 2px 3px);mix-blend-mode:overlay;pointer-events:none}
-.silver .eng{position:relative;font:400 clamp(30px,6.2vw,104px)/1.12 "Martian Mono",monospace;letter-spacing:.06em;text-align:center;text-transform:uppercase;color:rgba(17,17,19,var(--a,.07));text-shadow:0 1px 0 rgba(255,255,255,.55);overflow-wrap:anywhere}
-.silver .day{position:absolute;top:20px;right:var(--pad);text-align:right;font-weight:650;font-size:clamp(20px,1.8vw,28px);line-height:1.1}
+.silver::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.55) 45%,transparent 60%);transform:translateX(-100%);animation:sheen 7s ease-in-out infinite;pointer-events:none}
+@keyframes sheen{0%,20%{transform:translateX(-100%)}70%,100%{transform:translateX(100%)}}
+.silver .eng{position:relative;font:400 clamp(28px,5.6vw,92px)/1.12 "Martian Mono",monospace;letter-spacing:.06em;text-align:center;text-transform:uppercase;color:rgba(17,17,19,var(--a,.07));text-shadow:0 1px 0 rgba(255,255,255,.55);overflow-wrap:anywhere}
+.silver .day{position:absolute;top:18px;right:var(--pad);text-align:right;font:650 clamp(20px,1.8vw,28px)/1.1 "Archivo",sans-serif}
 .silver .day small{display:block;font-weight:450;font-size:14px}
-.silver label{position:absolute;left:var(--pad);right:var(--pad);bottom:20px;display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:10px 24px;font-size:15px}
+.silver label{position:absolute;left:var(--pad);right:var(--pad);bottom:18px;display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:10px 24px;font-size:14px}
 .silver input{width:min(100%,320px);padding:6px 0;background:none;border:0;border-bottom:2px solid #111;border-radius:0;font:500 16px "Martian Mono",monospace;text-transform:uppercase;letter-spacing:.08em}
 .silver input:focus{outline:0;border-color:#FF3B30}
 
-/* 02 SPACE */
-#space{--b:#F05A22;--c:#111;--k:#111;--r:3px}
-#space .tt{font:900 clamp(64px,12.4vw,210px)/.86 "Barlow Condensed",sans-serif;text-transform:uppercase}
+/* 02 SPACE: the book's orange and black. Title in Barlow Condensed */
+#space{--o:#F05A22;--oi:#111;--b:#F4E9E1;--c:#1C1410;--k:#E2582C;--r:3px}
+#space .tt{font:900 100px/.86 "Barlow Condensed",sans-serif;text-transform:uppercase}
 #space .tt i{display:inline-block;font-style:normal;will-change:transform}
-.strip{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px;margin-inline:calc(var(--pad)*-1);padding-inline:var(--pad);scrollbar-width:thin;scrollbar-color:#111 transparent}
-.strip .pic{flex:none;width:min(80vw,900px);scroll-snap-align:center}
-.striphead{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:18px}
-.striphead h3,.toy h3{font:900 clamp(30px,3.4vw,54px)/1 "Barlow Condensed",sans-serif;text-transform:uppercase}
-.arrows{display:flex;gap:8px}
-.arrows button{width:48px;height:48px;border-radius:50%;border:2px solid currentColor;background:none;font-size:20px}
+.floater{position:absolute;z-index:0;right:clamp(20px,9vw,170px);top:18%;width:clamp(90px,11vw,180px);pointer-events:none;animation:float 14s ease-in-out infinite}
+@keyframes float{0%{transform:translate(0,0) rotate(-8deg)}25%{transform:translate(-18px,-26px) rotate(14deg)}50%{transform:translate(10px,-48px) rotate(-4deg)}75%{transform:translate(22px,-20px) rotate(10deg)}100%{transform:translate(0,0) rotate(-8deg)}}
 
-/* 03 PANNACEA */
-#pannacea{--b:#C5D888;--c:#17301B;--k:#17301B;--r:6px}
-#pannacea .tt{font:900 clamp(80px,15vw,260px)/.82 "Fraunces",serif;text-transform:lowercase;letter-spacing:-.035em}
-#pannacea .lede p em{font:italic 900 1em "Fraunces",serif;font-size:.92em}
+/* 03 PANNACEA: raw mango green. Title in Fraunces */
+#pannacea{--o:#6A9A1F;--oi:#102414;--b:#E9EDDE;--c:#1D3320;--k:#1D3320;--r:6px}
+#pannacea .tt{font:900 100px/.82 "Fraunces",serif;letter-spacing:-.035em}
 
-/* 04 UNPLUGGED ALTITUDE */
-#unplugged{--b:#17100C;--c:#F3E6D8;--k:#D9774B;--r:6px}
-#unplugged .tt{font:500 clamp(56px,10.8vw,190px)/.9 "Bodoni Moda",serif;text-transform:uppercase;letter-spacing:-.02em}
-.toy .hint{max-width:34em}
-#unplugged .toy h3{font:500 clamp(32px,3.8vw,58px)/1.05 "Bodoni Moda",serif;text-transform:none;letter-spacing:-.015em}
-.climbwrap{margin-top:12px}
+/* 04 UNPLUGGED: wood dark and ember. Title in Bodoni Moda, like the record */
+#unplugged{--o:#17100C;--oi:#F3E6D8;--b:#1D1612;--c:#EFE6DC;--k:#D9774B;--r:6px}
+#unplugged .tt{font:400 100px/.9 "Bodoni Moda",serif;text-transform:uppercase;letter-spacing:-.01em}
+.climbwrap{margin-top:8px}
 .climb{display:block;width:100%;height:auto;overflow:visible;touch-action:pan-y}
 .climb .ridge{fill:#2A1A12}.climb .ridge2{fill:#22150E}
 .climb .route{fill:none;stroke:#D9774B;stroke-width:3;stroke-dasharray:8 10}
 .climb .stem{stroke:#F3E6D8;stroke-opacity:.25;stroke-width:1.5}
 .climb g.pt{cursor:pointer;outline:none}
-.climb circle.o{fill:#17100C;stroke:#F3E6D8;stroke-width:3;transition:fill .3s}
+.climb circle.o{fill:#1D1612;stroke:#F3E6D8;stroke-width:3;transition:fill .3s}
 .climb g.on circle.o,.climb g.pt:focus-visible circle.o{fill:#D9774B;stroke:#D9774B}
 .climb circle.rg{fill:none;stroke:#D9774B;stroke-width:2;opacity:0}
 .climb g.ping circle.rg{animation:ping 1s cubic-bezier(.2,.8,.2,1)}
 @keyframes ping{from{r:14px;opacity:1}to{r:60px;opacity:0}}
-.climb .alt{fill:#D9774B;font:500 40px "Bodoni Moda",serif}
-.climb .nm{fill:#F3E6D8;font:500 24px "Bodoni Moda",serif}
+.climb .alt{fill:#D9774B;font:400 40px "Bodoni Moda",serif}
+.climb .nm{fill:#F3E6D8;font:400 24px "Bodoni Moda",serif}
 .climb .pl{fill:#F3E6D8;opacity:.6;font:500 15px "Archivo",sans-serif;letter-spacing:.06em}
-.steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.6vw,44px)}
-.steps li{padding-top:14px;border-top:3px solid #D9774B}
-.steps b{display:block;font:500 clamp(32px,3.4vw,54px)/1 "Bodoni Moda",serif;margin-bottom:10px}
-.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,1.6vw,24px)}
-.grid2 .wide{grid-column:1/-1}
+.steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px)}
+.steps li{padding-top:12px;border-top:1px solid #D9774B;font-size:16px;line-height:1.4}
+.steps b{display:block;font:400 clamp(30px,3vw,46px)/1 "Bodoni Moda",serif;margin-bottom:8px}
 
-/* short reads opener */
-.sr{padding:clamp(56px,7vw,110px) var(--pad);background:#000;color:#fff;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 40px}
-.sr h2{font:560 clamp(56px,9vw,150px)/.88 "Bodoni Moda",serif;letter-spacing:-.035em;color:var(--y)}
-.sr p{font:540 clamp(20px,1.8vw,28px)/1.25 "Bodoni Moda",serif;max-width:20em}
+/* short reads */
+.sr{padding:clamp(56px,7vw,110px) var(--pad);background:var(--ink);color:var(--paper);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 40px}
+.sr h2{font:400 clamp(56px,9vw,150px)/.88 "Bodoni Moda",serif;letter-spacing:-.035em}
+.sr p{font:450 clamp(18px,1.5vw,23px)/1.35 "Archivo",sans-serif;max-width:24em}
 
-/* 05 GHOONT */
-#ghoont{--b:#F9AE2B;--c:#2C150C;--k:#2C150C;transition:background-color .5s,color .5s}
-#ghoont[data-f="0"]{--b:#1F6B4C;--c:#FFF3D9;--k:#FFC34D}
-#ghoont[data-f="2"]{--b:#2C1611;--c:#FFE9CC;--k:#F9AE2B}
-#ghoont .tt{font:900 clamp(80px,14vw,240px)/.86 "Fraunces",serif;letter-spacing:-.03em}
-.cans{display:flex;justify-content:center;align-items:flex-end;gap:clamp(8px,2vw,30px)}
-.cans button{flex:1;max-width:170px;padding:0;border:0;background:none;touch-action:manipulation}
+/* 05 GHOONT: marigold. Title in Fraunces, like its wordmark */
+#ghoont{--o:#F9AE2B;--oi:#2C150C;--b:#F7EEDD;--c:#2C150C;--k:#2C150C}
+#ghoont .tt{font:900 100px/.86 "Fraunces",serif;letter-spacing:-.03em}
+.canbox{text-align:center}
+.cans{display:flex;justify-content:center;align-items:flex-end;gap:clamp(8px,2vw,28px)}
+.cans button{flex:1;max-width:150px;padding:0;border:0;background:none;touch-action:manipulation}
 .cans img{width:100%;transition:transform .5s cubic-bezier(.3,1.6,.5,1);transform-origin:50% 100%}
 .cans button:hover img{transform:translateY(-8px) rotate(-2deg)}
 .cans [aria-pressed=true] img{transform:scale(1.07)}
 .cans .shake img{animation:shake .45s linear}
 @keyframes shake{20%{transform:rotate(-6deg) translateY(-14px)}40%{transform:rotate(6deg) translateY(-20px)}60%{transform:rotate(-5deg) translateY(-14px)}80%{transform:rotate(4deg) translateY(-6px)}}
-.flav{font:900 clamp(40px,5vw,84px)/.95 "Fraunces",serif;letter-spacing:-.02em;margin-top:14px}
+.flav{font:900 clamp(30px,3vw,46px)/1 "Fraunces",serif;letter-spacing:-.02em;margin-top:4px}
 
-/* 06 HALKA */
-#halka{--b:#CBDDCF;--c:#0B3B28;--k:#FF6B2C;--r:6px}
-#halka .tt{font:800 clamp(80px,14vw,240px)/.86 "Archivo",sans-serif;font-stretch:112%;letter-spacing:-.04em}
-.glass{position:relative;border-radius:240px 240px 8px 8px;overflow:hidden;aspect-ratio:4/5;cursor:crosshair;touch-action:pan-y;max-width:560px}
+/* 06 HALKA: the packs' deep green. Title in Archivo, like the pack */
+#halka{--o:#0B3B28;--oi:#DCEADF;--b:#E6EDE8;--c:#143A2A;--k:#143A2A;--r:6px}
+#halka .tt{font:800 100px/.86 "Archivo",sans-serif;font-stretch:112%;letter-spacing:-.04em}
+.glass{position:relative;border-radius:240px 240px 8px 8px;overflow:hidden;aspect-ratio:4/5;cursor:crosshair;touch-action:pan-y}
 .glass img,.glass canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.glass .wipe{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);padding:6px 12px;border-radius:99px;background:rgba(11,59,40,.75);color:#E6EDE8;font-size:13px;font-weight:600;pointer-events:none}
 
-/* 07 JOURNAL KIT */
-#journal{--b:#7ED3C8;--c:#17302D;--k:#17302D;--r:10px}
-#journal .tt{font:560 clamp(60px,10.4vw,180px)/.9 "Bodoni Moda",serif;letter-spacing:-.035em}
-.box{display:block;width:min(100%,430px);margin:auto;padding:0;border:0;background:none;perspective:1600px}
+/* 07 THE VINTAGE CHAPTER: teal and paper. Title in a vintage italic serif */
+#journal{--o:#7ED3C8;--oi:#17302D;--b:#F2EEE6;--c:#1D2F2C;--k:#1D2F2C;--r:10px}
+#journal .tt{font:italic 400 100px/.9 "Instrument Serif",serif;letter-spacing:-.02em}
+.box{display:block;width:min(100%,400px);margin:auto;padding:0;border:0;background:none;perspective:1600px}
 .box>span{display:block;position:relative;aspect-ratio:1200/1622;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
 .box[aria-pressed=true]>span{transform:rotateY(180deg)}
 .box img{position:absolute;inset:0;width:100%;height:100%;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:12px}
@@ -275,60 +279,44 @@ dialog button{position:fixed;top:14px;right:14px;min-height:46px;padding:8px 20p
 
 .contents .intro a{text-decoration-thickness:1px;text-underline-offset:4px}
 .contents .intro a:hover{background:var(--ink);color:var(--paper);text-decoration:none}
-/* ===== CALM SYSTEM: one serif for headlines, Archivo for reading; paper and ink, with pale project tints ===== */
-:root{--paper:#F2EEE6;--ink:#161514;--mute:#77726A}
+/* ===== CHROME: paper and ink around the work; each project brings its own colour and title font ===== */
+:root{--paper:#F2EEE6;--ink:#161514}
 body{font-synthesis:none;color:var(--ink)}
-.mast,.mast .f,.back .big,.lines .lead,.contents h2,.sr h2,.about .say,.about h2,.fin h2,.fin h2 span,.mail,.flav,.steps b,.striphead h3,.toy h3,#unplugged .toy h3,.contents li a b,.peek figcaption,.climb .alt,.climb .nm,.contents li a i{font-family:"Instrument Serif",serif;font-weight:400}
-#halide .tt,#space .tt,#pannacea .tt,#unplugged .tt,#ghoont .tt,#halka .tt,#journal .tt{font-family:"Instrument Serif",serif;font-weight:400;font-stretch:normal;font-style:normal;text-transform:none;letter-spacing:-.025em;font-size:clamp(62px,10.6vw,184px);line-height:.92}
-#halide .tt{text-transform:uppercase;letter-spacing:.01em}
-.striphead h3,.toy h3,#unplugged .toy h3{text-transform:none;font-size:clamp(30px,3.2vw,50px);letter-spacing:-.015em}
-.flav{font-size:clamp(36px,4.2vw,64px)}
-.steps b{font-size:clamp(32px,3.2vw,50px)}
-.lede p,.contents .intro,.sr p,.about .by{font-family:"Archivo",sans-serif;font-weight:450;font-size:clamp(19px,1.6vw,25px);line-height:1.35;letter-spacing:-.01em}
-.lede p em{font-family:"Instrument Serif",serif!important;font-style:italic!important;font-weight:400!important;font-size:1.15em!important}
-.facts dd,.about dd{font-family:"Archivo",sans-serif;font-weight:450;font-size:clamp(17px,1.25vw,20px);line-height:1.4;letter-spacing:0}
-.facts dt,.about dt{font-weight:600;font-size:13px;letter-spacing:.02em;opacity:.7}
-.facts div{border-top-width:1px}
-.sh{font-family:"Archivo",sans-serif;font-size:14px;font-weight:450;border-bottom-width:1px}
-.sh b{font-weight:650}
-.contents li a i{font-style:italic;font-size:19px}
-.contents li a b{font-size:clamp(22px,1.8vw,30px);letter-spacing:-.01em}
-.lede ul{font-weight:500;font-size:16px}
-/* cover */
 .open{--y:var(--paper);background:var(--ink)}
 .back{background:var(--paper);color:var(--ink)}
 .spine{background:var(--ink);color:var(--paper)}
 .mast b{--d:rgba(0,0,0,.55)}
-.back .big{font-size:min(5.4vw,12svh);letter-spacing:-.02em}
 .toc a:hover,.toc a:focus-visible{background:var(--ink);color:var(--paper);box-shadow:-10px 0 var(--ink),10px 0 var(--ink)}
-/* contents */
 .contents{background:var(--paper);color:var(--ink)}
+.contents .intro{font:450 clamp(19px,1.6vw,25px)/1.4 "Archivo",sans-serif;letter-spacing:-.01em}
 .contents li a{border-top-width:1px}.contents li:last-child a{border-bottom-width:1px}
 .contents li a:hover,.contents li a:focus-visible{background:var(--ink);color:var(--paper);box-shadow:-10px 0 var(--ink),10px 0 var(--ink)}
-.contents h3{font-size:13px;letter-spacing:.02em;opacity:.65}
-/* pages: pale tints, colour lives in the work */
-#halide{--b:#121212;--c:#ECE9E3;--k:#ECE9E3}
-#space{--b:#F4E9E1;--c:#1C1410;--k:#E2582C}
-#pannacea{--b:#E9EDDE;--c:#1D3320;--k:#1D3320}
-#unplugged{--b:#1A1512;--c:#EFE6DC;--k:#D9774B}
-#ghoont,#ghoont[data-f="0"],#ghoont[data-f="2"]{--b:#F5EDDF;--c:#2C1A10;--k:#2C1A10}
-#halka{--b:#E6EDE8;--c:#143A2A;--k:#143A2A}
-#journal{--b:var(--paper);--c:#1D2F2C;--k:#1D2F2C}
-.steps li{border-top:1px solid #D9774B}
-.sr{background:var(--ink)}.sr h2{color:var(--paper)}
-.btn{border-width:1.5px;font-weight:550}
-/* contributor + back page */
+.contents h3{font-size:13px;opacity:.65}
+.peek figcaption{font-family:"Archivo",sans-serif;font-size:15px}
 .about{background:var(--ink)}
-.about .kick{color:#A9A39A}.about dt{color:#A9A39A}
+.about .kick,.about dt{color:#A9A39A}
 .about dl div{border-top:1px solid rgba(242,238,230,.28)}
-.about dl div:first-child dd::first-letter{color:inherit;font-family:"Instrument Serif",serif}
-.about .say::before{color:#A9A39A;font-family:"Instrument Serif",serif}
-.fin h2{color:var(--paper);font-size:clamp(96px,17vw,320px);letter-spacing:-.03em}
-.fin h2 span{color:#A9A39A}
+.about dd{font:450 clamp(17px,1.4vw,22px)/1.4 "Archivo",sans-serif}
+.about dl div:first-child dd::first-letter{color:inherit;font-family:"Bodoni Moda",serif}
+.about .say::before{color:#A9A39A}
+.about .by{font:450 17px/1.4 "Archivo",sans-serif}
+.fin h2{color:var(--paper)}.fin h2 span{color:#A9A39A}
+.mail{font-family:"Archivo",sans-serif;font-weight:500}
 .mail:hover{color:#A9A39A}
 .toTop{background:var(--paper);color:var(--ink);box-shadow:0 4px 14px rgba(0,0,0,.18)}
 dialog button{background:var(--paper);color:var(--ink)}
-@media (max-width:860px){#halide .tt,#space .tt,#pannacea .tt,#unplugged .tt,#ghoont .tt,#halka .tt,#journal .tt{font-size:clamp(54px,15vw,96px)}.fin h2{font-size:24vw}}
+@media (max-width:860px){
+  .duo,.duo.d57,.duo.d75,.lede{grid-template-columns:minmax(0,1fr)}
+  .lede ul{justify-self:start;text-align:left}
+  .facts.row3,.facts.row4,.steps{grid-template-columns:minmax(0,1fr)}
+  .op{min-height:72svh}
+  .strip .pic{width:84vw}
+  .climbwrap{overflow-x:auto;margin-inline:calc(var(--pad)*-1);padding-inline:var(--pad)}
+  .climbwrap .climb{width:880px;max-width:none}
+  .floater{top:7%;right:14px;width:62px}
+  .glass{max-width:420px;margin:auto;width:100%}
+}
+@media (prefers-reduced-motion:reduce){.silver::after,.floater{animation:none}}
 </style>
 </head>
 <body>
@@ -387,178 +375,214 @@ dialog button{background:var(--paper);color:var(--ink)}
 </section>
 
 <!-- ================= FEATURE: HALIDE ================= -->
-<section class="pg" id="halide">
-  <div class="wrap">
-    <div class="sh"><span><b>Feature</b> · Branding and packaging</span><span>p. 04</span></div>
-    <h2 class="tt">HALIDE</h2>
-    <div class="lede"><p>Silver rings with a word inside that slowly appears as you wear them.</p><ul><li>Brand identity</li><li>Packaging</li><li>Product renders, motion</li></ul></div>
+<section class="pj" id="halide">
+  <header class="op" data-fx="film">
+    <canvas class="amb" aria-hidden="true"></canvas>
+    <div class="wrap opin">
+      <div class="sh"><span><b>Feature</b> · Branding and packaging</span><span>p. 04</span></div>
+      <h2 class="tt"><span>HALIDE</span></h2>
+      <div class="lede"><p>Silver rings with a word inside that slowly appears as you wear them.</p><ul><li>Brand identity</li><li>Packaging</li><li>Renders, motion</li></ul></div>
+    </div>
+  </header>
+  <div class="spread wrap">
     <div class="silver" id="silver">
-      <p class="day" aria-live="off"><span id="dayN">Day 1</span><small id="daySay">Barely there. Scroll to wear it.</small></p>
+      <p class="day"><span id="dayN">Day 1</span><small id="daySay">Barely there. Scroll to wear it.</small></p>
       <p class="eng" id="eng">Wear it.<br>Let it develop.</p>
-      <label>Silver darkens as it is worn, so HALIDE engraves the inside and lets it show.<input id="word" maxlength="20" placeholder="Engrave your own word" autocomplete="off" spellcheck="false" aria-label="Engrave your own word"></label>
+      <label>Silver darkens with wear, so HALIDE engraves the inside and lets it show.<input id="word" maxlength="20" placeholder="Engrave your own word" autocomplete="off" spellcheck="false" aria-label="Engrave your own word"></label>
     </div>
-    <div class="gap"><button class="pic"><img src="img/hal-04.webp" width="2400" height="1350" loading="lazy" alt="HALIDE pack: every ring is a frame on a roll. The roll, the tube and the film-strip band explained beside the black tube"></button></div>
-    <dl class="facts gap">
-      <div><dt>The problem</dt><dd>Silver darkens with wear, so most brands coat it to keep it shiny.</dd></div>
-      <div><dt>The idea</dt><dd>Use the darkening on purpose. The engraving appears as the silver ages.</dd></div>
-      <div><dt>The name</dt><dd>Silver halide is what makes film work. The picture is there from the start, then it develops.</dd></div>
-    </dl>
-    <div class="two gap">
-      <div class="vid"><video data-auto muted loop playsinline preload="none" poster="media/hal-motion.jpg" aria-label="Motion piece: the engraving darkens from day 1 to day 90"><source src="media/hal-motion.mp4" type="video/mp4"></video></div>
-      <button class="pic"><img src="img/hal-06.webp" width="2400" height="1350" loading="lazy" alt="Process: less print, more black. First and final marks, first and final packs"></button>
+    <div class="duo">
+      <button class="pic"><img src="img/hal-04.webp" width="2400" height="1350" loading="lazy" alt="HALIDE pack: every ring is a frame on a roll"></button>
+      <div class="vid"><video data-auto muted loop playsinline preload="none" poster="media/hal-motion.jpg" aria-label="Motion: the engraving darkens from day 1 to day 90"><source src="media/hal-motion.mp4" type="video/mp4"></video></div>
     </div>
-    <p class="cap">Concept brand. The pack is a mockup and the engraving is a sample.</p>
-    <p class="more"><a href="halide/">Open the full HALIDE project</a></p>
+    <div class="duo">
+      <dl class="facts">
+        <div><dt>The problem</dt><dd>Silver darkens with wear, so most brands coat it to keep it shiny.</dd></div>
+        <div><dt>The idea</dt><dd>Use the darkening on purpose. The engraving appears as the silver ages.</dd></div>
+        <div><dt>The name</dt><dd>Silver halide is what makes film work. The picture is there from the start, then it develops.</dd></div>
+      </dl>
+      <button class="pic"><img src="img/hal-06.webp" width="2400" height="1350" loading="lazy" alt="Process: less print, more black. First and final marks and packs"></button>
+    </div>
+    <p class="more"><span class="cap">Concept brand. Pack is a mockup, engraving a sample.</span><a href="halide/">Open the full project</a></p>
   </div>
 </section>
 
 <!-- ================= FEATURE: SPACE ================= -->
-<section class="pg" id="space">
-  <div class="wrap">
-    <div class="sh"><span><b>Feature</b> · Editorial design</span><span>p. 18</span></div>
-    <h2 class="tt" id="spaceT" aria-label="How to Be Human in Space"><span>How to be</span><br><span>human in</span><br><span>space</span></h2>
-    <div class="lede"><p>A 76 page manual for doing ordinary things with no gravity. Written and designed by me.</p><ul><li>Writing</li><li>Editorial design</li><li>Pictograms, infographics</li></ul></div>
-    <p><button class="btn" id="grav" type="button" aria-pressed="false">Turn gravity off</button></p>
-    <div class="vid gap" style="margin-top:28px"><video data-auto muted loop playsinline preload="none" poster="media/spa-pages.jpg" aria-label="The book's pages turning"><source src="media/spa-pages.mp4" type="video/mp4"></video></div>
-    <div class="gap">
-      <div class="striphead"><h3>Inside the book</h3><div class="arrows"><button type="button" data-s="-1" aria-label="Previous spread">←</button><button type="button" data-s="1" aria-label="Next spread">→</button></div></div>
-      <div class="strip" id="strip">
-        <button class="pic"><img src="img/spa-05.webp" width="2400" height="1350" loading="lazy" alt="How a spread works: tears don't fall, they grow into a blob"></button>
-        <button class="pic"><img src="img/spa-06.webp" width="2400" height="1350" loading="lazy" alt="A day with 16 sunrises: one orange dot for each sunrise in 24 hours"></button>
-        <button class="pic"><img src="img/spa-07.webp" width="2400" height="1350" loading="lazy" alt="Where the water goes: 98 percent comes back, drawn as a closed loop"></button>
-        <button class="pic"><img src="img/spa-08.webp" width="2400" height="1350" loading="lazy" alt="An eye chart that fades: space changes your eyes"></button>
-        <button class="pic"><img src="img/spa-11.webp" width="2400" height="1350" loading="lazy" alt="One pictogram per chapter, built from the same few shapes"></button>
-      </div>
+<section class="pj" id="space">
+  <header class="op" data-fx="stars">
+    <canvas class="amb" aria-hidden="true"></canvas>
+    <img class="floater" src="img/astro.webp" width="290" height="460" alt="" aria-hidden="true">
+    <div class="wrap opin">
+      <div class="sh"><span><b>Feature</b> · Editorial design</span><span>p. 18</span></div>
+      <h2 class="tt" id="spaceT" aria-label="How to Be Human in Space"><span>How to be</span><span>human in</span><span>space</span></h2>
+      <div class="lede"><p>A 76 page manual for doing ordinary things with no gravity. Written and designed by me.</p><ul><li>Writing</li><li>Editorial design</li><li><button class="btn" id="grav" type="button" aria-pressed="false">Turn gravity off</button></li></ul></div>
     </div>
-    <div class="two mid gap">
-      <button class="pic" style="max-width:500px;justify-self:center"><img src="img/spa-01.webp" width="1399" height="1964" loading="lazy" alt="The book on a plinth in front of Earth, black cover, orange title and an upside-down figure"></button>
-      <dl class="facts two-col" style="--k:#111">
-        <div><dt>The title</dt><dd>Not how to be an astronaut. How to be a person.</dd></div>
-        <div><dt>Inside</dt><dd>Sleeping, washing, eating and exercising as numbered steps, from lift-off to Mars.</dd></div>
-        <div><dt>The pattern</dt><dd>A giant number opens each chapter. One topic, one big number per page.</dd></div>
-        <div><dt>The look</dt><dd>Big numbers, simple pictograms, orange, black and white.</dd></div>
-      </dl>
+  </header>
+  <div class="spread wrap">
+    <div class="duo">
+      <div class="vid"><video data-auto muted loop playsinline preload="none" poster="media/spa-pages.jpg" aria-label="The book's pages turning"><source src="media/spa-pages.mp4" type="video/mp4"></video></div>
+      <button class="pic"><img src="img/spa-06.webp" width="2400" height="1350" loading="lazy" alt="A day with 16 sunrises: one orange dot for each sunrise in 24 hours"></button>
     </div>
-    <p class="cap">Book shown as a mockup.</p>
-    <p class="more"><a href="how-to-be-human-in-space/">Read the whole book online</a></p>
+    <div class="striphead"><h3>Inside the book</h3><div class="arrows"><button type="button" data-s="-1" aria-label="Previous spread">←</button><button type="button" data-s="1" aria-label="Next spread">→</button></div></div>
+    <div class="strip" id="strip" tabindex="0" aria-label="Spreads from the book">
+      <button class="pic"><img src="img/spa-05.webp" width="2400" height="1350" loading="lazy" alt="How a spread works: tears don't fall, they grow into a blob"></button>
+      <button class="pic"><img src="img/spa-07.webp" width="2400" height="1350" loading="lazy" alt="Where the water goes: 98 percent comes back"></button>
+      <button class="pic"><img src="img/spa-08.webp" width="2400" height="1350" loading="lazy" alt="An eye chart that fades: space changes your eyes"></button>
+      <button class="pic"><img src="img/spa-11.webp" width="2400" height="1350" loading="lazy" alt="One pictogram per chapter"></button>
+      <button class="pic"><img src="img/spa-10.webp" width="2400" height="1350" loading="lazy" alt="Every chapter follows the same pattern"></button>
+    </div>
+    <dl class="facts row4">
+      <div><dt>The title</dt><dd>Not how to be an astronaut. How to be a person.</dd></div>
+      <div><dt>Inside</dt><dd>Sleeping, washing, eating and exercising as numbered steps.</dd></div>
+      <div><dt>The pattern</dt><dd>A giant number opens each chapter. One big number per page.</dd></div>
+      <div><dt>The look</dt><dd>Big numbers, simple pictograms, orange, black and white.</dd></div>
+    </dl>
+    <p class="more"><span class="cap">Book shown as a mockup.</span><a href="how-to-be-human-in-space/">Read the whole book online</a></p>
   </div>
 </section>
 
 <!-- ================= FEATURE: PANNACEA ================= -->
-<section class="pg" id="pannacea">
-  <div class="wrap">
-    <div class="sh"><span><b>Profile</b> · Personal branding and packaging</span><span>p. 32</span></div>
-    <h2 class="tt">pannacea</h2>
-    <div class="lede"><p>I was asked to design myself as a product, so I became a raw mango cooler. <em>Sour first. Sweet after.</em></p><ul><li>Naming</li><li>Logo</li><li>Packaging</li></ul></div>
-    <div class="two mid">
-      <button class="pic"><img src="img/pan-photo.webp" width="747" height="1000" loading="lazy" alt="A hand holding the green Pannacea carton, with the tube, a glass of water and a cut raw mango"></button>
-      <div>
-        <button class="pic" style="--r:50%;max-width:360px"><img src="img/pan-mark.webp" loading="lazy" alt="The Pannacea mark: a raw mango drawn as a paisley, with a tablet at its heart"></button>
-        <dl class="facts two-col gap" style="margin-top:36px">
-          <div><dt>The mark</dt><dd>A kairi, the raw mango, drawn as a paisley.</dd></div>
-          <div><dt>The pack</dt><dd>A carton folded from one A4 sheet.</dd></div>
-        </dl>
-      </div>
+<section class="pj" id="pannacea">
+  <header class="op" data-fx="fizz">
+    <canvas class="amb" aria-hidden="true"></canvas>
+    <div class="wrap opin">
+      <div class="sh"><span><b>Profile</b> · Personal branding and packaging</span><span>p. 32</span></div>
+      <h2 class="tt"><span>pannacea</span></h2>
+      <div class="lede"><p>I was asked to design myself as a product, so I became a raw mango cooler. Sour first. Sweet after.</p><ul><li>Naming</li><li>Logo</li><li>Packaging</li></ul></div>
     </div>
-    <div class="gap"><button class="pic" style="max-width:980px;margin:auto"><img src="img/pan-label.webp" loading="lazy" alt="Kairi Facts, a nutrition label for a person: calm under pressure 100 percent, minor errors caught all, last-minute changes handled, team breakdowns 0"></button></div>
-    <div class="gap"><button class="pic"><img src="img/pan-range.webp" loading="lazy" alt="One for every crisis: Kairi for group projects, Kokum for last-minute changes, Hapus for first meetings"></button></div>
-    <p class="cap">Product images are mockups.</p>
-    <p class="more"><a href="pannacea/">Open Pannacea and drop a tablet in the glass</a></p>
+  </header>
+  <div class="spread wrap">
+    <div class="duo d57">
+      <button class="pic"><img src="img/pan-photo.webp" width="747" height="1000" loading="lazy" alt="A hand holding the green Pannacea carton, with the tube, a glass of water and a cut raw mango"></button>
+      <button class="pic"><img src="img/pan-label.webp" width="1920" height="1702" loading="lazy" alt="Kairi Facts, a nutrition label for a person: calm under pressure 100 percent, team breakdowns 0"></button>
+    </div>
+    <div class="duo d75">
+      <button class="pic"><img src="img/pan-range.webp" loading="lazy" alt="One for every crisis: Kairi for group projects, Kokum for last-minute changes, Hapus for first meetings"></button>
+      <dl class="facts">
+        <div><dt>The mark</dt><dd>A kairi, the raw mango, drawn as a paisley, with a tablet at its heart.</dd></div>
+        <div><dt>The pack</dt><dd>A carton folded from one A4 sheet.</dd></div>
+        <div><dt>The range</dt><dd>Three flavours, one for every crisis.</dd></div>
+      </dl>
+    </div>
+    <p class="more"><span class="cap">Product images are mockups.</span><a href="pannacea/">Open Pannacea and drop a tablet in the glass</a></p>
   </div>
 </section>
 
 <!-- ================= FEATURE: UNPLUGGED ALTITUDE ================= -->
-<section class="pg" id="unplugged">
-  <div class="wrap">
-    <div class="sh"><span><b>Feature</b> · Advertising campaign</span><span>p. 46</span></div>
-    <h2 class="tt">Unplugged<br>Altitude</h2>
-    <div class="lede"><p>A tourism campaign for Nagaland, built on its music. Five tracks, each recorded higher than the last. The album is the itinerary.</p><ul><li>Campaign strategy</li><li>Six media</li><li>SoundMap (UI/UX)</li></ul></div>
-    <div class="vid"><video data-auto muted loop playsinline preload="none" poster="media/unp-climb.jpg" aria-label="Motion piece: the five tracks climb from 145 metres to 2,133 metres"><source src="media/unp-climb.mp4" type="video/mp4"></video></div>
-    <div class="toy gap">
+<section class="pj" id="unplugged">
+  <header class="op" data-fx="wave">
+    <canvas class="amb" aria-hidden="true"></canvas>
+    <div class="wrap opin">
+      <div class="sh"><span><b>Feature</b> · Advertising campaign</span><span>p. 46</span></div>
+      <h2 class="tt"><span>Unplugged</span><span>Altitude</span></h2>
+      <div class="lede"><p>A tourism campaign for Nagaland, built on its music. Five tracks, each recorded higher than the last. The album is the itinerary.</p><ul><li>Campaign strategy</li><li>Six media</li><li>SoundMap (UI/UX)</li></ul></div>
+    </div>
+  </header>
+  <div class="spread wrap">
+    <div class="toy">
       <div class="striphead"><div><h3>Every song has an address</h3><p class="hint">Tap a stop to hear it climb. The notes are made by this page, not taken from the album.</p></div><button class="btn" id="climbBtn" type="button">Play the climb</button></div>
       <div class="climbwrap"><svg class="climb" id="climb" viewBox="0 0 1200 560" role="group" aria-label="Five recording stops: After Dark, Dimapur, 145 metres; Log Drum, Mon, 655 metres; Harvest Song, Mokokchung, 1,325 metres; First Chord, Kohima, 1,444 metres; The Tati Drone, Pfutsero, 2,133 metres"></svg></div>
     </div>
-    <ol class="steps gap">
+    <div class="duo">
+      <button class="pic"><img src="img/unp-08.webp" width="2400" height="1350" loading="lazy" alt="The SoundMap microsite: every pin streams its track"></button>
+      <button class="pic"><img src="img/unp-04.webp" width="2400" height="1350" loading="lazy" alt="The record: a vinyl gatefold with the musician on the front"></button>
+    </div>
+    <div class="duo">
+      <button class="pic"><img src="img/unp-06.webp" width="2400" height="1350" loading="lazy" alt="A billboard that plays track 05, then reveals Pfutsero, 2,133 metres"></button>
+      <button class="pic"><img src="img/unp-07.webp" width="2400" height="1350" loading="lazy" alt="A guessing game in three Instagram Stories"></button>
+    </div>
+    <ol class="steps">
       <li><b>Hear</b>A real record, sent to 300 music cafés, record stores and creators.</li>
       <li><b>Trace</b>A billboard that plays, the SoundMap, and a guessing game in Stories.</li>
       <li><b>Experience</b>The trip itself, ending at a live session in Pfutsero.</li>
     </ol>
-    <div class="grid2 gap">
-      <button class="pic wide"><img src="img/unp-08.webp" width="2400" height="1350" loading="lazy" alt="The SoundMap microsite: every pin streams its track, with permits, homestays and the next live session"></button>
-      <button class="pic"><img src="img/unp-04.webp" width="2400" height="1350" loading="lazy" alt="The record: a vinyl gatefold with the musician on the front"></button>
-      <button class="pic"><img src="img/unp-06.webp" width="2400" height="1350" loading="lazy" alt="A billboard that plays track 05, then reveals Pfutsero, 2,133 metres"></button>
-      <button class="pic"><img src="img/unp-07.webp" width="2400" height="1350" loading="lazy" alt="A guessing game in three Instagram Stories"></button>
-      <button class="pic"><img src="img/unp-10.webp" width="2400" height="1350" loading="lazy" alt="Three routes, one belongs only to Nagaland: sound as navigation was chosen"></button>
-    </div>
-    <p class="cap">Media shown as mockups.</p>
-    <p class="more"><a href="https://claude.ai/artifact/P1fZEbzhiFFQzFUjE8bGiz" target="_blank" rel="noopener">Read the full campaign<small>22 pages</small></a></p>
+    <p class="more"><span class="cap">Media shown as mockups.</span><a href="https://claude.ai/artifact/P1fZEbzhiFFQzFUjE8bGiz" target="_blank" rel="noopener">Read the full campaign<small>22 pages</small></a></p>
   </div>
 </section>
 
 <!-- ================= SHORT READS ================= -->
-<div class="sr" id="short"><h2>Short reads</h2><p>Three more projects: a chai brand, a skincare launch, and a craft box you can buy.</p></div>
+<div class="sr" id="short"><h2>Short reads</h2><p>Three more: a chai brand, a skincare launch, and a craft box you can buy.</p></div>
 
-<section class="pg" id="ghoont" data-f="1">
-  <div class="wrap">
-    <div class="sh"><span><b>Short read</b> · Brand identity, concept</span><span>p. 58</span></div>
-    <h2 class="tt">Ghoont</h2>
-    <div class="lede"><p>Chai with a fizz. A sparkling chai brand for the 4 pm slump.</p><ul><li>Brand identity</li><li>Packaging</li><li>Outdoor, social</li></ul></div>
-    <div class="two mid">
-      <div class="cans" id="cans">
-        <button type="button" aria-pressed="false" data-f="0" data-n="Elaichi nimbu" aria-label="Shake elaichi nimbu"><img src="img/st-can1.webp" width="229" height="582" alt=""></button>
-        <button type="button" aria-pressed="true" data-f="1" data-n="Masala kadak" aria-label="Shake masala kadak"><img src="img/st-can2.webp" width="244" height="622" alt=""></button>
-        <button type="button" aria-pressed="false" data-f="2" data-n="Adrak tulsi" aria-label="Shake adrak tulsi"><img src="img/st-can3.webp" width="230" height="582" alt=""></button>
-      </div>
-      <div class="toy"><p class="hint" style="margin:0">Tap a can</p><p class="flav" id="flav" aria-live="polite">Masala kadak</p>
-        <dl class="facts two-col" style="margin-top:28px"><div><dt>The logo</dt><dd>A wordmark that fizzes, with bubbles lifting off the double o.</dd></div><div><dt>The voice</dt><dd>The back of every can says psst. It's 4 pm.</dd></div></dl></div>
+<section class="pj" id="ghoont">
+  <header class="op" data-fx="bubbles">
+    <canvas class="amb" aria-hidden="true"></canvas>
+    <div class="wrap opin">
+      <div class="sh"><span><b>Short read</b> · Brand identity, concept</span><span>p. 58</span></div>
+      <h2 class="tt"><span>Ghoont</span></h2>
+      <div class="lede"><p>Chai with a fizz. A sparkling chai brand for the 4 pm slump.</p><ul><li>Brand identity</li><li>Packaging</li><li>Outdoor, social</li></ul></div>
     </div>
-    <div class="gap"><button class="pic"><img src="img/ghoont-board.webp" width="2016" height="1134" loading="lazy" alt="Ghoont billboard above a busy road: 4 pm reset, with three cans on a marigold ground"></button></div>
-    <p class="cap">Concept project for a fictional brand. Pack and outdoor images are mockups.</p>
-    <p class="more"><a href="https://claude.ai/artifact/SFQkTfogmvddPWfdYBsnbR" target="_blank" rel="noopener">Read the full project<small>17 slides</small></a></p>
+  </header>
+  <div class="spread wrap">
+    <div class="duo d57">
+      <div class="canbox">
+        <div class="cans" id="cans">
+          <button type="button" aria-pressed="false" data-n="Elaichi nimbu" aria-label="Shake elaichi nimbu"><img src="img/st-can1.webp" width="229" height="582" alt=""></button>
+          <button type="button" aria-pressed="true" data-n="Masala kadak" aria-label="Shake masala kadak"><img src="img/st-can2.webp" width="244" height="622" alt=""></button>
+          <button type="button" aria-pressed="false" data-n="Adrak tulsi" aria-label="Shake adrak tulsi"><img src="img/st-can3.webp" width="230" height="582" alt=""></button>
+        </div>
+        <p class="hint">Tap a can</p><p class="flav" id="flav" aria-live="polite">Masala kadak</p>
+      </div>
+      <button class="pic"><img src="img/ghoont-board.webp" width="2016" height="1134" loading="lazy" alt="Ghoont billboard above a busy road: 4 pm reset"></button>
+    </div>
+    <dl class="facts row3">
+      <div><dt>The brief</dt><dd>Chai in a can, cold and fizzy, for city professionals aged 22 to 35.</dd></div>
+      <div><dt>The logo</dt><dd>A wordmark that fizzes, with bubbles lifting off the double o.</dd></div>
+      <div><dt>The voice</dt><dd>The back of every can says psst. It's 4 pm.</dd></div>
+    </dl>
+    <p class="more"><span class="cap">Concept project for a fictional brand. Images are mockups.</span><a href="https://claude.ai/artifact/SFQkTfogmvddPWfdYBsnbR" target="_blank" rel="noopener">Read the full project<small>17 slides</small></a></p>
   </div>
 </section>
 
-<section class="pg" id="halka">
-  <div class="wrap">
-    <div class="sh"><span><b>Short read</b> · Digital marketing, pack design</span><span>p. 64</span></div>
-    <h2 class="tt">Halka</h2>
-    <div class="lede"><p>Light, refillable gel skincare for India's humid coastal cities. Built for 85% humidity. Proven at 6 pm.</p><ul><li>Marketing plan</li><li>Pack design</li></ul></div>
-    <div class="two mid">
-      <div class="glass" id="glass"><img src="img/halka-garden.webp" width="1200" height="1501" alt="Halka bottle, dropper, jar and tube on a stone ledge in front of leaves"><canvas id="fog" width="480" height="600" aria-hidden="true"></canvas></div>
+<section class="pj" id="halka">
+  <header class="op" data-fx="drops">
+    <canvas class="amb" aria-hidden="true"></canvas>
+    <div class="wrap opin">
+      <div class="sh"><span><b>Short read</b> · Digital marketing, pack design</span><span>p. 64</span></div>
+      <h2 class="tt"><span>Halka</span></h2>
+      <div class="lede"><p>Light, refillable gel skincare for India's humid coastal cities. Built for 85% humidity. Proven at 6 pm.</p><ul><li>Marketing plan</li><li>Pack design</li></ul></div>
+    </div>
+  </header>
+  <div class="spread wrap">
+    <div class="duo d57">
+      <div class="glass" id="glass"><img src="img/halka-garden.webp" width="1200" height="1501" alt="Halka bottle, dropper, jar and tube on a stone ledge in front of leaves"><canvas id="fog" width="480" height="600" aria-hidden="true"></canvas><span class="wipe">Wipe the glass</span></div>
       <div>
-        <p class="hint" style="margin:0 0 20px">Humid in here. Wipe the glass.</p>
-        <dl class="facts two-col">
+        <button class="pic"><img src="img/halka-packs.webp" width="2200" height="752" loading="lazy" alt="Four dark green Halka packs numbered 01 to 04, each with a humidity gauge marked at 85"></button>
+        <dl class="facts" style="margin-top:28px">
           <div><dt>The work</dt><dd>A four part plan, from strategy to paid ads.</dd></div>
           <div><dt>The packs</dt><dd>A humidity gauge on every pack, marked at 85.</dd></div>
         </dl>
+        <p class="more" style="margin-top:22px">
+          <a href="https://claude.ai/artifact/6CfcyhW4A1ACmNQdzfqUws" target="_blank" rel="noopener">Strategy</a>
+          <a href="https://claude.ai/artifact/LTCBxWaXCiN3AC1NHWb7uD" target="_blank" rel="noopener">Content</a>
+          <a href="https://claude.ai/artifact/5qFy4cXuExKCvdhSZEH7G6" target="_blank" rel="noopener">Search and PR</a>
+          <a href="https://claude.ai/artifact/KoRtEVa7VTpRbBGgbvC1Dh" target="_blank" rel="noopener">Paid ads</a>
+        </p>
       </div>
     </div>
-    <div class="gap"><button class="pic"><img src="img/halka-packs.webp" width="2200" height="752" loading="lazy" alt="Four dark green Halka packs numbered 01 to 04, each with a humidity gauge marked at 85"></button></div>
-    <p class="cap">Pack images are mockups.</p>
-    <p class="more">
-      <a href="https://claude.ai/artifact/6CfcyhW4A1ACmNQdzfqUws" target="_blank" rel="noopener">Strategy</a>
-      <a href="https://claude.ai/artifact/LTCBxWaXCiN3AC1NHWb7uD" target="_blank" rel="noopener">Content</a>
-      <a href="https://claude.ai/artifact/5qFy4cXuExKCvdhSZEH7G6" target="_blank" rel="noopener">Search and PR</a>
-      <a href="https://claude.ai/artifact/KoRtEVa7VTpRbBGgbvC1Dh" target="_blank" rel="noopener">Paid ads</a>
-    </p>
   </div>
 </section>
 
-<section class="pg" id="journal">
-  <div class="wrap">
-    <div class="sh"><span><b>Short read</b> · Packaging and product design</span><span>p. 70</span></div>
-    <h2 class="tt">The Vintage Chapter</h2>
-    <div class="lede"><p>A craft and journaling box for Unwynd. The brief gave only a theme and the contents. It is on sale now.</p><ul><li>Packaging</li><li>Product design</li></ul></div>
-    <div class="two mid">
-      <div><button class="box" id="box" type="button" aria-pressed="false" aria-label="Turn the box around"><span><img src="img/journal-front.webp" width="1200" height="1622" loading="lazy" alt="Front of the box, The Vintage Chapter, with a teal and brown vintage collage"><img src="img/journal-back.webp" width="1200" height="1622" loading="lazy" alt="Back of the box with the contents around a woman writing at a desk"></span></button>
-      <p class="hint" style="text-align:center">Tap the box to turn it around.</p></div>
-      <dl class="facts two-col">
-        <div><dt>Inside</dt><dd>A 156 page journal, 200+ stickers, 10 papers, 2 washi tapes.</dd></div>
-        <div><dt>On sale</dt><dd>Hamleys, Amazon, Unwynd and Blinkit.</dd></div>
-      </dl>
+<section class="pj" id="journal">
+  <header class="op" data-fx="paper">
+    <canvas class="amb" aria-hidden="true"></canvas>
+    <div class="wrap opin">
+      <div class="sh"><span><b>Short read</b> · Packaging and product design</span><span>p. 70</span></div>
+      <h2 class="tt"><span>The Vintage</span><span>Chapter</span></h2>
+      <div class="lede"><p>A craft and journaling box for Unwynd. The brief gave only a theme and the contents. It is on sale now.</p><ul><li>Packaging</li><li>Product design</li></ul></div>
     </div>
-    <div class="gap"><button class="pic" style="max-width:900px;margin:auto"><img src="img/journal-items.webp" width="1400" height="1400" loading="lazy" alt="Everything in the box laid out and labelled"></button></div>
-    <p class="more"><a href="https://www.amazon.in/dp/B0FZJRG9FJ" target="_blank" rel="noopener">See it on Amazon</a></p>
+  </header>
+  <div class="spread wrap">
+    <div class="duo d57">
+      <div><button class="box" id="box" type="button" aria-pressed="false" aria-label="Turn the box around"><span><img src="img/journal-front.webp" width="1200" height="1622" loading="lazy" alt="Front of the box, The Vintage Chapter"><img src="img/journal-back.webp" width="1200" height="1622" loading="lazy" alt="Back of the box with the contents"></span></button>
+      <p class="hint" style="text-align:center">Tap the box to turn it around.</p></div>
+      <div>
+        <button class="pic"><img src="img/journal-items.webp" width="1400" height="1400" loading="lazy" alt="Everything in the box laid out and labelled"></button>
+        <dl class="facts" style="margin-top:28px">
+          <div><dt>Inside</dt><dd>A 156 page journal, 200+ stickers, 10 papers, 2 washi tapes.</dd></div>
+          <div><dt>On sale</dt><dd>Hamleys, Amazon, Unwynd and Blinkit.</dd></div>
+        </dl>
+        <p class="more" style="margin-top:22px"><a href="https://www.amazon.in/dp/B0FZJRG9FJ" target="_blank" rel="noopener">See it on Amazon</a></p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -660,7 +684,7 @@ function drawRoute(){const r=svg.getBoundingClientRect(),k=calm?1:clamp((innerHe
 
 /* ---------- GHOONT: shake a can ---------- */
 const gh=$('#ghoont'),cans=$$('#cans button');
-cans.forEach(b=>b.onclick=()=>{cans.forEach(c=>c.setAttribute('aria-pressed',c===b));gh.dataset.f=b.dataset.f;$('#flav').textContent=b.dataset.n;
+cans.forEach(b=>b.onclick=()=>{cans.forEach(c=>c.setAttribute('aria-pressed',c===b));$('#flav').textContent=b.dataset.n;
   b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake')});
 
 /* ---------- HALKA: fog the glass, wipe it clean, it fogs again ---------- */
@@ -688,10 +712,82 @@ lb.addEventListener('click',()=>lb.close());
 $('#copy').onclick=e=>{navigator.clipboard?.writeText('moremansi24625@gmail.com').then(()=>{e.target.textContent='Copied';setTimeout(()=>e.target.textContent='Copy email',1600)})};
 const toTop=$('#toTop'),contents=$('#contents'),fin=$('#fin');
 
+/* ---------- titles: each line fitted to the width, never wider than the opener allows ---------- */
+const tts=$$('.op .tt');
+function fitTitles(){tts.forEach(t=>{const lines=[...t.children];t.style.fontSize='100px';
+  const cs=getComputedStyle(t.parentNode),box=t.parentNode.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),w=Math.max(...lines.map(l=>l.offsetWidth)),op=t.closest('.op');
+  const maxH=(Math.min(op.clientHeight||innerHeight*.88,860)*.62)/(lines.length*.86);
+  t.style.fontSize=Math.max(40,Math.min(100*box/w*.99,maxH,330))+'px'})}
+
+/* ---------- living backgrounds: one small loop, only for openers on screen ---------- */
+const FX={
+  bubbles(c,x,w,h,s){ // Ghoont: soda bubbles rising, wobbling, popping at the top
+    if(!s.b){s.b=[];for(let i=0;i<70;i++)s.b.push(nb(true))}
+    function nb(any){const r=rnd(2,16)*(Math.random()<.12?1.8:1);return{x:rnd(0,w),y:any?rnd(0,h):h+r+rnd(0,80),r,v:rnd(.25,.9)*(1+r/30),p:rnd(0,7),a:rnd(.25,.55)}}
+    x.clearRect(0,0,w,h);x.lineWidth=1.6*s.d;
+    s.b.forEach((b,i)=>{b.y-=b.v*s.d;b.p+=.03;const bx=b.x+Math.sin(b.p)*6*s.d;
+      x.strokeStyle=`rgba(44,21,12,${b.a})`;x.beginPath();x.arc(bx,b.y,b.r*s.d,0,7);x.stroke();
+      x.fillStyle='rgba(255,255,255,.5)';x.beginPath();x.arc(bx-b.r*.35*s.d,b.y-b.r*.35*s.d,b.r*.22*s.d,0,7);x.fill();
+      if(b.y<-30)s.b[i]=nb(false)})},
+  fizz(c,x,w,h,s){ // Pannacea: a tablet fizzing, a dense column of fine bubbles, a few strays
+    if(!s.b){s.b=[];s.t=0}
+    s.t++;const narrow=w/s.d<700,wl=narrow?.3:.55,tx=w*(narrow?.82:.84),ty=h*(narrow?.42:.8);
+    for(let i=0;i<4;i++)s.b.push({x:tx+rnd(-30,30)*s.d,y:ty,r:rnd(1,4.5)*s.d,v:rnd(1,3)*s.d,p:rnd(0,7)});
+    if(Math.random()<.3)s.b.push({x:rnd(0,w),y:h+10,r:rnd(1.5,5)*s.d,v:rnd(.4,1.2)*s.d,p:rnd(0,7)});
+    x.clearRect(0,0,w,h);
+    x.fillStyle='rgba(255,255,255,.07)';x.fillRect(0,h*wl,w,h*(1-wl));
+    x.strokeStyle='rgba(255,255,255,.35)';x.lineWidth=1.5*s.d;x.beginPath();x.moveTo(0,h*wl);
+    for(let X=0;X<=w;X+=20*s.d)x.lineTo(X,h*wl+Math.sin(X/60/s.d+s.t/30)*3*s.d);x.stroke();
+    s.b=s.b.filter(b=>{b.y-=b.v;b.p+=.12;const bx=b.x+Math.sin(b.p)*1.6*s.d;x.fillStyle=`rgba(245,255,230,${b.y<h*wl?.25:.7})`;x.beginPath();x.arc(bx,b.y,b.r,0,7);x.fill();return b.y>-10});if(s.b.length>900)s.b.splice(0,s.b.length-900);
+    const bob=Math.sin(s.t/40)*4*s.d;x.fillStyle='#EEF3DA';x.beginPath();x.ellipse(tx,ty+bob,34*s.d,12*s.d,0,0,7);x.fill();
+    x.strokeStyle='#6A9A1F';x.lineWidth=3*s.d;x.beginPath();x.moveTo(tx-12*s.d,ty+bob);x.lineTo(tx+12*s.d,ty+bob);x.stroke()},
+  film(c,x,w,h,s){ // HALIDE: film grain, a slow light leak, perforations advancing
+    s.t=(s.t||0)+1;x.clearRect(0,0,w,h);
+    const g=x.createRadialGradient(w*(.5+.35*Math.sin(s.t/260)),h*.35,0,w*.5,h*.35,w*.6);g.addColorStop(0,'rgba(200,200,210,.10)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,w,h);
+    for(let i=0;i<500;i++){x.fillStyle=`rgba(255,255,255,${Math.random()*.07})`;x.fillRect(Math.random()*w,Math.random()*h,1.4*s.d,1.4*s.d)}
+    const step=46*s.d,off=(s.t*.6*s.d)%step;x.fillStyle='rgba(236,236,238,.10)';
+    for(let X=-step+off;X<w+step;X+=step){x.beginPath();x.roundRect(X,10*s.d,22*s.d,14*s.d,3*s.d);x.roundRect(X,h-24*s.d,22*s.d,14*s.d,3*s.d);x.fill()}
+    x.fillStyle='rgba(255,59,48,.85)';x.beginPath();x.roundRect(((w*.62+off*3)%w),10*s.d,22*s.d,14*s.d,3*s.d);x.fill()},
+  stars(c,x,w,h,s){ // Space: drifting dots that twinkle, the book's black and white on orange
+    if(!s.p){s.p=[];for(let i=0;i<120;i++)s.p.push({x:rnd(0,w),y:rnd(0,h),r:rnd(.8,2.6),v:rnd(.05,.3),k:Math.random()<.25,t:rnd(0,7)})}
+    x.clearRect(0,0,w,h);s.p.forEach(p=>{p.x-=p.v*s.d;p.t+=.03;if(p.x<-5)p.x=w+5;
+      x.fillStyle=p.k?`rgba(255,255,255,${.5+.5*Math.sin(p.t)})`:`rgba(17,17,17,${.35+.25*Math.sin(p.t)})`;x.beginPath();x.arc(p.x,p.y,p.r*s.d,0,7);x.fill()})},
+  wave(c,x,w,h,s){ // Unplugged: a sound wave climbing like the album, contour lines breathing
+    s.t=(s.t||0)+1;x.clearRect(0,0,w,h);
+    for(let k=0;k<7;k++){x.strokeStyle=`rgba(243,230,216,${.05+k*.012})`;x.lineWidth=1.2*s.d;x.beginPath();
+      for(let X=0;X<=w;X+=14*s.d){const Y=h*(.86-k*.07)-X/w*h*.22+Math.sin(X/(180*s.d)+s.t/90+k)*10*s.d;X?x.lineTo(X,Y):x.moveTo(X,Y)}x.stroke()}
+    x.strokeStyle='rgba(217,119,75,.75)';x.lineWidth=2*s.d;x.beginPath();
+    for(let X=0;X<=w;X+=4*s.d){const env=Math.sin(X/w*Math.PI);const Y=h*.24-X/w*h*.12+Math.sin(X/(16*s.d)+s.t/6)*Math.sin(X/(90*s.d)-s.t/40)*34*s.d*env;X?x.lineTo(X,Y):x.moveTo(X,Y)}x.stroke()},
+  drops(c,x,w,h,s){ // Halka: condensation, small beads and the odd drop running down
+    if(!s.d0){s.d0=[];for(let i=0;i<220;i++)s.d0.push({x:rnd(0,w),y:rnd(0,h),r:rnd(1,3.2)});s.run=[]}
+    if(Math.random()<.025)s.run.push({x:rnd(0,w),y:rnd(0,h*.4),r:rnd(4,7),v:rnd(.6,1.6),tr:[]});
+    x.clearRect(0,0,w,h);x.fillStyle='rgba(220,234,223,.10)';x.fillRect(0,0,w,h);
+    const bead=(X,Y,r)=>{x.fillStyle='rgba(220,234,223,.35)';x.beginPath();x.arc(X,Y,r,0,7);x.fill();x.fillStyle='rgba(255,255,255,.55)';x.beginPath();x.arc(X-r*.3,Y-r*.3,r*.35,0,7);x.fill()};
+    s.d0.forEach(d=>bead(d.x,d.y,d.r*s.d));
+    s.run=s.run.filter(d=>{d.y+=d.v*s.d;d.x+=Math.sin(d.y/40)*.3;d.tr.push([d.x,d.y]);if(d.tr.length>60)d.tr.shift();
+      x.strokeStyle='rgba(220,234,223,.18)';x.lineWidth=d.r*s.d*.9;x.lineCap='round';x.beginPath();d.tr.forEach(([X,Y],i)=>i?x.lineTo(X,Y):x.moveTo(X,Y));x.stroke();
+      bead(d.x,d.y,d.r*s.d);return d.y<h+20})},
+  paper(c,x,w,h,s){ // The Vintage Chapter: paper scraps and washi tape drifting down
+    const C=['#17302D','#8A5A3B','#F4ECD8','#C46A3C','#E3C9A0','#2F6B63'];
+    if(!s.p){s.p=[];for(let i=0;i<30;i++)s.p.push(np(true))}
+    function np(any){return{x:rnd(0,w),y:any?rnd(0,h):-40,w:rnd(14,44),h:rnd(8,22),r:rnd(0,7),vr:rnd(-.01,.01),v:rnd(.3,.8),sx:rnd(0,7),c:C[Math.floor(rnd(0,C.length))],t:Math.random()<.35}}
+    x.clearRect(0,0,w,h);s.p.forEach((p,i)=>{p.y+=p.v*s.d;p.sx+=.01;p.r+=p.vr;const px=p.x+Math.sin(p.sx)*20*s.d;
+      x.save();x.translate(px,p.y);x.rotate(p.r);x.globalAlpha=w/s.d<700?.5:.85;x.fillStyle=p.c;x.fillRect(-p.w*s.d/2,-p.h*s.d/2,p.w*s.d,p.h*s.d);
+      if(p.t){x.fillStyle='rgba(255,255,255,.35)';for(let k=-p.w/2;k<p.w/2;k+=6)x.fillRect(k*s.d,-p.h*s.d/2,2*s.d,p.h*s.d)}
+      x.restore();if(p.y>h+40)s.p[i]=np(false)})}
+};
+const amb=$$('.op[data-fx]').map(op=>{const c=op.querySelector('.amb'),x=c.getContext('2d');return{op,c,x,fx:FX[op.dataset.fx],s:{},on:false}});
+function sizeAmb(){amb.forEach(a=>{const d=Math.min(devicePixelRatio||1,2);a.c.width=a.op.clientWidth*d;a.c.height=a.op.clientHeight*d;a.s={d};if(calm)a.fx(a.c,a.x,a.c.width,a.c.height,a.s)})}
+const ambIO=new IntersectionObserver(e=>e.forEach(t=>{const a=amb.find(a=>a.op===t.target);a.on=t.isIntersecting}),{rootMargin:'100px'});
+amb.forEach(a=>ambIO.observe(a.op));
+let last=0;function ambLoop(t){requestAnimationFrame(ambLoop);if(calm||document.hidden)return;if(t-last<15)return;last=t;
+  amb.forEach(a=>{if(a.on&&a.c.width)a.fx(a.c,a.x,a.c.width,a.c.height,a.s)})}
+requestAnimationFrame(ambLoop);
+
 /* ---------- one scroll loop ---------- */
 function frame(){develop();drawRoute();const c=contents.getBoundingClientRect(),f=fin.getBoundingClientRect();toTop.classList.toggle('on',c.bottom<0&&f.top>innerHeight*.5)}
 let tick=false;addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(()=>{tick=false;frame()})}},{passive:true});
-addEventListener('resize',frame);frame();
+let lw=0;const rs=()=>{if(innerWidth!==lw){lw=innerWidth;fitTitles();sizeAmb()}frame()};addEventListener('resize',rs);document.fonts.ready.then(()=>{lw=0;rs()});rs();
 }
 </script>
 </body>
