@@ -701,7 +701,7 @@ $('#halka .hit').addEventListener('click',e=>{const a=ambOf('halka'),r=a.c.getBo
   b.addEventListener('pointerdown',e=>{down=true;x0=e.clientX;r0=ry;mv=0});
   b.addEventListener('pointermove',e=>{if(!down)return;const d=e.clientX-x0;mv=Math.max(mv,Math.abs(d));if(mv>6){if(!b.classList.contains('drag')){b.classList.add('drag');try{b.setPointerCapture(e.pointerId)}catch(_){}}set(r0+d*.75)}});
   const up=()=>{if(!down)return;down=false;b.classList.remove('drag');if(mv>6){const d=ry-r0;set(r0+(Math.abs(d)>40?Math.sign(d)*Math.max(180,Math.round(Math.abs(d)/180)*180):0))}};
-  ['pointerup','pointercancel','lostpointercapture'].forEach(n=>b.addEventListener(n,up));
+  ['pointerup','pointercancel'].forEach(n=>b.addEventListener(n,up));
   b.addEventListener('click',()=>{if(mv>6){mv=0;return}set(Math.round(ry/180)*180+180)});
   arrive($('#journal .hero'),.35,()=>{if(ry===0){set(-52);setTimeout(()=>{if(!down&&ry===-52)set(0)},620)}})}
 
