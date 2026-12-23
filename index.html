@@ -151,6 +151,13 @@ p,li,dd{text-wrap:pretty}
 .silver input{width:min(100%,320px);padding:6px 0;background:none;border:0;border-bottom:2px solid #111;border-radius:0;font:500 16px "Martian Mono",monospace;text-transform:uppercase;letter-spacing:.08em}
 .silver input:focus{outline:0;border-color:#FF3B30}
 
+.silver .day{position:absolute;top:18px;left:var(--pad);right:auto;text-align:left;font:500 12px/1 "Martian Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:rgba(17,17,19,.5)}
+.silver .day small{display:none}
+.silver label{position:absolute;left:0;right:0;bottom:22px;display:flex;justify-content:center}
+.silver input{width:min(70%,240px);padding:5px 0;text-align:center;background:none;border:0;border-bottom:1px solid rgba(17,17,19,.3);border-radius:0;font:500 12px "Martian Mono",monospace;text-transform:uppercase;letter-spacing:.12em;color:#111}
+.silver input::placeholder{color:rgba(17,17,19,.45)}
+.silver input:focus{outline:0;border-color:#FF3B30}
+
 /* 02 SPACE: the book's orange and black. Title in Barlow Condensed */
 #space{--o:#F05A22;--oi:#111;--b:#F4E9E1;--c:#1C1410;--k:#E2582C;--r:3px}
 #space .tt{font:900 100px/.86 "Barlow Condensed",sans-serif;text-transform:uppercase}
@@ -384,7 +391,7 @@ dialog button{background:var(--paper);color:var(--ink)}
     <div class="silver" id="silver">
       <p class="day"><span id="dayN">Day 1</span><small id="daySay">Barely there. Scroll to wear it.</small></p>
       <p class="eng" id="eng">Wear it.<br>Let it develop.</p>
-      <label>Silver darkens with wear, so HALIDE engraves the inside and lets it show.<input id="word" maxlength="20" placeholder="Engrave your own word" autocomplete="off" spellcheck="false" aria-label="Engrave your own word"></label>
+      <label><input id="word" maxlength="20" placeholder="Type your own word" autocomplete="off" spellcheck="false" aria-label="Engrave your own word"></label>
     </div>
     <div class="duo">
       <button class="pic"><img src="img/hal-04.webp" width="2400" height="1350" loading="lazy" alt="HALIDE pack: every ring is a frame on a roll"></button>
