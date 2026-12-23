@@ -282,10 +282,9 @@ dialog button{position:fixed;top:14px;right:14px;min-height:46px;padding:8px 20p
 /* ===== CHROME: paper and ink around the work; each project brings its own colour and title font ===== */
 :root{--paper:#F2EEE6;--ink:#161514}
 body{font-synthesis:none;color:var(--ink)}
-.open{--y:var(--paper);background:var(--ink)}
+.open{background:var(--ink)}
 .back{background:var(--paper);color:var(--ink)}
 .spine{background:var(--ink);color:var(--paper)}
-.mast b{--d:rgba(0,0,0,.55)}
 .toc a:hover,.toc a:focus-visible{background:var(--ink);color:var(--paper);box-shadow:-10px 0 var(--ink),10px 0 var(--ink)}
 .contents{background:var(--paper);color:var(--ink)}
 .contents .intro{font:450 clamp(19px,1.6vw,25px)/1.4 "Archivo",sans-serif;letter-spacing:-.01em}
@@ -300,9 +299,7 @@ body{font-synthesis:none;color:var(--ink)}
 .about dl div:first-child dd::first-letter{color:inherit;font-family:"Bodoni Moda",serif}
 .about .say::before{color:#A9A39A}
 .about .by{font:450 17px/1.4 "Archivo",sans-serif}
-.fin h2{color:var(--paper)}.fin h2 span{color:#A9A39A}
-.mail{font-family:"Archivo",sans-serif;font-weight:500}
-.mail:hover{color:#A9A39A}
+.mail:hover{color:#FFC526}
 .toTop{background:var(--paper);color:var(--ink);box-shadow:0 4px 14px rgba(0,0,0,.18)}
 dialog button{background:var(--paper);color:var(--ink)}
 @media (max-width:860px){
