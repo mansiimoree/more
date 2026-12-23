@@ -206,7 +206,7 @@ p,li,dd{text-wrap:pretty}
 .cans button{height:93%;width:auto;padding:0;border:0;background:none;touch-action:manipulation;margin-inline:-6px}
 .cans button:nth-child(2){height:100%;z-index:1}
 .cans img{display:block;height:100%;width:auto;max-width:none;transform-origin:50% 100%}
-.cans img{transition:transform .9s cubic-bezier(.2,.8,.2,1)}.cans.pre img{transform:translateY(34%)}.cans button:nth-child(2) img{transition-delay:.09s}.cans button:nth-child(3) img{transition-delay:.18s}
+.cans img{transition:transform .9s cubic-bezier(.2,.8,.2,1)}.cans.pre img{transform:translateY(22px)}.cans button:nth-child(2) img{transition-delay:.09s}.cans button:nth-child(3) img{transition-delay:.18s}
 .cans .shake img{animation:shake .75s ease-in-out}
 @keyframes shake{15%{transform:translateY(-3%) rotate(-5deg)}32%{transform:translateY(-4%) rotate(5deg)}49%{transform:translateY(-3%) rotate(-4deg)}66%{transform:translateY(-2%) rotate(3deg)}83%{transform:rotate(-1.5deg)}}
 
@@ -677,12 +677,11 @@ const FX={
     if(!s.b){s.b=[];const n=clamp(w*h/s.d/s.d/8000,20,60);for(let i=0;i<n;i++)s.b.push(nb(true));s.n=n}
     x.clearRect(0,0,w,h);x.lineWidth=1.4*s.d;s.b=s.b.filter(b=>{b.y-=b.v*s.d;b.p+=.03;const X=b.x+Math.sin(b.p)*4*s.d,f=clamp(b.y/(h*.18),0,1);
       x.strokeStyle=`rgba(44,21,12,${.26*f})`;x.beginPath();x.arc(X,b.y,b.r*s.d,0,7);x.stroke();return b.y>-10});while(s.b.length<s.n)s.b.push(nb(false))},
-  fog(x,w,h,s,a){ // Halka: humid glass that clears by itself as the picture arrives; a touch breathes on it
-    s.run=s.run||[];s.br=s.br||[];const r=a.f.getBoundingClientRect(),seen=calm?1:(innerHeight-r.top)/r.height,k=clamp((seen-.3)/.62,0,1),e=k*k*(3-2*k);
+  fog(x,w,h,s){ // Halka: the photo is always clear; slow drops run down, and a touch leaves a soft breath
+    s.run=s.run||[];s.br=s.br||[];
     if(Math.random()<.006&&s.run.length<3)s.run.push({x:rnd(w*.06,w*.94),y:rnd(0,h*.15),r:rnd(2.4,3.8),v:rnd(.7,1.4),tr:[]});
     x.clearRect(0,0,w,h);
-    if(e<1){x.fillStyle=`rgba(226,236,229,${.86*(1-e*.55)})`;x.fillRect(0,0,w,h);if(e>0){const R=Math.hypot(w,h)*.95*e,g=x.createRadialGradient(w/2,h*.6,R*.45,w/2,h*.6,R);g.addColorStop(0,'rgba(0,0,0,1)');g.addColorStop(1,'rgba(0,0,0,0)');x.globalCompositeOperation='destination-out';x.fillStyle=g;x.fillRect(0,0,w,h);x.globalCompositeOperation='source-over'}}
-    s.br=s.br.filter(b=>{b.t+=1/60;const G=Math.min(1,b.t/.5),al=.88*G*clamp((3-b.t)/1.9,0,1),R=Math.min(w,h)*(.2+.3*G);const g=x.createRadialGradient(b.x,b.y,R*.2,b.x,b.y,R);g.addColorStop(0,`rgba(230,239,233,${al})`);g.addColorStop(1,'rgba(230,239,233,0)');x.fillStyle=g;x.fillRect(b.x-R,b.y-R,R*2,R*2);return b.t<3});
+    s.br=s.br.filter(b=>{b.t+=1/60;const G=1-Math.pow(1-Math.min(1,b.t/.8),3),al=.62*G*clamp((3-b.t)/2.1,0,1),R=Math.min(w,h)*(.14+.16*G);const g=x.createRadialGradient(b.x,b.y,R*.2,b.x,b.y,R);g.addColorStop(0,`rgba(230,239,233,${al})`);g.addColorStop(1,'rgba(230,239,233,0)');x.fillStyle=g;x.fillRect(b.x-R,b.y-R,R*2,R*2);return b.t<3});
     s.run=s.run.filter(d=>{d.y+=d.v*s.d;d.tr.push([d.x,d.y]);if(d.tr.length>70)d.tr.shift();x.strokeStyle='rgba(255,255,255,.22)';x.lineCap='round';x.lineWidth=d.r*s.d;x.beginPath();d.tr.forEach(([X,Y],i)=>i?x.lineTo(X,Y):x.moveTo(X,Y));x.stroke();
       x.fillStyle='rgba(255,255,255,.7)';x.beginPath();x.arc(d.x,d.y,d.r*s.d,0,7);x.fill();return d.y<h+20})},
 };
