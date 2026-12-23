@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mansi More, graphic designer. Portfolio 2026</title>
+<meta name="description" content="Mansi More is a graphic designer in Mumbai working in branding, packaging, editorial, advertising and UI/UX. Seven projects in one issue.">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mansi More, graphic designer">
+<meta property="og:description" content="Branding, packaging, editorial, advertising. Seven projects, one issue.">
+<meta property="og:image" content="https://mansiimoree.github.io/-portfolio-final/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/bodoni-moda.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* IDEA     A magazine with one contributor. Cover, contents (with a free sticker sheet), four features,
+            three short reads, the contributor page, and a back page that asks "Want MORE?".
+   SYSTEM   Constant: Bodoni Moda + Archivo, magazine yellow, a section line and page number opening
+            every project, hard colour cuts between pages.
+            Changes: every project keeps its own colours and its own typeface, and gets at most one small gesture. */
+@font-face{font-family:"Bodoni Moda";src:url(fonts/bodoni-moda.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:"Archivo";src:url(fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:"Anek Latin";src:url(fonts/anek.woff2) format("woff2");font-weight:100 800;font-stretch:75% 125%;font-display:swap}
+@font-face{font-family:"Martian Mono";src:url(fonts/martian.woff2) format("woff2");font-weight:100 800;font-display:swap}
+@font-face{font-family:"Barlow Condensed";src:url(fonts/barlow-condensed-latin-900-normal.woff2) format("woff2");font-weight:900;font-display:swap}
+@font-face{font-family:"Fraunces";src:url(fonts/fraunces-black-normal.woff2) format("woff2");font-weight:900;font-display:swap}
+@font-face{font-family:"Fraunces";src:url(fonts/fraunces-black-italic.woff2) format("woff2");font-weight:900;font-style:italic;font-display:swap}
+:root{--ink:#111;--y:#FFC526;--navy:#13283d;--pad:clamp(18px,3.4vw,56px)}
+*{box-sizing:border-box;margin:0;min-width:0}
+html{background:#000;-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{font:450 clamp(17px,1.3vw,20px)/1.45 "Archivo",system-ui,sans-serif;color:var(--ink);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%;height:auto}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+p,li,dd{text-wrap:pretty}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+
+/* ---------- opening: a magazine. Back cover, spine, front cover. ---------- */
+.open{--x:.35;--v:0;--y:#FFC526;position:relative;display:grid;grid-template-columns:minmax(0,1fr) clamp(26px,2.5vw,44px) minmax(0,1fr);height:100svh;min-height:480px;max-height:62vw;background:#1C5C94;color:#fff;overflow:hidden}
+.front{position:relative;container-type:inline-size;overflow:hidden;background:#000}
+.scene{position:absolute;inset:0;transform-style:preserve-3d;transform:perspective(160cqw) rotateY(calc(var(--x)*6.5deg)) rotateX(calc(var(--v)*-4deg))}
+.scene img{position:absolute;left:0;top:0;width:100%;height:auto;max-width:none;pointer-events:none}
+.fig{transform:translateZ(8cqw) scale(.975)}
+.shd{opacity:.85;transform:translate3d(calc(1.6cqw - var(--x)*2.6cqw),1.8cqw,-9cqw) scale(1.07)}
+.mast{position:absolute;left:0;right:0;top:4.6cqw;margin:0;text-align:center;font-family:"Bodoni Moda",serif;font-weight:640;color:var(--y);line-height:.72;transform:translateZ(-12cqw) scale(1.035)}
+.mast b{display:block;font-weight:inherit;font-size:32.6cqw;letter-spacing:-.03em;margin-left:-.03em;white-space:nowrap;--d:#9C680A;text-shadow:calc(var(--x)*0.16cqw) 0.11cqw 0 var(--d),calc(var(--x)*0.32cqw) 0.22cqw 0 var(--d),calc(var(--x)*0.48cqw) 0.33cqw 0 var(--d),calc(var(--x)*0.64cqw) 0.44cqw 0 var(--d),calc(var(--x)*0.80cqw) 0.55cqw 0 var(--d)}
+.fade{position:absolute;inset:66% -10% -8%;background:linear-gradient(transparent,rgba(0,0,0,.42) 45%,rgba(0,0,0,.86));transform:translateZ(9cqw);pointer-events:none}
+.lines{position:absolute;inset:0;padding:0 5cqw 4.8cqw;z-index:3;transform:translate3d(calc(var(--x)*.9cqw),0,0);pointer-events:none}.lines a{pointer-events:auto}
+.back{display:flex;flex-direction:column;justify-content:space-between;padding:clamp(24px,3vw,52px);background:var(--y);color:#13283d}
+.back .big{font-family:"Bodoni Moda",serif;font-weight:560;font-size:min(4.95vw,11svh);line-height:1.02;letter-spacing:-.035em}
+.toc{list-style:none;padding:0;margin:0}
+.toc a{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:clamp(9px,1.5svh,16px) 0;border-top:1.5px solid currentColor;text-decoration:none;font-size:clamp(17px,1.45vw,24px);font-weight:640;letter-spacing:-.015em}
+.toc a span{font-weight:450;font-size:.84em;letter-spacing:0}
+.toc a:hover,.toc a:focus-visible{background:#13283d;color:var(--y);box-shadow:-10px 0 #13283d,10px 0 #13283d}
+.bot{display:flex;justify-content:space-between;align-items:flex-end;font-weight:560;font-size:clamp(15px,1.1vw,18px);line-height:1.35}
+.bar{width:clamp(130px,12vw,190px);display:block}
+.spine{position:relative;z-index:2;background:#1C5C94;display:flex;align-items:center;justify-content:space-between;writing-mode:vertical-rl;padding:clamp(24px,3vw,52px) 0;font-weight:640;font-size:clamp(13px,1.05vw,17px);box-shadow:inset 5px 0 8px -4px rgba(0,0,0,.35),inset -5px 0 8px -4px rgba(0,0,0,.35)}
+.mast .f{position:absolute;z-index:2;left:3.1cqw;top:-.7cqw;font-family:"Bodoni Moda",serif;font-weight:600;font-size:8cqw;letter-spacing:.3em;line-height:.8;color:var(--y)}
+.mast b{padding-top:8.9cqw}
+.lines{display:flex;justify-content:space-between;align-items:flex-end;gap:4cqw}
+.lines .lead{font-family:"Bodoni Moda",serif;font-weight:540;font-size:6.8cqw;line-height:1;letter-spacing:-.015em;white-space:nowrap}
+.lines .yr,.lines a{font-weight:450;font-size:max(2.05cqw,12px);line-height:1.32;letter-spacing:.005em}
+.lines .yr{margin-top:1.5cqw}
+.lines ul{list-style:none;padding:0;margin:0;text-align:right}
+.lines a{display:block;padding:.85cqw 0;text-decoration:none;white-space:nowrap;text-shadow:0 1px 6px rgba(0,0,0,.55)}
+.lines li:last-child a{padding-bottom:0}
+.lines a b{display:block;font-weight:650;color:var(--y)}
+.lines .nb{display:none}@container (max-width:560px){.lines .nb{display:inline}}
+.lines a:hover b,.lines a:focus-visible b{text-decoration:underline;text-underline-offset:3px}
+@media (max-height:600px) and (min-aspect-ratio:1/1){.bot{display:none}.open{min-height:350px}.toc a{font-size:16px;padding:7px 0}}
+@media (prefers-reduced-motion:no-preference){.mast b{animation:rise 1.1s .15s cubic-bezier(.16,.8,.2,1) both}.mast .f{animation:come .6s .8s both}}
+@keyframes rise{from{transform:translateY(62%);opacity:0}25%{opacity:1}to{transform:none;opacity:1}}
+@keyframes come{from{opacity:0}to{opacity:1}}
+
+
+/* ---------- contents, with a free sticker sheet ---------- */
+.contents{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,6vw,110px);padding:clamp(64px,8vw,130px) var(--pad);background:var(--y);color:var(--navy);overflow:clip}
+.contents h2{font:560 clamp(56px,8vw,140px)/.9 "Bodoni Moda",serif;letter-spacing:-.035em}
+.contents .intro{font:540 clamp(21px,1.9vw,30px)/1.25 "Bodoni Moda",serif;letter-spacing:-.01em;max-width:22em;margin:22px 0 clamp(28px,3vw,48px)}
+.contents h3{font-weight:650;font-size:16px;margin:28px 0 6px}
+.contents ol{list-style:none;padding:0}
+.contents li a{display:grid;grid-template-columns:3.2em minmax(0,1fr) auto;gap:14px;align-items:baseline;padding:12px 0;border-top:1.5px solid currentColor;text-decoration:none}
+.contents li:last-child a{border-bottom:1.5px solid currentColor}
+.contents li a i{font:italic 560 18px "Bodoni Moda",serif}
+.contents li a b{font:600 clamp(20px,1.7vw,27px)/1.15 "Bodoni Moda",serif;letter-spacing:-.015em}
+.contents li a span{font-size:15px;text-align:right}
+.contents li a:hover,.contents li a:focus-visible{background:var(--navy);color:var(--y);box-shadow:-10px 0 var(--navy),10px 0 var(--navy)}
+.sheet{position:relative;align-self:stretch;min-height:520px;border-radius:18px;background:#fff;box-shadow:0 1px 0 rgba(0,0,0,.08),0 18px 40px rgba(19,40,61,.18);background-image:radial-gradient(#e7e1cf 1.2px,transparent 1.5px);background-size:22px 22px;touch-action:none}
+.sheet p{position:absolute;left:22px;top:18px;right:22px;display:flex;justify-content:space-between;gap:12px;font-weight:650;font-size:15px;color:var(--navy)}
+.sheet p span{font-weight:450}
+.st{position:absolute;left:0;top:0;display:block;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-user-drag:none;will-change:transform}
+.st img{width:100%;pointer-events:none;filter:drop-shadow(0 2px 2px rgba(19,40,61,.25));transition:transform .3s cubic-bezier(.3,1.6,.5,1),filter .2s}
+.st:hover img{transform:scale(1.06)}
+.st.held{cursor:grabbing}.st.held img{transform:scale(1.12);filter:drop-shadow(0 18px 14px rgba(19,40,61,.3))}
+
+/* ---------- every project opens like a magazine section ---------- */
+.pg{position:relative;padding:clamp(70px,8vw,130px) 0 clamp(70px,8vw,120px);background:var(--b);color:var(--c);overflow:clip}
+.wrap{max-width:1440px;margin:0 auto;padding-inline:var(--pad)}
+.sh{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding-bottom:12px;border-bottom:1.5px solid currentColor;font:540 clamp(17px,1.35vw,22px)/1.2 "Bodoni Moda",serif}
+.sh b{font-weight:700}
+.tt{margin:clamp(22px,3vw,44px) 0 0;line-height:.86}
+.lede{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px 48px;align-items:end;margin:clamp(18px,2.4vw,36px) 0 clamp(32px,4.4vw,68px)}
+.lede p{font:540 clamp(23px,2.5vw,40px)/1.16 "Bodoni Moda",serif;letter-spacing:-.018em;max-width:21em;text-wrap:balance}
+.lede ul{list-style:none;padding:0;justify-self:end;text-align:right;font-weight:600;line-height:1.35}
+.pic{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;overflow:hidden;border-radius:var(--r,3px)}
+.pic img{width:100%;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.pic:hover img{transform:scale(1.015)}
+.vid{position:relative;border-radius:var(--r,3px);overflow:hidden;background:#000}
+.vid video{width:100%;aspect-ratio:16/9;object-fit:cover}
+.cap{font-size:14px;opacity:.72;margin-top:10px}
+.gap{margin-top:clamp(40px,6vw,96px)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,2.6vw,40px);align-items:start}
+.two.mid{align-items:center;gap:clamp(28px,5vw,88px)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.6vw,44px)}
+.facts.two-col{grid-template-columns:repeat(2,minmax(0,1fr))}
+.facts div{padding-top:14px;border-top:3px solid var(--k,currentColor)}
+.facts dt{font-weight:650;font-size:15px;margin-bottom:6px}
+.facts dd{font:540 clamp(19px,1.6vw,26px)/1.25 "Bodoni Moda",serif;letter-spacing:-.008em}
+.more{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:clamp(36px,4.6vw,68px);font-weight:650}
+.more a{text-underline-offset:5px;text-decoration-thickness:2px}
+.more a small{font-weight:450;opacity:.75;margin-left:6px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:10px 22px;border:2px solid currentColor;border-radius:99px;background:none;font-weight:650;font-size:17px;transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.btn:hover{transform:rotate(-2deg)}
+.btn[aria-pressed=true]{background:var(--c);color:var(--b)}
+.hint{font-size:15px;opacity:.75;margin-top:8px}
+
+/* 01 HALIDE */
+#halide{--b:#0B0B0D;--c:#ECECEE;--k:#FF3B30;--r:2px}
+#halide .tt{font:650 clamp(64px,14vw,240px)/.86 "Anek Latin",sans-serif;font-stretch:125%;letter-spacing:.02em}
+.silver{position:relative;display:grid;place-items:center;min-height:min(78svh,720px);padding:70px var(--pad);border-radius:2px;overflow:hidden;color:#111;
+  background:linear-gradient(100deg,#8f9298 0%,#e4e5e8 20%,#b7babf 38%,#f6f6f7 56%,#a3a6ab 76%,#d8d9dc 100%)}
+.silver::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.12) 0 1px,rgba(0,0,0,.045) 1px 2px,transparent 2px 3px);mix-blend-mode:overlay;pointer-events:none}
+.silver .eng{position:relative;font:400 clamp(30px,6.2vw,104px)/1.12 "Martian Mono",monospace;letter-spacing:.06em;text-align:center;text-transform:uppercase;color:rgba(17,17,19,var(--a,.07));text-shadow:0 1px 0 rgba(255,255,255,.55);overflow-wrap:anywhere}
+.silver .day{position:absolute;top:20px;right:var(--pad);text-align:right;font-weight:650;font-size:clamp(20px,1.8vw,28px);line-height:1.1}
+.silver .day small{display:block;font-weight:450;font-size:14px}
+.silver label{position:absolute;left:var(--pad);right:var(--pad);bottom:20px;display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:10px 24px;font-size:15px}
+.silver input{width:min(100%,320px);padding:6px 0;background:none;border:0;border-bottom:2px solid #111;border-radius:0;font:500 16px "Martian Mono",monospace;text-transform:uppercase;letter-spacing:.08em}
+.silver input:focus{outline:0;border-color:#FF3B30}
+
+/* 02 SPACE */
+#space{--b:#F05A22;--c:#111;--k:#111;--r:3px}
+#space .tt{font:900 clamp(64px,12.4vw,210px)/.86 "Barlow Condensed",sans-serif;text-transform:uppercase}
+#space .tt i{display:inline-block;font-style:normal;will-change:transform}
+.strip{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px;margin-inline:calc(var(--pad)*-1);padding-inline:var(--pad);scrollbar-width:thin;scrollbar-color:#111 transparent}
+.strip .pic{flex:none;width:min(80vw,900px);scroll-snap-align:center}
+.striphead{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:18px}
+.striphead h3,.toy h3{font:900 clamp(30px,3.4vw,54px)/1 "Barlow Condensed",sans-serif;text-transform:uppercase}
+.arrows{display:flex;gap:8px}
+.arrows button{width:48px;height:48px;border-radius:50%;border:2px solid currentColor;background:none;font-size:20px}
+
+/* 03 PANNACEA */
+#pannacea{--b:#C5D888;--c:#17301B;--k:#17301B;--r:6px}
+#pannacea .tt{font:900 clamp(80px,15vw,260px)/.82 "Fraunces",serif;text-transform:lowercase;letter-spacing:-.035em}
+#pannacea .lede p em{font:italic 900 1em "Fraunces",serif;font-size:.92em}
+
+/* 04 UNPLUGGED ALTITUDE */
+#unplugged{--b:#17100C;--c:#F3E6D8;--k:#F0703A;--r:6px}
+#unplugged .tt{font:500 clamp(56px,10.8vw,190px)/.9 "Bodoni Moda",serif;text-transform:uppercase;letter-spacing:-.02em}
+.toy .hint{max-width:34em}
+#unplugged .toy h3{font:500 clamp(32px,3.8vw,58px)/1.05 "Bodoni Moda",serif;text-transform:none;letter-spacing:-.015em}
+.climbwrap{margin-top:12px}
+.climb{display:block;width:100%;height:auto;overflow:visible;touch-action:pan-y}
+.climb .ridge{fill:#2A1A12}.climb .ridge2{fill:#22150E}
+.climb .route{fill:none;stroke:#F0703A;stroke-width:3;stroke-dasharray:8 10}
+.climb .stem{stroke:#F3E6D8;stroke-opacity:.25;stroke-width:1.5}
+.climb g.pt{cursor:pointer;outline:none}
+.climb circle.o{fill:#17100C;stroke:#F3E6D8;stroke-width:3;transition:fill .3s}
+.climb g.on circle.o,.climb g.pt:focus-visible circle.o{fill:#F0703A;stroke:#F0703A}
+.climb circle.rg{fill:none;stroke:#F0703A;stroke-width:2;opacity:0}
+.climb g.ping circle.rg{animation:ping 1s cubic-bezier(.2,.8,.2,1)}
+@keyframes ping{from{r:14px;opacity:1}to{r:60px;opacity:0}}
+.climb .alt{fill:#F0703A;font:500 40px "Bodoni Moda",serif}
+.climb .nm{fill:#F3E6D8;font:500 24px "Bodoni Moda",serif}
+.climb .pl{fill:#F3E6D8;opacity:.6;font:500 15px "Archivo",sans-serif;letter-spacing:.06em}
+.steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.6vw,44px)}
+.steps li{padding-top:14px;border-top:3px solid #F0703A}
+.steps b{display:block;font:500 clamp(32px,3.4vw,54px)/1 "Bodoni Moda",serif;margin-bottom:10px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,1.6vw,24px)}
+.grid2 .wide{grid-column:1/-1}
+
+/* short reads opener */
+.sr{padding:clamp(56px,7vw,110px) var(--pad);background:#000;color:#fff;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 40px}
+.sr h2{font:560 clamp(56px,9vw,150px)/.88 "Bodoni Moda",serif;letter-spacing:-.035em;color:var(--y)}
+.sr p{font:540 clamp(20px,1.8vw,28px)/1.25 "Bodoni Moda",serif;max-width:20em}
+
+/* 05 GHOONT */
+#ghoont{--b:#F9AE2B;--c:#2C150C;--k:#2C150C;transition:background-color .5s,color .5s}
+#ghoont[data-f="0"]{--b:#1F6B4C;--c:#FFF3D9;--k:#FFC34D}
+#ghoont[data-f="2"]{--b:#2C1611;--c:#FFE9CC;--k:#F9AE2B}
+#ghoont .tt{font:900 clamp(80px,14vw,240px)/.86 "Fraunces",serif;letter-spacing:-.03em}
+.cans{display:flex;justify-content:center;align-items:flex-end;gap:clamp(8px,2vw,30px)}
+.cans button{flex:1;max-width:170px;padding:0;border:0;background:none;touch-action:manipulation}
+.cans img{width:100%;transition:transform .5s cubic-bezier(.3,1.6,.5,1);transform-origin:50% 100%}
+.cans button:hover img{transform:translateY(-8px) rotate(-2deg)}
+.cans [aria-pressed=true] img{transform:scale(1.07)}
+.cans .shake img{animation:shake .45s linear}
+@keyframes shake{20%{transform:rotate(-6deg) translateY(-14px)}40%{transform:rotate(6deg) translateY(-20px)}60%{transform:rotate(-5deg) translateY(-14px)}80%{transform:rotate(4deg) translateY(-6px)}}
+.flav{font:900 clamp(40px,5vw,84px)/.95 "Fraunces",serif;letter-spacing:-.02em;margin-top:14px}
+
+/* 06 HALKA */
+#halka{--b:#CBDDCF;--c:#0B3B28;--k:#FF6B2C;--r:6px}
+#halka .tt{font:800 clamp(80px,14vw,240px)/.86 "Archivo",sans-serif;font-stretch:112%;letter-spacing:-.04em}
+.glass{position:relative;border-radius:240px 240px 8px 8px;overflow:hidden;aspect-ratio:4/5;cursor:crosshair;touch-action:pan-y;max-width:560px}
+.glass img,.glass canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+/* 07 JOURNAL KIT */
+#journal{--b:#7ED3C8;--c:#17302D;--k:#17302D;--r:10px}
+#journal .tt{font:560 clamp(60px,10.4vw,180px)/.9 "Bodoni Moda",serif;letter-spacing:-.035em}
+.box{display:block;width:min(100%,430px);margin:auto;padding:0;border:0;background:none;perspective:1600px}
+.box>span{display:block;position:relative;aspect-ratio:1200/1622;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.box[aria-pressed=true]>span{transform:rotateY(180deg)}
+.box img{position:absolute;inset:0;width:100%;height:100%;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:12px}
+.box img+img{transform:rotateY(180deg)}
+
+/* contributor page */
+.about{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.45fr);gap:clamp(56px,8vw,130px) clamp(28px,6vw,110px);padding:clamp(72px,10vw,170px) var(--pad) clamp(56px,7vw,120px);background:#000;color:#fff}
+.about .say{grid-column:1/-1;max-width:17em;font:560 clamp(33px,5vw,84px)/1.08 "Bodoni Moda",serif;letter-spacing:-.022em;text-wrap:balance}
+.about .say::before{content:"\201C";display:block;font-size:2.3em;line-height:.62;color:var(--y);margin-bottom:.06em}
+.about .kick{display:block;color:var(--y);font-weight:600;font-size:16px;margin-bottom:18px}
+.about h2{font:560 clamp(44px,5.6vw,96px)/1 "Bodoni Moda",serif;letter-spacing:-.025em;text-wrap:balance}
+.about .by{margin-top:24px;font:540 clamp(19px,1.5vw,25px)/1.3 "Bodoni Moda",serif;opacity:.8}
+.about dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(24px,3.4vw,60px);align-content:start}
+.about dl div{padding:clamp(18px,1.9vw,30px) 0;border-top:3px solid var(--y)}
+.about dt{color:var(--y);font-weight:600;font-size:16px;line-height:1.3;margin-bottom:8px}
+.about dd{font:540 clamp(21px,1.8vw,31px)/1.24 "Bodoni Moda",serif;letter-spacing:-.008em}
+.about dl div:first-child dd::first-letter{float:left;font-size:3.2em;line-height:.8;padding:.05em .1em 0 0;color:var(--y)}
+
+/* back page */
+.fin{position:relative;background:#000;color:#fff;overflow:hidden;min-height:min(100svh,1100px);display:flex;align-items:flex-end}
+.fin img{position:absolute;right:0;top:0;height:100%;width:auto;max-width:none;-webkit-mask-image:linear-gradient(to right,transparent,#000 34%);mask-image:linear-gradient(to right,transparent,#000 34%)}
+.fin::before{content:"";position:absolute;z-index:1;left:0;right:0;top:0;height:20%;background:linear-gradient(#000,transparent)}
+.ft{position:relative;z-index:2;padding:0 var(--pad) clamp(28px,3.4vw,52px);width:100%}
+.fin h2{font:640 clamp(96px,18.2vw,340px)/.8 "Bodoni Moda",serif;letter-spacing:-.035em;color:#FFC526;margin-left:-.03em;white-space:nowrap}
+.fin h2 span{display:block;color:#fff;font-size:.34em;line-height:1;font-weight:540;letter-spacing:-.015em;margin:0 0 .12em .08em}
+.mail{display:inline-block;margin-top:clamp(28px,3.4vw,56px);font:540 clamp(24px,3vw,50px)/1.15 "Bodoni Moda",serif;letter-spacing:-.012em;text-decoration:none}.mail:hover{color:#FFC526}
+.lk{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:20px;font-weight:600}.lk a{text-underline-offset:5px;text-decoration-thickness:1.5px}
+
+.lk button{background:none;border:0;padding:0;font-weight:600;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1.5px}
+.cr{margin-top:26px;font-size:15px;opacity:.75}
+
+/* a small way back to the contents */
+.toTop{position:fixed;z-index:40;right:14px;bottom:14px;padding:10px 16px;border-radius:99px;background:var(--y);color:var(--navy);font-weight:650;font-size:15px;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.25);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .3s,transform .3s}
+.toTop.on{opacity:1;transform:none;pointer-events:auto}
+
+dialog{margin:auto;padding:0;border:0;background:none;max-width:96vw;max-height:94vh}
+dialog::backdrop{background:rgba(0,0,0,.9)}
+dialog img{max-width:96vw;max-height:94vh;border-radius:4px;cursor:zoom-out}
+dialog button{position:fixed;top:14px;right:14px;min-height:46px;padding:8px 20px;border:0;border-radius:99px;background:var(--y);color:var(--navy);font-weight:700}
+
+@media (max-width:760px),(max-aspect-ratio:1/1){
+  .open{display:block;height:auto;min-height:0;max-height:none}
+  .back,.spine{display:none}
+  .front{aspect-ratio:1194/1650}
+}
+@media (max-width:860px){
+  .contents,.lede,.two,.two.mid,.about{grid-template-columns:minmax(0,1fr)}
+  .lede ul{justify-self:start;text-align:left}
+  .facts,.facts.two-col,.steps,.grid2,.about dl{grid-template-columns:minmax(0,1fr)}
+  .sheet{min-height:460px}
+  .climbwrap{overflow-x:auto;margin-inline:calc(var(--pad)*-1);padding-inline:var(--pad)}
+  .climbwrap .climb{width:880px;max-width:none}
+  .glass{margin:auto}
+  #space .tt{font-size:17.5vw}
+  .striphead{flex-wrap:wrap;align-items:flex-start}
+  #pannacea .two .pic[style*='50%']{max-width:240px!important;margin:auto}
+  .sh{font-size:15px}
+  .fin{display:block;min-height:0}
+  .fin img{position:static;width:100%;height:auto;-webkit-mask-image:linear-gradient(#000 48%,rgba(0,0,0,.5) 72%,rgba(0,0,0,.12) 90%,transparent);mask-image:linear-gradient(#000 48%,rgba(0,0,0,.5) 72%,rgba(0,0,0,.12) 90%,transparent)}
+  .fin::before{height:22vw}
+  .ft{margin-top:-56vw}
+  .fin h2{font-size:26.6vw}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<main>
+<section class="open" id="open">
+  <div class="back">
+    <p class="big">Branding, packaging and editorial design.</p>
+    <ul class="toc">
+      <li><a href="#halide">A ring that develops<span>HALIDE</span></a></li>
+      <li><a href="#space">A manual for space<span>Book design</span></a></li>
+      <li><a href="#pannacea">Me, as a mango cooler<span>Pannacea</span></a></li>
+      <li><a href="#contents">And four more inside<span>Contents</span></a></li>
+    </ul>
+    <div class="bot"><span>Mumbai<br>Open to internships</span><svg class="bar" viewBox="0 -6 165 52" role="img" aria-label="Barcode reading Mansi More"><rect y="-6" width="165" height="52" fill="#fff"/><path d="M10 0h2v40h-2zM13 0h1v40h-1zM16 0h1v40h-1zM21 0h1v40h-1zM23 0h3v40h-3zM27 0h2v40h-2zM32 0h1v40h-1zM34 0h1v40h-1zM38 0h2v40h-2zM43 0h1v40h-1zM45 0h3v40h-3zM51 0h2v40h-2zM54 0h2v40h-2zM57 0h3v40h-3zM61 0h1v40h-1zM65 0h2v40h-2zM70 0h1v40h-1zM74 0h1v40h-1zM76 0h2v40h-2zM79 0h2v40h-2zM83 0h2v40h-2zM87 0h1v40h-1zM89 0h3v40h-3zM93 0h2v40h-2zM98 0h1v40h-1zM102 0h3v40h-3zM106 0h2v40h-2zM109 0h2v40h-2zM114 0h1v40h-1zM116 0h3v40h-3zM120 0h1v40h-1zM124 0h2v40h-2zM127 0h1v40h-1zM131 0h1v40h-1zM134 0h2v40h-2zM139 0h1v40h-1zM142 0h2v40h-2zM147 0h3v40h-3zM151 0h1v40h-1zM153 0h2v40h-2z" fill="#111"/></svg></div>
+  </div>
+  <div class="spine" aria-hidden="true"><span>Mansi More</span><span>Portfolio 2026</span></div>
+  <div class="front">
+    <div class="scene">
+    <h1 class="mast" aria-label="Mansi More"><span class="f">MANSI</span> <b>MORE</b></h1>
+    <img class="shd" src="img/cover-shadow.webp" width="300" height="432" alt="">
+    <img class="fig" src="img/cover-figure-4.webp" width="1194" height="1720" alt="Mansi in a blue and white kurta, taking a mirror photo">
+    <i class="fade" aria-hidden="true"></i>
+    </div>
+    <div class="lines">
+      <div><p class="lead">Graphic designer</p><p class="yr">Branding, packaging, editorial</p></div>
+      <ul>
+        <li><a href="#halide"><b>HALIDE</b>Silver rings</a></li>
+        <li><a href="#space"><b>How to Be Human <br class="nb">in Space</b>A 76 page manual</a></li>
+        <li><a href="#pannacea"><b>Pannacea</b>A raw mango cooler</a></li>
+        <li><a href="#contents"><b>+4 more</b>Inside this issue</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTENTS ================= -->
+<section class="contents" id="contents">
+  <div>
+    <h2>Contents</h2>
+    <p class="intro">Seven projects by one designer. Each one starts from an idea in everyday life and grows into a name, a pack and a launch.</p>
+    <h3>Features</h3>
+    <ol>
+      <li><a href="#halide"><i>p. 04</i><b>HALIDE</b><span>Branding, packaging</span></a></li>
+      <li><a href="#space"><i>p. 18</i><b>How to Be Human in Space</b><span>Book design</span></a></li>
+      <li><a href="#pannacea"><i>p. 32</i><b>Pannacea</b><span>Personal brand</span></a></li>
+      <li><a href="#unplugged"><i>p. 46</i><b>Unplugged Altitude</b><span>Advertising, UI/UX</span></a></li>
+    </ol>
+    <h3>Short reads</h3>
+    <ol>
+      <li><a href="#ghoont"><i>p. 58</i><b>Ghoont</b><span>Brand identity</span></a></li>
+      <li><a href="#halka"><i>p. 64</i><b>Halka</b><span>Digital marketing</span></a></li>
+      <li><a href="#journal"><i>p. 70</i><b>The Vintage Chapter</b><span>Packaging, product</span></a></li>
+    </ol>
+  </div>
+  <div class="sheet" id="sheet" aria-label="Sticker sheet: drag the stickers, or tap one to open its project">
+    <p>Free sticker sheet<span>Peel one off. Tap to read.</span></p>
+  </div>
+</section>
+
+<!-- ================= FEATURE: HALIDE ================= -->
+<section class="pg" id="halide">
+  <div class="wrap">
+    <div class="sh"><span><b>Feature</b> · Branding and packaging</span><span>p. 04</span></div>
+    <h2 class="tt">HALIDE</h2>
+    <div class="lede"><p>Silver rings with a word inside that slowly appears as you wear them.</p><ul><li>Brand identity</li><li>Packaging</li><li>Product renders, motion</li></ul></div>
+    <div class="silver" id="silver">
+      <p class="day" aria-live="off"><span id="dayN">Day 1</span><small id="daySay">Barely there. Scroll to wear it.</small></p>
+      <p class="eng" id="eng">Wear it.<br>Let it develop.</p>
+      <label>Silver darkens as it is worn, so HALIDE engraves the inside and lets it show.<input id="word" maxlength="20" placeholder="Engrave your own word" autocomplete="off" spellcheck="false" aria-label="Engrave your own word"></label>
+    </div>
+    <div class="gap"><button class="pic"><img src="img/hal-04.webp" width="2400" height="1350" loading="lazy" alt="HALIDE pack: every ring is a frame on a roll. The roll, the tube and the film-strip band explained beside the black tube"></button></div>
+    <dl class="facts gap">
+      <div><dt>The problem</dt><dd>Silver darkens with wear, so most brands coat it to keep it shiny.</dd></div>
+      <div><dt>The idea</dt><dd>Use the darkening on purpose. The engraving appears as the silver ages.</dd></div>
+      <div><dt>The name</dt><dd>Silver halide is what makes film work. The picture is there from the start, then it develops.</dd></div>
+    </dl>
+    <div class="two gap">
+      <div class="vid"><video data-auto muted loop playsinline preload="none" poster="media/hal-motion.jpg" aria-label="Motion piece: the engraving darkens from day 1 to day 90"><source src="media/hal-motion.mp4" type="video/mp4"></video></div>
+      <button class="pic"><img src="img/hal-06.webp" width="2400" height="1350" loading="lazy" alt="Process: less print, more black. First and final marks, first and final packs"></button>
+    </div>
+    <p class="cap">Concept brand. The pack is a mockup and the engraving is a sample.</p>
+    <p class="more"><a href="halide/">Open the full HALIDE project</a></p>
+  </div>
+</section>
+
+<!-- ================= FEATURE: SPACE ================= -->
+<section class="pg" id="space">
+  <div class="wrap">
+    <div class="sh"><span><b>Feature</b> · Editorial design</span><span>p. 18</span></div>
+    <h2 class="tt" id="spaceT" aria-label="How to Be Human in Space"><span>How to be</span><br><span>human in</span><br><span>space</span></h2>
+    <div class="lede"><p>A 76 page manual for doing ordinary things with no gravity. Written and designed by me.</p><ul><li>Writing</li><li>Editorial design</li><li>Pictograms, infographics</li></ul></div>
+    <p><button class="btn" id="grav" type="button" aria-pressed="false">Turn gravity off</button></p>
+    <div class="vid gap" style="margin-top:28px"><video data-auto muted loop playsinline preload="none" poster="media/spa-pages.jpg" aria-label="The book's pages turning"><source src="media/spa-pages.mp4" type="video/mp4"></video></div>
+    <div class="gap">
+      <div class="striphead"><h3>Inside the book</h3><div class="arrows"><button type="button" data-s="-1" aria-label="Previous spread">←</button><button type="button" data-s="1" aria-label="Next spread">→</button></div></div>
+      <div class="strip" id="strip">
+        <button class="pic"><img src="img/spa-05.webp" width="2400" height="1350" loading="lazy" alt="How a spread works: tears don't fall, they grow into a blob"></button>
+        <button class="pic"><img src="img/spa-06.webp" width="2400" height="1350" loading="lazy" alt="A day with 16 sunrises: one orange dot for each sunrise in 24 hours"></button>
+        <button class="pic"><img src="img/spa-07.webp" width="2400" height="1350" loading="lazy" alt="Where the water goes: 98 percent comes back, drawn as a closed loop"></button>
+        <button class="pic"><img src="img/spa-08.webp" width="2400" height="1350" loading="lazy" alt="An eye chart that fades: space changes your eyes"></button>
+        <button class="pic"><img src="img/spa-11.webp" width="2400" height="1350" loading="lazy" alt="One pictogram per chapter, built from the same few shapes"></button>
+      </div>
+    </div>
+    <div class="two mid gap">
+      <button class="pic" style="max-width:500px;justify-self:center"><img src="img/spa-01.webp" width="1399" height="1964" loading="lazy" alt="The book on a plinth in front of Earth, black cover, orange title and an upside-down figure"></button>
+      <dl class="facts two-col" style="--k:#111">
+        <div><dt>The title</dt><dd>Not how to be an astronaut. How to be a person.</dd></div>
+        <div><dt>Inside</dt><dd>Sleeping, washing, eating and exercising as numbered steps, from lift-off to Mars.</dd></div>
+        <div><dt>The pattern</dt><dd>A giant number opens each chapter. One topic, one big number per page.</dd></div>
+        <div><dt>The look</dt><dd>Big numbers, simple pictograms, orange, black and white.</dd></div>
+      </dl>
+    </div>
+    <p class="cap">Book shown as a mockup.</p>
+    <p class="more"><a href="how-to-be-human-in-space/">Read the whole book online</a></p>
+  </div>
+</section>
+
+<!-- ================= FEATURE: PANNACEA ================= -->
+<section class="pg" id="pannacea">
+  <div class="wrap">
+    <div class="sh"><span><b>Profile</b> · Personal branding and packaging</span><span>p. 32</span></div>
+    <h2 class="tt">pannacea</h2>
+    <div class="lede"><p>I was asked to design myself as a product, so I became a raw mango cooler. <em>Sour first. Sweet after.</em></p><ul><li>Naming</li><li>Logo</li><li>Packaging</li></ul></div>
+    <div class="two mid">
+      <button class="pic"><img src="img/pan-photo.webp" width="747" height="1000" loading="lazy" alt="A hand holding the green Pannacea carton, with the tube, a glass of water and a cut raw mango"></button>
+      <div>
+        <button class="pic" style="--r:50%;max-width:360px"><img src="img/pan-mark.webp" loading="lazy" alt="The Pannacea mark: a raw mango drawn as a paisley, with a tablet at its heart"></button>
+        <dl class="facts two-col gap" style="margin-top:36px">
+          <div><dt>The mark</dt><dd>A kairi, the raw mango, drawn as a paisley.</dd></div>
+          <div><dt>The pack</dt><dd>A carton folded from one A4 sheet.</dd></div>
+        </dl>
+      </div>
+    </div>
+    <div class="gap"><button class="pic" style="max-width:980px;margin:auto"><img src="img/pan-label.webp" loading="lazy" alt="Kairi Facts, a nutrition label for a person: calm under pressure 100 percent, minor errors caught all, last-minute changes handled, team breakdowns 0"></button></div>
+    <div class="gap"><button class="pic"><img src="img/pan-range.webp" loading="lazy" alt="One for every crisis: Kairi for group projects, Kokum for last-minute changes, Hapus for first meetings"></button></div>
+    <p class="cap">Product images are mockups.</p>
+    <p class="more"><a href="pannacea/">Open Pannacea and drop a tablet in the glass</a></p>
+  </div>
+</section>
+
+<!-- ================= FEATURE: UNPLUGGED ALTITUDE ================= -->
+<section class="pg" id="unplugged">
+  <div class="wrap">
+    <div class="sh"><span><b>Feature</b> · Advertising campaign</span><span>p. 46</span></div>
+    <h2 class="tt">Unplugged<br>Altitude</h2>
+    <div class="lede"><p>A tourism campaign for Nagaland, built on its music. Five tracks, each recorded higher than the last. The album is the itinerary.</p><ul><li>Campaign strategy</li><li>Six media</li><li>SoundMap (UI/UX)</li></ul></div>
+    <div class="vid"><video data-auto muted loop playsinline preload="none" poster="media/unp-climb.jpg" aria-label="Motion piece: the five tracks climb from 145 metres to 2,133 metres"><source src="media/unp-climb.mp4" type="video/mp4"></video></div>
+    <div class="toy gap">
+      <div class="striphead"><div><h3>Every song has an address</h3><p class="hint">Tap a stop to hear it climb. The notes are made by this page, not taken from the album.</p></div><button class="btn" id="climbBtn" type="button">Play the climb</button></div>
+      <div class="climbwrap"><svg class="climb" id="climb" viewBox="0 0 1200 560" role="group" aria-label="Five recording stops: After Dark, Dimapur, 145 metres; Log Drum, Mon, 655 metres; Harvest Song, Mokokchung, 1,325 metres; First Chord, Kohima, 1,444 metres; The Tati Drone, Pfutsero, 2,133 metres"></svg></div>
+    </div>
+    <ol class="steps gap">
+      <li><b>Hear</b>A real record, sent to 300 music cafés, record stores and creators.</li>
+      <li><b>Trace</b>A billboard that plays, the SoundMap, and a guessing game in Stories.</li>
+      <li><b>Experience</b>The trip itself, ending at a live session in Pfutsero.</li>
+    </ol>
+    <div class="grid2 gap">
+      <button class="pic wide"><img src="img/unp-08.webp" width="2400" height="1350" loading="lazy" alt="The SoundMap microsite: every pin streams its track, with permits, homestays and the next live session"></button>
+      <button class="pic"><img src="img/unp-04.webp" width="2400" height="1350" loading="lazy" alt="The record: a vinyl gatefold with the musician on the front"></button>
+      <button class="pic"><img src="img/unp-06.webp" width="2400" height="1350" loading="lazy" alt="A billboard that plays track 05, then reveals Pfutsero, 2,133 metres"></button>
+      <button class="pic"><img src="img/unp-07.webp" width="2400" height="1350" loading="lazy" alt="A guessing game in three Instagram Stories"></button>
+      <button class="pic"><img src="img/unp-10.webp" width="2400" height="1350" loading="lazy" alt="Three routes, one belongs only to Nagaland: sound as navigation was chosen"></button>
+    </div>
+    <p class="cap">Media shown as mockups.</p>
+    <p class="more"><a href="https://claude.ai/artifact/P1fZEbzhiFFQzFUjE8bGiz" target="_blank" rel="noopener">Read the full campaign<small>22 pages</small></a></p>
+  </div>
+</section>
+
+<!-- ================= SHORT READS ================= -->
+<div class="sr" id="short"><h2>Short reads</h2><p>Three more projects: a chai brand, a skincare launch, and a craft box you can buy.</p></div>
+
+<section class="pg" id="ghoont" data-f="1">
+  <div class="wrap">
+    <div class="sh"><span><b>Short read</b> · Brand identity, concept</span><span>p. 58</span></div>
+    <h2 class="tt">Ghoont</h2>
+    <div class="lede"><p>Chai with a fizz. A sparkling chai brand for the 4 pm slump.</p><ul><li>Brand identity</li><li>Packaging</li><li>Outdoor, social</li></ul></div>
+    <div class="two mid">
+      <div class="cans" id="cans">
+        <button type="button" aria-pressed="false" data-f="0" data-n="Elaichi nimbu" aria-label="Shake elaichi nimbu"><img src="img/st-can1.webp" width="229" height="582" alt=""></button>
+        <button type="button" aria-pressed="true" data-f="1" data-n="Masala kadak" aria-label="Shake masala kadak"><img src="img/st-can2.webp" width="244" height="622" alt=""></button>
+        <button type="button" aria-pressed="false" data-f="2" data-n="Adrak tulsi" aria-label="Shake adrak tulsi"><img src="img/st-can3.webp" width="230" height="582" alt=""></button>
+      </div>
+      <div class="toy"><p class="hint" style="margin:0">Tap a can</p><p class="flav" id="flav" aria-live="polite">Masala kadak</p>
+        <dl class="facts two-col" style="margin-top:28px"><div><dt>The logo</dt><dd>A wordmark that fizzes, with bubbles lifting off the double o.</dd></div><div><dt>The voice</dt><dd>The back of every can says psst. It's 4 pm.</dd></div></dl></div>
+    </div>
+    <div class="gap"><button class="pic"><img src="img/ghoont-board.webp" width="2016" height="1134" loading="lazy" alt="Ghoont billboard above a busy road: 4 pm reset, with three cans on a marigold ground"></button></div>
+    <p class="cap">Concept project for a fictional brand. Pack and outdoor images are mockups.</p>
+    <p class="more"><a href="https://claude.ai/artifact/SFQkTfogmvddPWfdYBsnbR" target="_blank" rel="noopener">Read the full project<small>17 slides</small></a></p>
+  </div>
+</section>
+
+<section class="pg" id="halka">
+  <div class="wrap">
+    <div class="sh"><span><b>Short read</b> · Digital marketing, pack design</span><span>p. 64</span></div>
+    <h2 class="tt">Halka</h2>
+    <div class="lede"><p>Light, refillable gel skincare for India's humid coastal cities. Built for 85% humidity. Proven at 6 pm.</p><ul><li>Marketing plan</li><li>Pack design</li></ul></div>
+    <div class="two mid">
+      <div class="glass" id="glass"><img src="img/halka-garden.webp" width="1200" height="1501" alt="Halka bottle, dropper, jar and tube on a stone ledge in front of leaves"><canvas id="fog" width="480" height="600" aria-hidden="true"></canvas></div>
+      <div>
+        <p class="hint" style="margin:0 0 20px">Humid in here. Wipe the glass.</p>
+        <dl class="facts two-col">
+          <div><dt>The work</dt><dd>A four part plan, from strategy to paid ads.</dd></div>
+          <div><dt>The packs</dt><dd>A humidity gauge on every pack, marked at 85.</dd></div>
+        </dl>
+      </div>
+    </div>
+    <div class="gap"><button class="pic"><img src="img/halka-packs.webp" width="2200" height="752" loading="lazy" alt="Four dark green Halka packs numbered 01 to 04, each with a humidity gauge marked at 85"></button></div>
+    <p class="cap">Pack images are mockups.</p>
+    <p class="more">
+      <a href="https://claude.ai/artifact/6CfcyhW4A1ACmNQdzfqUws" target="_blank" rel="noopener">Strategy</a>
+      <a href="https://claude.ai/artifact/LTCBxWaXCiN3AC1NHWb7uD" target="_blank" rel="noopener">Content</a>
+      <a href="https://claude.ai/artifact/5qFy4cXuExKCvdhSZEH7G6" target="_blank" rel="noopener">Search and PR</a>
+      <a href="https://claude.ai/artifact/KoRtEVa7VTpRbBGgbvC1Dh" target="_blank" rel="noopener">Paid ads</a>
+    </p>
+  </div>
+</section>
+
+<section class="pg" id="journal">
+  <div class="wrap">
+    <div class="sh"><span><b>Short read</b> · Packaging and product design</span><span>p. 70</span></div>
+    <h2 class="tt">The Vintage Chapter</h2>
+    <div class="lede"><p>A craft and journaling box for Unwynd. The brief gave only a theme and the contents. It is on sale now.</p><ul><li>Packaging</li><li>Product design</li></ul></div>
+    <div class="two mid">
+      <div><button class="box" id="box" type="button" aria-pressed="false" aria-label="Turn the box around"><span><img src="img/journal-front.webp" width="1200" height="1622" loading="lazy" alt="Front of the box, The Vintage Chapter, with a teal and brown vintage collage"><img src="img/journal-back.webp" width="1200" height="1622" loading="lazy" alt="Back of the box with the contents around a woman writing at a desk"></span></button>
+      <p class="hint" style="text-align:center">Tap the box to turn it around.</p></div>
+      <dl class="facts two-col">
+        <div><dt>Inside</dt><dd>A 156 page journal, 200+ stickers, 10 papers, 2 washi tapes.</dd></div>
+        <div><dt>On sale</dt><dd>Hamleys, Amazon, Unwynd and Blinkit.</dd></div>
+      </dl>
+    </div>
+    <div class="gap"><button class="pic" style="max-width:900px;margin:auto"><img src="img/journal-items.webp" width="1400" height="1400" loading="lazy" alt="Everything in the box laid out and labelled"></button></div>
+    <p class="more"><a href="https://www.amazon.in/dp/B0FZJRG9FJ" target="_blank" rel="noopener">See it on Amazon</a></p>
+  </div>
+</section>
+
+<!-- ================= CONTRIBUTOR ================= -->
+<section class="about" id="about">
+  <p class="say">I start with one idea from everyday life and test it until it can carry a name, a pack and a launch.</p>
+  <div><span class="kick">Contributor</span><h2>What I do best</h2><p class="by">Mansi More<br>Graphic designer, Mumbai</p></div>
+  <dl>
+    <div><dt>How I work</dt><dd>Fast learner. I enjoy researching to solve problems and to make things make sense.</dd></div>
+    <div><dt>Strengths</dt><dd>Best at work that starts from scratch, and flexible enough to take on almost anything.</dd></div>
+    <div><dt>Design tools</dt><dd>Hands on with Illustrator, Photoshop, Figma and Canva.</dd></div>
+    <div><dt>AI and prompting</dt><dd>Well versed in AI tools and prompting, Claude most of all.</dd></div>
+    <div><dt>Focus</dt><dd>Graphic design, branding, packaging, editorial, advertising and UI/UX.</dd></div>
+    <div><dt>Looking for</dt><dd>An internship in a studio or brand team.</dd></div>
+  </dl>
+</section>
+
+<!-- ================= BACK PAGE ================= -->
+<section class="fin" id="fin">
+  <img src="img/closing.webp" width="1120" height="1973" loading="lazy" alt="Mansi winking and holding up two fingers, in a paisley bandana">
+  <div class="ft"><h2><span>Want</span> MORE?</h2>
+    <a class="mail" href="mailto:moremansi24625@gmail.com">moremansi24625@gmail.com</a>
+    <p class="lk"><a href="https://wa.me/qr/DTRHYA4VVGKOO1" target="_blank" rel="noopener">WhatsApp</a><button type="button" id="copy">Copy email</button><a href="https://ecole-intuit-lab.works/account/mansi-more-5e67d6891a544c0f9348eb710bf9b3ab" target="_blank" rel="noopener">DesigNXT</a><a href="#open">Back to the cover</a></p>
+    <p class="cr">© 2026 Mansi More. Pack, book and media images are mockups.</p>
+  </div>
+</section>
+</main>
+<a class="toTop" id="toTop" href="#contents">Contents</a>
+<dialog id="lb" aria-label="Image viewer"><img alt=""><button type="button">Close</button></dialog>
+
+<script>
+/* The cover is built in layers. Moving a cursor or finger turns it slightly, so the depth shows. */
+(()=>{
+const o=document.getElementById('open');if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+let x=1,v=.4,a=.35,b=0,raf=0,on=true,hand=-1e5;
+const go=t=>{raf=0;if(!on||document.hidden)return;
+  if(t-hand>2200){a=Math.sin(t/2600+1.2)*.62;b=Math.cos(t/3500)*.4}
+  x+=(a-x)*.055;v+=(b-v)*.055;o.style.setProperty('--x',x.toFixed(4));o.style.setProperty('--v',v.toFixed(4));raf=requestAnimationFrame(go)};
+const wake=()=>{if(!raf)raf=requestAnimationFrame(go)};
+const to=(X,Y)=>{const r=o.getBoundingClientRect();a=Math.max(-1,Math.min(1,(X-r.left)/r.width*2-1));b=Math.max(-1,Math.min(1,(Y-r.top)/r.height*2-1));hand=performance.now();wake()};
+o.addEventListener('pointermove',e=>{if(e.pointerType==='mouse')to(e.clientX,e.clientY)},{passive:true});
+o.addEventListener('touchmove',e=>to(e.touches[0].clientX,e.touches[0].clientY),{passive:true});
+new IntersectionObserver(e=>{on=e[0].isIntersecting;if(on)wake()}).observe(o);document.addEventListener('visibilitychange',wake);wake();
+})();
+</script>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),rnd=(a,b)=>a+Math.random()*(b-a);
+
+/* ---------- sticker sheet: drag a sticker, tap it to go to the project ---------- */
+const sheet=$('#sheet');
+const ST=[
+  ['st-halide','#halide','HALIDE',.24,.30,.22,-8],['st-space','#space','How to Be Human in Space',.68,.28,.24,7],
+  ['st-pannacea','#pannacea','Pannacea',.30,.62,.24,0],['st-unplugged','#unplugged','Unplugged Altitude',.74,.62,.22,-5],
+  ['st-can2','#ghoont','Ghoont',.52,.48,.11,12],['st-halka','#halka','Halka',.18,.86,.24,6],['st-journal','#journal','The Vintage Chapter',.78,.88,.19,-9]];
+let z=5;
+const stickers=ST.map(([src,href,label,x,y,w,r])=>{
+  const a=document.createElement('a');a.className='st';a.href=href;a.setAttribute('aria-label',label);a.draggable=false;
+  a.innerHTML=`<img src="img/${src}.webp" alt="" draggable="false">`;sheet.appendChild(a);
+  const s={a,x:0,y:0,r,fx:x,fy:y,fw:w};let sx,sy,moved=0,held=false;
+  a.addEventListener('pointerdown',e=>{if(e.button)return;held=true;moved=0;a.setPointerCapture(e.pointerId);sx=e.clientX;sy=e.clientY;a.classList.add('held');a.style.zIndex=++z});
+  a.addEventListener('pointermove',e=>{if(!held)return;const dx=e.clientX-sx,dy=e.clientY-sy;sx=e.clientX;sy=e.clientY;moved+=Math.abs(dx)+Math.abs(dy);
+    const W=sheet.clientWidth,H=sheet.clientHeight,ww=a.offsetWidth,hh=a.offsetHeight;s.x=clamp(s.x+dx,-ww*.3,W-ww*.7);s.y=clamp(s.y+dy,30,H-hh*.6);s.r+=dx*.04;put(s)});
+  const up=()=>{held=false;a.classList.remove('held')};a.addEventListener('pointerup',up);a.addEventListener('pointercancel',up);
+  a.addEventListener('click',e=>{if(moved>6)e.preventDefault()});
+  return s});
+const put=s=>s.a.style.transform=`translate(${s.x}px,${s.y}px) rotate(${s.r.toFixed(1)}deg)`;
+function placeStickers(){const W=sheet.clientWidth,H=sheet.clientHeight,small=W<520;stickers.forEach(s=>{const w=s.fw*W*(small?1.15:1);s.a.style.width=w+'px';
+  const h=s.a.offsetHeight||w;s.x=s.fx*W-w/2;s.y=clamp(s.fy*H-h/2,36,H-h);put(s)})}
+
+/* ---------- HALIDE: the engraving develops as the panel passes ---------- */
+const silver=$('#silver'),eng=$('#eng'),dayN=$('#dayN'),daySay=$('#daySay');
+function develop(){const r=silver.getBoundingClientRect();const k=calm?1:clamp((innerHeight-r.top)/(innerHeight*.9+r.height*.35),0,1);
+  eng.style.setProperty('--a',(.07+k*.86).toFixed(3));const d=Math.round(1+k*89);dayN.textContent='Day '+d;
+  const t=d<30?'Barely there. Scroll to wear it.':d<75?'The engraved lines darken.':'Clear at arm’s length.';if(daySay.textContent!==t)daySay.textContent=t}
+$('#word').addEventListener('input',e=>{const v=e.target.value.trim();eng.innerHTML=v?v.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])):'Wear it.<br>Let it develop.'});
+
+/* ---------- SPACE: gravity off ---------- */
+const sT=$('#spaceT');
+sT.querySelectorAll('span').forEach(l=>{l.innerHTML=l.textContent.split(' ').map(w=>`<b style="white-space:nowrap;font:inherit">${[...w].map(c=>`<i aria-hidden="true">${c}</i>`).join('')}</b>`).join(' ')});
+const G=[...sT.querySelectorAll('i')].map(el=>({el,x:0,y:0,r:0,vx:0,vy:0,vr:0}));let zeroG=false,gOn=0;
+function gStep(){G.forEach(g=>{if(zeroG){g.vx+=rnd(-.05,.05);g.vy+=rnd(-.05,.05)-.004;g.vr+=rnd(-.04,.04);g.vx*=.985;g.vy*=.985;g.vr*=.98;g.x=clamp(g.x+g.vx,-80,80);g.y=clamp(g.y+g.vy,-110,50);g.r+=g.vr}else{g.x*=.86;g.y*=.86;g.r*=.86}
+  g.el.style.transform=`translate(${g.x.toFixed(1)}px,${g.y.toFixed(1)}px) rotate(${g.r.toFixed(1)}deg)`});
+  gOn=(zeroG||G.some(g=>Math.abs(g.y)+Math.abs(g.x)>.3))?requestAnimationFrame(gStep):0}
+$('#grav').onclick=e=>{zeroG=!zeroG;const b=e.currentTarget;b.setAttribute('aria-pressed',zeroG);b.textContent=zeroG?'Turn gravity back on':'Turn gravity off';
+  if(zeroG)G.forEach(g=>{g.vx=rnd(-1.2,1.2);g.vy=rnd(-2,.4);g.vr=rnd(-1.5,1.5)});if(!gOn&&!calm)gOn=requestAnimationFrame(gStep)};
+const strip=$('#strip');$$('.arrows button').forEach(b=>b.onclick=()=>strip.scrollBy({left:+b.dataset.s*strip.clientWidth*.8,behavior:calm?'auto':'smooth'}));
+strip.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();strip.scrollBy({left:(e.key==='ArrowRight'?1:-1)*strip.clientWidth*.8,behavior:'smooth'})}});
+
+/* ---------- UNPLUGGED: the climb, real heights ---------- */
+const T5=[['After Dark','Dimapur',145],['Log Drum','Mon',655],['Harvest Song','Mokokchung',1325],['First Chord','Kohima',1444],['The Tati Drone','Pfutsero',2133]];
+const notes=[220,261.63,329.63,392,523.25],svg=$('#climb'),X=i=>110+i*245,Y=a=>500-a/2133*380;
+svg.innerHTML=`<path class="ridge2" d="M0 560V470C140 452 230 420 360 400S560 300 700 290S900 150 1040 110S1150 100 1200 120V560Z"/>
+  <path class="ridge" d="M0 560V510C110 500 220 480 340 455S560 400 690 395S880 300 980 260S1120 200 1200 210V560Z"/>
+  <path class="route" id="route" d="M${T5.map((t,i)=>X(i)+' '+Y(t[2])).join('L')}"/>
+  ${T5.map((t,i)=>{const x=X(i),y=Y(t[2]),rt=i<4,tx=rt?x+24:x-24,an=rt?'start':'end';return `<g class="pt" data-i="${i}" tabindex="0" role="button" aria-label="Play track 0${i+1}, ${t[0]}, ${t[1]}, ${t[2].toLocaleString('en-IN')} metres">
+    <line class="stem" x1="${x}" y1="${y}" x2="${x}" y2="548"/><circle class="rg" cx="${x}" cy="${y}" r="14"/><circle class="o" cx="${x}" cy="${y}" r="14"/>
+    <text class="alt" x="${tx}" y="${y-30}" text-anchor="${an}">${t[2].toLocaleString('en-IN')} m</text>
+    <text class="nm" x="${tx}" y="${y-4}" text-anchor="${an}">${t[0]}</text>
+    <text class="pl" x="${tx}" y="${y+20}" text-anchor="${an}">0${i+1} · ${t[1].toUpperCase()}</text></g>`}).join('')}`;
+const route=$('#route'),pts=$$('#climb g.pt');let ac;
+function play(i){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const t=ac.currentTime;
+  [[notes[i],'triangle',.22,1.7],[notes[i]*2,'sine',.06,1],[notes[i]*1.5,'sine',.03,1.2]].forEach(([f,ty,g0,d])=>{const o=ac.createOscillator(),g=ac.createGain();o.type=ty;o.frequency.value=f;
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(g0,t+.01);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d+.05)})}catch(e){}
+  const p=pts[i];p.classList.add('on');p.classList.remove('ping');void p.getBBox();p.classList.add('ping')}
+pts.forEach(p=>{const i=+p.dataset.i;p.addEventListener('click',()=>play(i));p.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();play(i)}})});
+$('#climbBtn').onclick=()=>pts.forEach((p,i)=>setTimeout(()=>play(i),i*450));
+function drawRoute(){const r=svg.getBoundingClientRect(),k=calm?1:clamp((innerHeight-r.top)/(innerHeight*.75),0,1);
+  route.style.clipPath=`inset(0 ${(100-k*100).toFixed(1)}% 0 0)`;pts.forEach((p,i)=>p.style.opacity=k>=i/4.4?1:.2)}
+
+/* ---------- GHOONT: shake a can ---------- */
+const gh=$('#ghoont'),cans=$$('#cans button');
+cans.forEach(b=>b.onclick=()=>{cans.forEach(c=>c.setAttribute('aria-pressed',c===b));gh.dataset.f=b.dataset.f;$('#flav').textContent=b.dataset.n;
+  b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake')});
+
+/* ---------- HALKA: fog the glass, wipe it clean, it fogs again ---------- */
+{const g=$('#glass'),c=$('#fog'),x=c.getContext('2d'),w=c.width,h=c.height;
+  const haze=a=>{x.globalCompositeOperation='source-over';x.globalAlpha=a;x.fillStyle='#e6efe8';x.fillRect(0,0,w,h);x.globalAlpha=1};
+  haze(.6);for(let i=0;i<160;i++){const r=rnd(1.5,i%7?3.5:7),X=rnd(0,w),Y=rnd(0,h);x.fillStyle='rgba(11,59,40,.16)';x.beginPath();x.arc(X,Y,r,0,7);x.fill();x.fillStyle='rgba(255,255,255,.8)';x.beginPath();x.arc(X-r*.3,Y-r*.3,r*.4,0,7);x.fill()}
+  let lx=null,ly=null;
+  g.addEventListener('pointermove',e=>{const r=g.getBoundingClientRect(),X=(e.clientX-r.left)/r.width*w,Y=(e.clientY-r.top)/r.height*h;
+    x.globalCompositeOperation='destination-out';x.lineCap='round';x.lineWidth=70;x.beginPath();x.moveTo(lx??X,ly??Y);x.lineTo(X+.1,Y);x.stroke();x.globalCompositeOperation='source-over';lx=X;ly=Y});
+  g.addEventListener('pointerleave',()=>{lx=ly=null});
+  let on=false;const loop=()=>{if(!on)return;haze(.0025);requestAnimationFrame(loop)};
+  if(!calm)new IntersectionObserver(e=>{on=e[0].isIntersecting;if(on)requestAnimationFrame(loop)}).observe(g)}
+
+/* ---------- JOURNAL: turn the box around ---------- */
+$('#box').onclick=e=>{const b=e.currentTarget;b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true')};
+
+/* ---------- videos play only on screen ---------- */
+const vio=new IntersectionObserver(e=>e.forEach(t=>{const v=t.target;if(t.isIntersecting){v.preload='auto';v.play().catch(()=>{})}else v.pause()}),{threshold:.35});
+$$('video[data-auto]').forEach(v=>{if(calm)v.controls=true;else vio.observe(v)});
+
+/* ---------- lightbox, copy email, contents button ---------- */
+const lb=$('#lb'),lbi=lb.querySelector('img');
+$$('.pic').forEach(b=>b.addEventListener('click',()=>{const i=b.querySelector('img');lbi.src=i.src;lbi.alt=i.alt;lb.showModal()}));
+lb.addEventListener('click',()=>lb.close());
+$('#copy').onclick=e=>{navigator.clipboard?.writeText('moremansi24625@gmail.com').then(()=>{e.target.textContent='Copied';setTimeout(()=>e.target.textContent='Copy email',1600)})};
+const toTop=$('#toTop'),contents=$('#contents'),fin=$('#fin');
+
+/* ---------- one scroll loop ---------- */
+function frame(){develop();drawRoute();const c=contents.getBoundingClientRect(),f=fin.getBoundingClientRect();toTop.classList.toggle('on',c.bottom<0&&f.top>innerHeight*.5)}
+let tick=false;addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(()=>{tick=false;frame()})}},{passive:true});
+let lw=0;const rs=()=>{if(innerWidth!==lw){lw=innerWidth;placeStickers()}frame()};addEventListener('resize',rs);
+document.fonts.ready.then(rs);addEventListener('load',()=>{lw=0;rs()});rs();
+}
+</script>
+</body>
+</html>
