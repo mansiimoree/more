@@ -13,13 +13,15 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/bodoni-moda.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 /* IDEA     A magazine with one contributor. Cover, contents (with a preview frame), four features,
             three short reads, the contributor page, and a back page that asks "Want MORE?".
    SYSTEM   Constant: Bodoni Moda + Archivo, magazine yellow, a section line and page number opening
             every project, hard colour cuts between pages.
             Changes: every project keeps its own colours and its own typeface, and gets at most one small gesture. */
+@font-face{font-family:"Instrument Serif";src:url(fonts/instrument-serif.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Instrument Serif";src:url(fonts/instrument-serif-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
 @font-face{font-family:"Bodoni Moda";src:url(fonts/bodoni-moda.woff2) format("woff2");font-weight:400 900;font-display:swap}
 @font-face{font-family:"Archivo";src:url(fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
 @font-face{font-family:"Anek Latin";src:url(fonts/anek.woff2) format("woff2");font-weight:100 800;font-stretch:75% 125%;font-display:swap}
@@ -153,26 +155,26 @@ p,li,dd{text-wrap:pretty}
 #pannacea .lede p em{font:italic 900 1em "Fraunces",serif;font-size:.92em}
 
 /* 04 UNPLUGGED ALTITUDE */
-#unplugged{--b:#17100C;--c:#F3E6D8;--k:#F0703A;--r:6px}
+#unplugged{--b:#17100C;--c:#F3E6D8;--k:#D9774B;--r:6px}
 #unplugged .tt{font:500 clamp(56px,10.8vw,190px)/.9 "Bodoni Moda",serif;text-transform:uppercase;letter-spacing:-.02em}
 .toy .hint{max-width:34em}
 #unplugged .toy h3{font:500 clamp(32px,3.8vw,58px)/1.05 "Bodoni Moda",serif;text-transform:none;letter-spacing:-.015em}
 .climbwrap{margin-top:12px}
 .climb{display:block;width:100%;height:auto;overflow:visible;touch-action:pan-y}
 .climb .ridge{fill:#2A1A12}.climb .ridge2{fill:#22150E}
-.climb .route{fill:none;stroke:#F0703A;stroke-width:3;stroke-dasharray:8 10}
+.climb .route{fill:none;stroke:#D9774B;stroke-width:3;stroke-dasharray:8 10}
 .climb .stem{stroke:#F3E6D8;stroke-opacity:.25;stroke-width:1.5}
 .climb g.pt{cursor:pointer;outline:none}
 .climb circle.o{fill:#17100C;stroke:#F3E6D8;stroke-width:3;transition:fill .3s}
-.climb g.on circle.o,.climb g.pt:focus-visible circle.o{fill:#F0703A;stroke:#F0703A}
-.climb circle.rg{fill:none;stroke:#F0703A;stroke-width:2;opacity:0}
+.climb g.on circle.o,.climb g.pt:focus-visible circle.o{fill:#D9774B;stroke:#D9774B}
+.climb circle.rg{fill:none;stroke:#D9774B;stroke-width:2;opacity:0}
 .climb g.ping circle.rg{animation:ping 1s cubic-bezier(.2,.8,.2,1)}
 @keyframes ping{from{r:14px;opacity:1}to{r:60px;opacity:0}}
-.climb .alt{fill:#F0703A;font:500 40px "Bodoni Moda",serif}
+.climb .alt{fill:#D9774B;font:500 40px "Bodoni Moda",serif}
 .climb .nm{fill:#F3E6D8;font:500 24px "Bodoni Moda",serif}
 .climb .pl{fill:#F3E6D8;opacity:.6;font:500 15px "Archivo",sans-serif;letter-spacing:.06em}
 .steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.6vw,44px)}
-.steps li{padding-top:14px;border-top:3px solid #F0703A}
+.steps li{padding-top:14px;border-top:3px solid #D9774B}
 .steps b{display:block;font:500 clamp(32px,3.4vw,54px)/1 "Bodoni Moda",serif;margin-bottom:10px}
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,1.6vw,24px)}
 .grid2 .wide{grid-column:1/-1}
@@ -270,6 +272,63 @@ dialog button{position:fixed;top:14px;right:14px;min-height:46px;padding:8px 20p
   .fin h2{font-size:26.6vw}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+.contents .intro a{text-decoration-thickness:1px;text-underline-offset:4px}
+.contents .intro a:hover{background:var(--ink);color:var(--paper);text-decoration:none}
+/* ===== CALM SYSTEM: one serif for headlines, Archivo for reading; paper and ink, with pale project tints ===== */
+:root{--paper:#F2EEE6;--ink:#161514;--mute:#77726A}
+body{font-synthesis:none;color:var(--ink)}
+.mast,.mast .f,.back .big,.lines .lead,.contents h2,.sr h2,.about .say,.about h2,.fin h2,.fin h2 span,.mail,.flav,.steps b,.striphead h3,.toy h3,#unplugged .toy h3,.contents li a b,.peek figcaption,.climb .alt,.climb .nm,.contents li a i{font-family:"Instrument Serif",serif;font-weight:400}
+#halide .tt,#space .tt,#pannacea .tt,#unplugged .tt,#ghoont .tt,#halka .tt,#journal .tt{font-family:"Instrument Serif",serif;font-weight:400;font-stretch:normal;font-style:normal;text-transform:none;letter-spacing:-.025em;font-size:clamp(62px,10.6vw,184px);line-height:.92}
+#halide .tt{text-transform:uppercase;letter-spacing:.01em}
+.striphead h3,.toy h3,#unplugged .toy h3{text-transform:none;font-size:clamp(30px,3.2vw,50px);letter-spacing:-.015em}
+.flav{font-size:clamp(36px,4.2vw,64px)}
+.steps b{font-size:clamp(32px,3.2vw,50px)}
+.lede p,.contents .intro,.sr p,.about .by{font-family:"Archivo",sans-serif;font-weight:450;font-size:clamp(19px,1.6vw,25px);line-height:1.35;letter-spacing:-.01em}
+.lede p em{font-family:"Instrument Serif",serif!important;font-style:italic!important;font-weight:400!important;font-size:1.15em!important}
+.facts dd,.about dd{font-family:"Archivo",sans-serif;font-weight:450;font-size:clamp(17px,1.25vw,20px);line-height:1.4;letter-spacing:0}
+.facts dt,.about dt{font-weight:600;font-size:13px;letter-spacing:.02em;opacity:.7}
+.facts div{border-top-width:1px}
+.sh{font-family:"Archivo",sans-serif;font-size:14px;font-weight:450;border-bottom-width:1px}
+.sh b{font-weight:650}
+.contents li a i{font-style:italic;font-size:19px}
+.contents li a b{font-size:clamp(22px,1.8vw,30px);letter-spacing:-.01em}
+.lede ul{font-weight:500;font-size:16px}
+/* cover */
+.open{--y:var(--paper);background:var(--ink)}
+.back{background:var(--paper);color:var(--ink)}
+.spine{background:var(--ink);color:var(--paper)}
+.mast b{--d:rgba(0,0,0,.55)}
+.back .big{font-size:min(5.4vw,12svh);letter-spacing:-.02em}
+.toc a:hover,.toc a:focus-visible{background:var(--ink);color:var(--paper);box-shadow:-10px 0 var(--ink),10px 0 var(--ink)}
+/* contents */
+.contents{background:var(--paper);color:var(--ink)}
+.contents li a{border-top-width:1px}.contents li:last-child a{border-bottom-width:1px}
+.contents li a:hover,.contents li a:focus-visible{background:var(--ink);color:var(--paper);box-shadow:-10px 0 var(--ink),10px 0 var(--ink)}
+.contents h3{font-size:13px;letter-spacing:.02em;opacity:.65}
+/* pages: pale tints, colour lives in the work */
+#halide{--b:#121212;--c:#ECE9E3;--k:#ECE9E3}
+#space{--b:#F4E9E1;--c:#1C1410;--k:#E2582C}
+#pannacea{--b:#E9EDDE;--c:#1D3320;--k:#1D3320}
+#unplugged{--b:#1A1512;--c:#EFE6DC;--k:#D9774B}
+#ghoont,#ghoont[data-f="0"],#ghoont[data-f="2"]{--b:#F5EDDF;--c:#2C1A10;--k:#2C1A10}
+#halka{--b:#E6EDE8;--c:#143A2A;--k:#143A2A}
+#journal{--b:var(--paper);--c:#1D2F2C;--k:#1D2F2C}
+.steps li{border-top:1px solid #D9774B}
+.sr{background:var(--ink)}.sr h2{color:var(--paper)}
+.btn{border-width:1.5px;font-weight:550}
+/* contributor + back page */
+.about{background:var(--ink)}
+.about .kick{color:#A9A39A}.about dt{color:#A9A39A}
+.about dl div{border-top:1px solid rgba(242,238,230,.28)}
+.about dl div:first-child dd::first-letter{color:inherit;font-family:"Instrument Serif",serif}
+.about .say::before{color:#A9A39A;font-family:"Instrument Serif",serif}
+.fin h2{color:var(--paper);font-size:clamp(96px,17vw,320px);letter-spacing:-.03em}
+.fin h2 span{color:#A9A39A}
+.mail:hover{color:#A9A39A}
+.toTop{background:var(--paper);color:var(--ink);box-shadow:0 4px 14px rgba(0,0,0,.18)}
+dialog button{background:var(--paper);color:var(--ink)}
+@media (max-width:860px){#halide .tt,#space .tt,#pannacea .tt,#unplugged .tt,#ghoont .tt,#halka .tt,#journal .tt{font-size:clamp(54px,15vw,96px)}.fin h2{font-size:24vw}}
 </style>
 </head>
 <body>
@@ -309,7 +368,7 @@ dialog button{position:fixed;top:14px;right:14px;min-height:46px;padding:8px 20p
 <section class="contents" id="contents">
   <div>
     <h2>Contents</h2>
-    <p class="intro">Seven projects by one designer. Each one starts from an idea in everyday life and grows into a name, a pack and a launch.</p>
+    <p class="intro">Mansi More is a graphic designer in Mumbai working in <a href="#halide">branding</a>, <a href="#pannacea">packaging</a>, <a href="#space">editorial design</a>, <a href="#unplugged">advertising</a> and <a href="#unplugged">UI/UX</a>. Seven projects, each starting from an idea in everyday life.</p>
     <h3>Features</h3>
     <ol>
       <li><a href="#halide"><i>p. 04</i><b>HALIDE</b><span>Branding, packaging</span></a></li>
