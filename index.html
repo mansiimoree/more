@@ -15,7 +15,7 @@
 <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/bodoni-moda.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-/* IDEA     A magazine with one contributor. Cover, contents (with a free sticker sheet), four features,
+/* IDEA     A magazine with one contributor. Cover, contents (with a preview frame), four features,
             three short reads, the contributor page, and a back page that asks "Want MORE?".
    SYSTEM   Constant: Bodoni Moda + Archivo, magazine yellow, a section line and page number opening
             every project, hard colour cuts between pages.
@@ -76,7 +76,7 @@ p,li,dd{text-wrap:pretty}
 @keyframes come{from{opacity:0}to{opacity:1}}
 
 
-/* ---------- contents, with a free sticker sheet ---------- */
+/* ---------- contents, with a frame that previews each project ---------- */
 .contents{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,6vw,110px);padding:clamp(64px,8vw,130px) var(--pad);background:var(--y);color:var(--navy);overflow:clip}
 .contents h2{font:560 clamp(56px,8vw,140px)/.9 "Bodoni Moda",serif;letter-spacing:-.035em}
 .contents .intro{font:540 clamp(21px,1.9vw,30px)/1.25 "Bodoni Moda",serif;letter-spacing:-.01em;max-width:22em;margin:22px 0 clamp(28px,3vw,48px)}
@@ -88,13 +88,9 @@ p,li,dd{text-wrap:pretty}
 .contents li a b{font:600 clamp(20px,1.7vw,27px)/1.15 "Bodoni Moda",serif;letter-spacing:-.015em}
 .contents li a span{font-size:15px;text-align:right}
 .contents li a:hover,.contents li a:focus-visible{background:var(--navy);color:var(--y);box-shadow:-10px 0 var(--navy),10px 0 var(--navy)}
-.sheet{position:relative;align-self:stretch;min-height:520px;border-radius:18px;background:#fff;box-shadow:0 1px 0 rgba(0,0,0,.08),0 18px 40px rgba(19,40,61,.18);background-image:radial-gradient(#e7e1cf 1.2px,transparent 1.5px);background-size:22px 22px;touch-action:none}
-.sheet p{position:absolute;left:22px;top:18px;right:22px;display:flex;justify-content:space-between;gap:12px;font-weight:650;font-size:15px;color:var(--navy)}
-.sheet p span{font-weight:450}
-.st{position:absolute;left:0;top:0;display:block;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-user-drag:none;will-change:transform}
-.st img{width:100%;pointer-events:none;filter:drop-shadow(0 2px 2px rgba(19,40,61,.25));transition:transform .3s cubic-bezier(.3,1.6,.5,1),filter .2s}
-.st:hover img{transform:scale(1.06)}
-.st.held{cursor:grabbing}.st.held img{transform:scale(1.12);filter:drop-shadow(0 18px 14px rgba(19,40,61,.3))}
+.peek{position:sticky;top:clamp(20px,4vw,60px);align-self:start;margin:0}
+.peek img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:4px;background:var(--navy);transition:opacity .25s}
+.peek figcaption{margin-top:12px;font:540 clamp(17px,1.3vw,21px) "Bodoni Moda",serif}
 
 /* ---------- every project opens like a magazine section ---------- */
 .pg{position:relative;padding:clamp(70px,8vw,130px) 0 clamp(70px,8vw,120px);background:var(--b);color:var(--c);overflow:clip}
@@ -259,7 +255,7 @@ dialog button{position:fixed;top:14px;right:14px;min-height:46px;padding:8px 20p
   .contents,.lede,.two,.two.mid,.about{grid-template-columns:minmax(0,1fr)}
   .lede ul{justify-self:start;text-align:left}
   .facts,.facts.two-col,.steps,.grid2,.about dl{grid-template-columns:minmax(0,1fr)}
-  .sheet{min-height:460px}
+  .peek{display:none}
   .climbwrap{overflow-x:auto;margin-inline:calc(var(--pad)*-1);padding-inline:var(--pad)}
   .climbwrap .climb{width:880px;max-width:none}
   .glass{margin:auto}
@@ -328,9 +324,7 @@ dialog button{position:fixed;top:14px;right:14px;min-height:46px;padding:8px 20p
       <li><a href="#journal"><i>p. 70</i><b>The Vintage Chapter</b><span>Packaging, product</span></a></li>
     </ol>
   </div>
-  <div class="sheet" id="sheet" aria-label="Sticker sheet: drag the stickers, or tap one to open its project">
-    <p>Free sticker sheet<span>Peel one off. Tap to read.</span></p>
-  </div>
+  <figure class="peek" aria-hidden="true"><img id="peekImg" src="img/hal-pack.webp" alt=""><figcaption id="peekCap">HALIDE · p. 04</figcaption></figure>
 </section>
 
 <!-- ================= FEATURE: HALIDE ================= -->
@@ -557,26 +551,13 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),rnd=(a,b)=>a+Math.random()*(b-a);
 
-/* ---------- sticker sheet: drag a sticker, tap it to go to the project ---------- */
-const sheet=$('#sheet');
-const ST=[
-  ['st-halide','#halide','HALIDE',.24,.30,.22,-8],['st-space','#space','How to Be Human in Space',.68,.28,.24,7],
-  ['st-pannacea','#pannacea','Pannacea',.30,.62,.24,0],['st-unplugged','#unplugged','Unplugged Altitude',.74,.62,.22,-5],
-  ['st-can2','#ghoont','Ghoont',.52,.48,.11,12],['st-halka','#halka','Halka',.18,.86,.24,6],['st-journal','#journal','The Vintage Chapter',.78,.88,.19,-9]];
-let z=5;
-const stickers=ST.map(([src,href,label,x,y,w,r])=>{
-  const a=document.createElement('a');a.className='st';a.href=href;a.setAttribute('aria-label',label);a.draggable=false;
-  a.innerHTML=`<img src="img/${src}.webp" alt="" draggable="false">`;sheet.appendChild(a);
-  const s={a,x:0,y:0,r,fx:x,fy:y,fw:w};let sx,sy,moved=0,held=false;
-  a.addEventListener('pointerdown',e=>{if(e.button)return;held=true;moved=0;a.setPointerCapture(e.pointerId);sx=e.clientX;sy=e.clientY;a.classList.add('held');a.style.zIndex=++z});
-  a.addEventListener('pointermove',e=>{if(!held)return;const dx=e.clientX-sx,dy=e.clientY-sy;sx=e.clientX;sy=e.clientY;moved+=Math.abs(dx)+Math.abs(dy);
-    const W=sheet.clientWidth,H=sheet.clientHeight,ww=a.offsetWidth,hh=a.offsetHeight;s.x=clamp(s.x+dx,-ww*.3,W-ww*.7);s.y=clamp(s.y+dy,30,H-hh*.6);s.r+=dx*.04;put(s)});
-  const up=()=>{held=false;a.classList.remove('held')};a.addEventListener('pointerup',up);a.addEventListener('pointercancel',up);
-  a.addEventListener('click',e=>{if(moved>6)e.preventDefault()});
-  return s});
-const put=s=>s.a.style.transform=`translate(${s.x}px,${s.y}px) rotate(${s.r.toFixed(1)}deg)`;
-function placeStickers(){const W=sheet.clientWidth,H=sheet.clientHeight,small=W<520;stickers.forEach(s=>{const w=s.fw*W*(small?1.15:1);s.a.style.width=w+'px';
-  const h=s.a.offsetHeight||w;s.x=s.fx*W-w/2;s.y=clamp(s.fy*H-h/2,36,H-h);put(s)})}
+/* ---------- contents: the frame shows the project you point at ---------- */
+const peekImg=$('#peekImg'),peekCap=$('#peekCap');
+const PEEK={'#halide':'hal-pack','#space':'spa-01','#pannacea':'pan-photo','#unplugged':'unp-01','#ghoont':'ghoont-range','#halka':'halka-garden','#journal':'journal-front'};
+Object.values(PEEK).forEach(n=>{const i=new Image();i.src=`img/${n}.webp`});
+$$('.contents li a').forEach(a=>{const show=()=>{const n=PEEK[a.getAttribute('href')];if(!n||peekImg.src.endsWith(n+'.webp'))return;
+  peekImg.style.opacity=0;setTimeout(()=>{peekImg.src=`img/${n}.webp`;peekCap.textContent=a.querySelector('b').textContent+' · '+a.querySelector('i').textContent;peekImg.style.opacity=1},140)};
+  a.addEventListener('pointerenter',show);a.addEventListener('focus',show)});
 
 /* ---------- HALIDE: the engraving develops as the panel passes ---------- */
 const silver=$('#silver'),eng=$('#eng'),dayN=$('#dayN'),daySay=$('#daySay');
@@ -651,8 +632,7 @@ const toTop=$('#toTop'),contents=$('#contents'),fin=$('#fin');
 /* ---------- one scroll loop ---------- */
 function frame(){develop();drawRoute();const c=contents.getBoundingClientRect(),f=fin.getBoundingClientRect();toTop.classList.toggle('on',c.bottom<0&&f.top>innerHeight*.5)}
 let tick=false;addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(()=>{tick=false;frame()})}},{passive:true});
-let lw=0;const rs=()=>{if(innerWidth!==lw){lw=innerWidth;placeStickers()}frame()};addEventListener('resize',rs);
-document.fonts.ready.then(rs);addEventListener('load',()=>{lw=0;rs()});rs();
+addEventListener('resize',frame);frame();
 }
 </script>
 </body>
