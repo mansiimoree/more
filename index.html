@@ -217,10 +217,6 @@ p,li,dd{text-wrap:pretty}
 /* 07 THE VINTAGE CHAPTER */
 #journal{--o:#7ED3C8;--oi:#17302D;--b:#F2EEE6;--c:#1D2F2C}
 #journal .tt{font:italic 400 100px/.92 "Instrument Serif",serif;letter-spacing:-.02em}
-.box{position:relative;height:78%;aspect-ratio:930/1315;padding:0;border:0;background:none;perspective:1800px}
-.box>span{display:block;position:absolute;inset:0;transform-style:preserve-3d;transform:rotateY(var(--ry,0deg));transition:transform 1s cubic-bezier(.3,.7,.2,1)}
-.box img{position:absolute;inset:0;width:100%;height:100%;backface-visibility:hidden;-webkit-backface-visibility:hidden}
-.box img+img{transform:rotateY(180deg)}
 
 /* ---------- each big project has its own composition ---------- */
 .play{position:absolute;z-index:2;width:52px;height:52px;margin:-26px 0 0 -26px;padding:0;border:0;border-radius:50%;background:#F3E6D8;color:#17100C;display:grid;place-items:center;transition:transform .25s ease}
@@ -229,8 +225,6 @@ p,li,dd{text-wrap:pretty}
 .play i{width:0;height:0;margin-left:4px;border:9px solid transparent;border-left:15px solid currentColor;border-right:0}
 .play.on i{width:14px;height:16px;margin:0;border:solid currentColor;border-width:0 5px}
 .hit{cursor:pointer}
-.box{touch-action:pan-y;cursor:grab}.box.drag{cursor:grabbing}.box.drag>span{transition:none}
-.box{animation:bob 7s ease-in-out infinite alternate}@keyframes bob{from{transform:translateY(5px)}to{transform:translateY(-7px)}}
 .markp{display:grid;place-items:center;background:#17301B;min-height:0}
 .markp svg{width:auto;height:62%;max-width:70%;overflow:visible}
 .markp .fz circle{animation:fz 5s ease-in-out infinite alternate}
@@ -278,6 +272,20 @@ p,li,dd{text-wrap:pretty}
 .now{margin-top:.5em;font-weight:650}
 .about>img{display:block;width:min(100%,500px);height:auto;justify-self:center;margin-bottom:-14px}
 
+/* a real box: six faces. --w and --d (px) are set by script */
+.box{position:relative;height:78%;aspect-ratio:938/1300;perspective:1900px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.box.drag{cursor:grabbing}
+.cube{position:absolute;inset:0;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;transform:rotateX(-3.5deg) rotateY(-28deg);will-change:transform}
+.s{position:absolute;display:block;background:#121213;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+.s img{display:block;width:100%;height:100%;pointer-events:none}
+.s::after{content:"";position:absolute;inset:0;background:#000;opacity:var(--s,0)}
+.f,.k{inset:0}.f{transform:translateZ(calc(var(--d)/2))}.k{transform:rotateY(180deg) translateZ(calc(var(--d)/2))}
+.r,.l{top:0;bottom:0;left:calc(50% - var(--d)/2);width:var(--d);background:linear-gradient(#3F8791 3%,#1a1a1b 3%)}
+.r{transform:rotateY(90deg) translateZ(calc(var(--w)/2))}.l{transform:rotateY(-90deg) translateZ(calc(var(--w)/2))}
+.t,.b{left:0;right:0;top:calc(50% - var(--d)/2);height:var(--d)}
+.t{transform:rotateX(90deg) translateZ(calc(var(--h)/2))}.b{transform:rotateX(-90deg) translateZ(calc(var(--h)/2))}
+.floor{position:absolute;left:-6%;right:-6%;bottom:-8.5%;height:9%;border-radius:50%;background:radial-gradient(closest-side,rgba(10,40,36,.42),transparent);z-index:-1}
+
 @media (max-width:860px){
   .about{grid-template-columns:minmax(0,1fr);padding-top:64px;gap:0}.who{padding-bottom:40px}.about>img{width:78%}
   
@@ -287,7 +295,7 @@ p,li,dd{text-wrap:pretty}
   .lb{margin-bottom:26px;font-size:14px}
   .tt{margin-bottom:16px}
   .hero{height:auto;aspect-ratio:4/5;max-height:76svh;width:100%}
-  .cutout{aspect-ratio:1/1.02}
+  .cutout{aspect-ratio:1/1.02}#journal .box{height:80%;margin-bottom:3%}
   .cans{height:auto;padding-inline:14px}.cans button,.cans button:nth-child(2){height:auto;flex:0 1 33%}.cans button:nth-child(2){flex-basis:35.4%}.cans img{width:100%;height:auto}.box{height:88%}
   #pannacea .tt{margin-bottom:26px}#journal .tt{margin-bottom:24px}
   #halide .photo{-webkit-mask-image:linear-gradient(#000 80%,transparent);mask-image:linear-gradient(#000 80%,transparent)}
@@ -518,7 +526,7 @@ dialog button{background:var(--paper);color:var(--ink)}
       <div class="ttl"><h2 class="tt"><span>The Vintage</span><span>Chapter</span></h2>
       <p class="line">A craft and journaling box for Unwynd.</p></div>
     </div>
-    <figure class="hero cutout" data-fx="none"><canvas class="amb" aria-hidden="true"></canvas><button class="box" id="box" type="button" aria-label="The Vintage Chapter box. Drag or tap to turn it"><span><img src="img/box-front.webp" width="930" height="1315" alt="Front of the box, The Vintage Chapter"><img src="img/box-back.webp" width="930" height="1315" alt="Back of the box"></span></button></figure>
+    <figure class="hero cutout" data-fx="none"><canvas class="amb" aria-hidden="true"></canvas><div class="box" id="box" role="button" tabindex="0" aria-label="The Vintage Chapter box, front and back. Drag or use the arrow keys to turn it"><div class="cube" id="cube"><i class="s f"><img src="img/kit-front.webp" width="938" height="1300" alt="Front of the box" draggable="false"></i><i class="s k"><img src="img/kit-back.webp" width="1010" height="1400" alt="Back of the box" draggable="false"></i><i class="s r"></i><i class="s l"></i><i class="s t"><img src="img/kit-top.webp" width="938" height="206" alt="" draggable="false"></i><i class="s b"></i></div><i class="floor"></i></div></figure>
   </header>
   
   <div class="cta"><button class="see" type="button" aria-expanded="false" aria-controls="journal-more"><span>See the project</span><i aria-hidden="true"></i></button></div>
@@ -697,13 +705,20 @@ const cans=$('#cans'),canB=$$('#cans button');
 canB.forEach(b=>b.onclick=()=>{b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');fizzUp(b,26)});
 if(!calm){cans.classList.add('pre');arrive($('#ghoont .hero'),.25,()=>{cans.classList.remove('pre');setTimeout(()=>canB.forEach(b=>fizzUp(b,9)),500)})}
 $('#halka .hit').addEventListener('click',e=>{const a=ambOf('halka'),r=a.c.getBoundingClientRect();a.s.br.push({x:(e.clientX-r.left)*a.s.d,y:(e.clientY-r.top)*a.s.d,t:0})});
-{const b=$('#box');let ry=0,x0=0,r0=0,mv=0,down=false;const set=v=>{ry=v;b.style.setProperty('--ry',v.toFixed(1)+'deg')};
-  b.addEventListener('pointerdown',e=>{down=true;x0=e.clientX;r0=ry;mv=0});
-  b.addEventListener('pointermove',e=>{if(!down)return;const d=e.clientX-x0;mv=Math.max(mv,Math.abs(d));if(mv>6){if(!b.classList.contains('drag')){b.classList.add('drag');try{b.setPointerCapture(e.pointerId)}catch(_){}}set(r0+d*.75)}});
-  const up=()=>{if(!down)return;down=false;b.classList.remove('drag');if(mv>6){const d=ry-r0;set(r0+(Math.abs(d)>40?Math.sign(d)*Math.max(180,Math.round(Math.abs(d)/180)*180):0))}};
-  ['pointerup','pointercancel'].forEach(n=>b.addEventListener(n,up));
-  b.addEventListener('click',()=>{if(mv>6){mv=0;return}set(Math.round(ry/180)*180+180)});
-  arrive($('#journal .hero'),.35,()=>{if(ry===0){set(-52);setTimeout(()=>{if(!down&&ry===-52)set(0)},620)}})}
+/* the box turns like a shop turntable, slowing down on the front and the back; a swipe spins it */
+{const b=$('#box'),cu=$('#cube'),B={a:-24,v:0,on:false,down:false,last:0,x:0,mv:0,hold:0},[f,k,rr,l]=['.f','.k','.r','.l'].map(q=>cu.querySelector(q)),RAD=Math.PI/180;
+  const size=()=>{const w=b.clientWidth,h=b.clientHeight;cu.style.setProperty('--w',w+'px');cu.style.setProperty('--h',h+'px');cu.style.setProperty('--d',(w*.22).toFixed(1)+'px')};
+  const fl=b.querySelector('.floor');const put=()=>{fl.style.transform=`scaleX(${(.25+.75*Math.abs(Math.cos(B.a*RAD))).toFixed(3)})`;cu.style.transform=`rotateX(-3.5deg) rotateY(${B.a.toFixed(2)}deg)`;[[f,0],[rr,90],[k,180],[l,-90]].forEach(([e,o])=>{const n=B.a+o;e.style.setProperty('--s',clamp(.42*(1-Math.cos((n+18)*RAD)),0,.5).toFixed(3))})};
+  const step=t=>{if(!B.on)return;requestAnimationFrame(step);const dt=Math.min(50,t-B.last);if(dt<14)return;B.last=t;if(B.down)return;
+    const c=Math.cos(2*(B.a+24)*RAD),base=.045*(1-.72*c);B.v+=(base*(B.dir||1)-B.v)*(1-Math.pow(.9985,dt));B.a+=B.v*dt;put()};
+  size();put();new ResizeObserver(size).observe(b);
+  if(!calm)new IntersectionObserver(e=>{const v=e[0].isIntersecting;if(v&&!B.on){B.on=true;B.last=performance.now();requestAnimationFrame(step)}else if(!v)B.on=false}).observe(b);
+  let pt=0;b.addEventListener('pointerdown',e=>{B.down=true;B.x=e.clientX;B.mv=0;B.v=0;pt=performance.now();b.setPointerCapture(e.pointerId)});
+  b.addEventListener('pointermove',e=>{if(!B.down)return;const d=e.clientX-B.x,n=performance.now(),dt=Math.max(8,n-pt);B.mv+=Math.abs(d);if(B.mv>3)b.classList.add('drag');B.a+=d*.6;B.v=B.v*.4+d*.6/dt*.6;B.x=e.clientX;pt=n;put()});
+  const up=()=>{if(!B.down)return;B.down=false;b.classList.remove('drag');if(B.mv<=6){B.v=(B.dir||1)*.55}else{if(performance.now()-pt>90)B.v=0;B.v=clamp(B.v,-1.4,1.4);if(Math.abs(B.v)>.05)B.dir=Math.sign(B.v)}};
+  b.addEventListener('pointerup',up);b.addEventListener('pointercancel',up);
+  b.addEventListener('keydown',e=>{const d={ArrowLeft:-1,ArrowRight:1,Enter:1,' ':1}[e.key];if(d){e.preventDefault();B.dir=d;if(calm){B.a+=d*45;put()}else B.v=d*.4}})}
+
 
 /* ---------- SPACE: the astronaut. Floats beside the title; drag or throw him and he tumbles, bounces and drifts home ---------- */
 const man=$('#man'),mop=man.parentNode,M={x:0,y:0,r:-10,vx:0,vy:0,vr:.05,hx:0,hy:0,w:60,h:95,t:0,held:false,on:false};
