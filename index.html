@@ -211,8 +211,18 @@ p,li,dd{text-wrap:pretty}
 @keyframes shake{15%{transform:translateY(-3%) rotate(-5deg)}32%{transform:translateY(-4%) rotate(5deg)}49%{transform:translateY(-3%) rotate(-4deg)}66%{transform:translateY(-2%) rotate(3deg)}83%{transform:rotate(-1.5deg)}}
 
 /* 06 HALKA */
-#halka{--o:#0B3B28;--oi:#DCEADF;--b:#E6EDE8;--c:#143A2A}
-#halka .tt{font:800 100px/.86 "Archivo",sans-serif;font-stretch:112%;letter-spacing:-.04em}
+#halka{--o:#5B0F28;--oi:#CFE0EC;--b:#CFE0EC;--c:#4B0B20}
+#halka .tt{line-height:0}
+#halka .tt svg{display:block;height:1em;width:auto;fill:currentColor}
+/* the pendant hangs from its chain; the blue behind it is the page, so it can swing freely */
+.hang{background:#BACDDC}
+.hang img{display:block;height:100%;width:auto;max-width:none;margin:0 auto;transform-origin:52.43% 0;will-change:transform}
+.decks{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(14px,1.5vw,24px)}
+.decks a{display:block;color:inherit;text-decoration:none}
+.decks img{display:block;width:100%;height:auto;border-radius:3px}
+.decks b{display:block;margin-top:14px;font:650 16px/1.3 "Archivo",sans-serif;text-wrap:balance}
+.decks small{display:block;margin-top:4px;font:450 15px/1.4 "Archivo",sans-serif;opacity:.8}
+.decks a:hover b,.decks a:focus-visible b{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px}
 
 /* 07 THE VINTAGE CHAPTER */
 #journal{--o:#7ED3C8;--oi:#17302D;--b:#F2EEE6;--c:#1D2F2C}
@@ -305,6 +315,7 @@ p,li,dd{text-wrap:pretty}
   .duo,.facts{grid-template-columns:minmax(0,1fr)}
   .facts{gap:18px}
   .strip .pic{width:84vw}.arrows{display:none}
+  .decks{grid-template-columns:minmax(0,1fr);gap:16px}.decks a{display:grid;grid-template-columns:minmax(0,42%) minmax(0,1fr);gap:0 16px;align-items:center}.decks b{margin-top:0}
   .climb .nm{display:none}.climb .alt{font-size:56px}.climb circle.o{r:20px}
 }
 
@@ -404,7 +415,7 @@ dialog button{background:var(--paper);color:var(--ink)}
     <h3>Short reads</h3>
     <ol>
       <li><a href="#ghoont"><i>p. 58</i><b>Ghoont</b><span>Brand identity</span></a></li>
-      <li><a href="#halka"><i>p. 64</i><b>Halka</b><span>Digital marketing</span></a></li>
+      <li><a href="#halka"><i>p. 64</i><b>Halka</b><span>Packaging, marketing</span></a></li>
       <li><a href="#journal"><i>p. 70</i><b>The Vintage Chapter</b><span>Packaging, product</span></a></li>
     </ol>
   </div>
@@ -505,16 +516,16 @@ dialog button{background:var(--paper);color:var(--ink)}
 <section class="pj quick flip" id="halka">
   <header class="op">
     <div class="tx">
-      <p class="lb"><span>Digital marketing and pack design</span><span>p. 64</span></p>
-      <div class="ttl"><h2 class="tt"><span>Halka</span></h2>
+      <p class="lb"><span>Identity, packaging and digital marketing</span><span>p. 64</span></p>
+      <div class="ttl"><h2 class="tt" aria-label="Halka"><span><svg viewBox="0 0 1046.4 247.1" aria-hidden="true"><path d="M74.2 241.6L0 241.6L0 8.2L74.2 8.2ZM264.8 241.6L190.7 241.6L190.7 8.2L264.8 8.2ZM37.8 92.2L222.5 92.2L222.5 152.1L37.8 152.1ZM456.4 241.6L458.3 191.4L457.4 183.4L457.4 136.6C457.4 123.8 452.6 114.1 443.1 107.4C433.6 100.7 418.7 97.4 398.4 97.4C380.7 97.4 364.6 99.5 350.1 103.7C335.5 107.9 322.2 112.6 310.1 117.8L315.3 80.7C322 77.4 329.8 74.3 338.8 71.2C347.7 68.2 357.8 65.6 369 63.6C380 61.5 392.3 60.5 405.7 60.5C424.4 60.5 440.1 62.6 452.8 66.8C465.5 71 475.5 76.7 482.9 84C490.4 91.4 495.7 100 498.8 109.8C502.1 119.4 503.7 129.8 503.7 141L503.7 241.6ZM372.2 247.1C349.2 247.1 331.4 242.6 318.7 233.4C306.1 224.3 299.7 211.4 299.7 194.7L299.7 192.9C299.7 173.9 307.1 160.1 321.8 151.6C336.4 143.2 358.4 137.9 387.8 135.7L461.4 130.4L462.3 159.3L391.2 165.1C374.4 166.5 362.8 168.8 356.4 172.1C349.8 175.3 346.5 180.7 346.5 188.1L346.5 189.2C346.5 196 349.8 201.3 356.4 205.1C362.8 208.8 372.6 210.6 385.8 210.6C399.4 210.6 411.1 208.8 421 205.1C431 201.3 439.2 196.3 445.5 190.1C451.7 183.9 456 177.2 458.5 170L465.8 197.4L456.3 197.4C453.7 206.3 449.3 214.5 442.9 221.9C436.5 229.5 427.6 235.6 416.3 240.2C404.8 244.8 390.1 247.1 372.2 247.1ZM555.3 241.6L555.3 0.4L584.7 0.4L584.7 241.6ZM811 241.6L691 155.3L659.9 155.3L659.9 141.4L691 141.4L806.4 67.4L830.7 67.4L702.5 150.5L702.5 145L835.4 241.6ZM647.1 241.6L647.1 0L663.6 0L663.6 241.6ZM1039.5 241.6L1040.2 183.4L1039.6 180.8L1039.6 135C1039.6 114.2 1033.3 98 1020.6 86.6C1007.9 75.1 988.4 69.4 962.2 69.4C941.6 69.4 923.8 72.3 908.9 78.2C894 84 881.9 90.2 872.5 96.8L873.4 89.3C878.2 85.8 884.6 82 892.8 78C900.8 74 910.6 70.5 922.2 67.6C933.8 64.7 947.1 63.2 962.2 63.2C976.4 63.2 988.9 64.8 999.5 68.1C1009.9 71.4 1018.7 76.2 1025.8 82.4C1032.7 88.6 1037.9 96.1 1041.3 105C1044.7 113.8 1046.4 123.8 1046.4 135L1046.4 241.6ZM939.7 246.2C916.2 246.2 897.7 242.1 884 234C870.3 225.7 863.4 213.5 863.4 197.4L863.4 194.7C863.4 178 870.3 166 884.2 158.7C898.1 151.3 921 146.5 952.9 144.3L1042.2 138.3L1042.2 143.7L953.8 150C923.8 152 902.4 156.3 889.5 162.9C876.7 169.5 870.3 180.2 870.3 195.1L870.3 197.1C870.3 211.3 876.7 222 889.5 229.2C902.2 236.4 919.3 240 940.8 240C959.9 240 976.6 236.8 990.9 230.5C1005.1 224.2 1016.6 215.7 1025.2 204.9C1033.9 194.2 1039.2 182.3 1041.3 169.1L1044.6 174.4L1042.6 174.4C1041.6 186.4 1037.1 197.8 1029 208.8C1020.9 219.9 1009.3 228.9 994.3 235.8C979.5 242.7 961.3 246.2 939.7 246.2ZM939.7 246.2"/></svg></span></h2>
       <p class="line">Light, refillable gel skincare for humid coastal cities.</p></div>
     </div>
-    <figure class="hero photo" data-fx="fog"><div class="hit"><img src="img/halka-garden.webp" width="1200" height="1501" alt="Halka bottle, dropper, jar and tube on a stone ledge in front of leaves" style="object-position:50% 70%" draggable="false"></div><canvas class="amb" aria-hidden="true"></canvas></figure>
+    <figure class="hero hang" data-fx="swing"><div class="hit"><img src="img/halka-pendant.webp" width="1296" height="1620" alt="The Halka sunscreen: a wet, dark red drop with a curled silver top, hanging from a chain" draggable="false"></div><canvas class="amb" aria-hidden="true"></canvas></figure>
   </header>
   
   <div class="cta"><button class="see" type="button" aria-expanded="false" aria-controls="halka-more"><span>See the project</span><i aria-hidden="true"></i></button></div>
   <div class="fold" id="halka-more" inert><div class="foldin"><div class="wrap">
-    <dl class="facts"><div><dt>The line</dt><dd>Built for 85% humidity. Proven at 6 pm.</dd></div><div><dt>The packs</dt><dd>A humidity gauge on every pack, marked at 85.</dd></div><div><dt>The work</dt><dd>A four part plan, from strategy to paid ads.</dd></div></dl><button class="pic"><img src="img/halka-packs.webp" width="2200" height="752" loading="lazy" alt="Four dark green Halka packs numbered 01 to 04, each with a humidity gauge marked at 85"></button><p class="more"><span class="cap">Pack images are mockups.</span><span class="lks"><a href="https://claude.ai/artifact/6CfcyhW4A1ACmNQdzfqUws" target="_blank" rel="noopener">Strategy</a><a href="https://claude.ai/artifact/LTCBxWaXCiN3AC1NHWb7uD" target="_blank" rel="noopener">Content</a><a href="https://claude.ai/artifact/5qFy4cXuExKCvdhSZEH7G6" target="_blank" rel="noopener">Search and PR</a><a href="https://claude.ai/artifact/KoRtEVa7VTpRbBGgbvC1Dh" target="_blank" rel="noopener">Paid ads</a></span></p>
+    <dl class="facts"><div><dt>The logo</dt><dd>Halka is Hindi for light, so each letter weighs less than the one before.</dd></div><div><dt>The packs</dt><dd>Colour stops at the 85% line. That is Mumbai’s average humidity in&nbsp;July.</dd></div><div><dt>The sunscreen</dt><dd>A refillable pendant for your bag, because SPF needs reapplying every two&nbsp;hours.</dd></div></dl><div class="duo"><button class="pic"><img src="img/halka-cities.webp" width="2000" height="1125" loading="lazy" alt="One logo in four city scripts: Devanagari, Tamil, Bengali and Malayalam, each going from heavy to light"></button><button class="pic"><img src="img/halka-range.webp" width="2000" height="1125" loading="lazy" alt="Four steps, four packs: gel cleanser, serum, gel moisturiser and SPF 50 gel, each a different shape"></button></div><div class="duo"><button class="pic"><img src="img/halka-bag.webp" width="2000" height="1125" loading="lazy" alt="The SPF pendant hanging from the handle of a cream bag"></button><button class="pic"><img src="img/halka-gauge.webp" width="2000" height="1125" loading="lazy" alt="The colour is the gauge: it stops at the 85 percent line on every pack, box and refill pouch"></button></div><div class="duo"><button class="pic"><img src="img/halka-shelter.webp" width="2000" height="1125" loading="lazy" alt="A bus shelter in three panels: anyone looks good at 9 AM, show us 6 PM"></button><button class="pic"><img src="img/halka-reel.webp" width="2000" height="1125" loading="lazy" alt="A fifteen second ad in five frames, from 85 percent humidity to the Halka logo"></button></div><div class="striphead"><h3>Read the full project</h3></div><ul class="decks"><li><a href="halka/halka-identity-and-packaging.pdf" target="_blank" rel="noopener"><img src="img/halka-deck-1.webp" width="800" height="450" loading="lazy" alt=""><span><b>Identity and packaging</b><small>50 pages, 10 MB</small></span></a></li><li><a href="halka/halka-strategy.pdf" target="_blank" rel="noopener"><img src="img/halka-deck-2.webp" width="800" height="450" loading="lazy" alt=""><span><b>Strategy</b><small>20 pages, 1 MB</small></span></a></li><li><a href="halka/halka-content-and-social.pdf" target="_blank" rel="noopener"><img src="img/halka-deck-3.webp" width="800" height="450" loading="lazy" alt=""><span><b>Content and social media</b><small>24 pages, 4 MB</small></span></a></li><li><a href="halka/halka-search-and-pr.pdf" target="_blank" rel="noopener"><img src="img/halka-deck-4.webp" width="800" height="450" loading="lazy" alt=""><span><b>Search and digital PR</b><small>29 pages, 3 MB</small></span></a></li><li><a href="halka/halka-paid-ads.pdf" target="_blank" rel="noopener"><img src="img/halka-deck-5.webp" width="800" height="450" loading="lazy" alt=""><span><b>Paid ads</b><small>29 pages, 5 MB</small></span></a></li></ul><p class="more"><span class="cap">Packs, photos and ads are mockups.</span></p>
     <button class="shut" type="button">Close</button>
   </div></div></div>
 </section>
@@ -578,7 +589,7 @@ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),rnd=(a,b)=>a+Math.random()*(b-a);
 
 /* ---------- contents: the frame shows the project you point at ---------- */
 const peekImg=$('#peekImg'),peekCap=$('#peekCap');
-const PEEK={'#halide':'hal-01','#space':'spa-01','#pannacea':'pan-hero','#unplugged':'unp-01','#ghoont':'ghoont-cans','#halka':'halka-garden','#journal':'journal-front'};
+const PEEK={'#halide':'hal-01','#space':'spa-01','#pannacea':'pan-hero','#unplugged':'unp-01','#ghoont':'ghoont-cans','#halka':'halka-shelf','#journal':'journal-front'};
 Object.values(PEEK).forEach(n=>{const i=new Image();i.src=`img/${n}.webp`});
 $$('.contents li a').forEach(a=>{const show=()=>{const n=PEEK[a.getAttribute('href')];if(!n||peekImg.src.endsWith(n+'.webp'))return;
   peekImg.style.opacity=0;setTimeout(()=>{peekImg.src=`img/${n}.webp`;peekCap.textContent=a.querySelector('b').textContent+' · '+a.querySelector('i').textContent;peekImg.style.opacity=1},140)};
@@ -678,13 +689,9 @@ const FX={
     if(!s.b){s.b=[];const n=clamp(w*h/s.d/s.d/8000,20,60);for(let i=0;i<n;i++)s.b.push(nb(true));s.n=n}
     x.clearRect(0,0,w,h);x.lineWidth=1.4*s.d;s.b=s.b.filter(b=>{b.y-=b.v*s.d;b.p+=.03;const X=b.x+Math.sin(b.p)*4*s.d,f=clamp(b.y/(h*.18),0,1);
       x.strokeStyle=`rgba(44,21,12,${.26*f})`;x.beginPath();x.arc(X,b.y,b.r*s.d,0,7);x.stroke();return b.y>-10});while(s.b.length<s.n)s.b.push(nb(false))},
-  fog(x,w,h,s){ // Halka: the photo is always clear; slow drops run down, and a touch leaves a soft breath
-    s.run=s.run||[];s.br=s.br||[];
-    if(Math.random()<.006&&s.run.length<3)s.run.push({x:rnd(w*.06,w*.94),y:rnd(0,h*.15),r:rnd(2.4,3.8),v:rnd(.7,1.4),tr:[]});
-    x.clearRect(0,0,w,h);
-    s.br=s.br.filter(b=>{b.t+=1/60;const G=1-Math.pow(1-Math.min(1,b.t/.8),3),al=.62*G*clamp((3-b.t)/2.1,0,1),R=Math.min(w,h)*(.14+.16*G);const g=x.createRadialGradient(b.x,b.y,R*.2,b.x,b.y,R);g.addColorStop(0,`rgba(230,239,233,${al})`);g.addColorStop(1,'rgba(230,239,233,0)');x.fillStyle=g;x.fillRect(b.x-R,b.y-R,R*2,R*2);return b.t<3});
-    s.run=s.run.filter(d=>{d.y+=d.v*s.d;d.tr.push([d.x,d.y]);if(d.tr.length>70)d.tr.shift();x.strokeStyle='rgba(255,255,255,.22)';x.lineCap='round';x.lineWidth=d.r*s.d;x.beginPath();d.tr.forEach(([X,Y],i)=>i?x.lineTo(X,Y):x.moveTo(X,Y));x.stroke();
-      x.fillStyle='rgba(255,255,255,.7)';x.beginPath();x.arc(d.x,d.y,d.r*s.d,0,7);x.fill();return d.y<h+20})},
+  swing(x,w,h,s,a){ // Halka: the pendant hangs from its chain and settles after each push
+    s.a=s.a||0;s.v=((s.v||0)-s.a*.0021)*.9935;s.a+=s.v;if(Math.abs(s.a)+Math.abs(s.v)*20<.02)s.a=s.v=0;
+    a.f.querySelector('img').style.transform=s.a?`rotate(${s.a.toFixed(3)}deg)`:''},
 };
 
 const amb=$$('.hero[data-fx]').map(f=>{const c=f.querySelector('.amb');return{f,c,x:c.getContext('2d'),fx:FX[f.dataset.fx],s:{},on:false}});
@@ -704,7 +711,8 @@ function fizzUp(b,n){const a=ambOf('ghoont'),r=a.c.getBoundingClientRect(),q=b.g
 const cans=$('#cans'),canB=$$('#cans button');
 canB.forEach(b=>b.onclick=()=>{b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');fizzUp(b,26)});
 if(!calm){cans.classList.add('pre');arrive($('#ghoont .hero'),.25,()=>{cans.classList.remove('pre');setTimeout(()=>canB.forEach(b=>fizzUp(b,9)),500)})}
-$('#halka .hit').addEventListener('click',e=>{const a=ambOf('halka'),r=a.c.getBoundingClientRect();a.s.br.push({x:(e.clientX-r.left)*a.s.d,y:(e.clientY-r.top)*a.s.d,t:0})});
+const sway=v=>{const s=ambOf('halka').s;s.v=clamp((s.v||0)+v,-.3,.3)};
+arrive($('#halka .hero'),.5,()=>sway(.2));$('#halka .hit').addEventListener('click',e=>{const r=e.currentTarget.getBoundingClientRect();sway(e.clientX<r.left+r.width/2?-.26:.26)});
 /* the box turns like a shop turntable, slowing down on the front and the back; a swipe spins it */
 {const b=$('#box'),cu=$('#cube'),B={a:-24,v:0,on:false,down:false,last:0,x:0,mv:0,hold:0},[f,k,rr,l]=['.f','.k','.r','.l'].map(q=>cu.querySelector(q)),RAD=Math.PI/180;
   const size=()=>{const w=b.clientWidth,h=b.clientHeight;cu.style.setProperty('--w',w+'px');cu.style.setProperty('--h',h+'px');cu.style.setProperty('--d',(w*.22).toFixed(1)+'px')};
