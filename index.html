@@ -728,7 +728,7 @@ precision highp float;out vec4 O;uniform sampler2D P,N,T,G;uniform vec2 R,V,sun;
 const vec2 PV=vec2(.52431,.01);
 vec2 rot(vec2 q){float s=sin(A),k=cos(A);return vec2(q.x*k+q.y*s,-q.x*s+q.y*k);}
 vec2 pu(vec2 q){q=rot(q);q.x/=cos(W);return PV+q*vec2(1.25,1.);}
-float pa(vec2 q,float l){vec2 u=pu(q);if(u.x<0.||u.x>1.||u.y<0.||u.y>1.)return 0.;return textureLod(P,u,l).a;}
+float pa(vec2 q,float l){vec2 u=pu(q);if(u.y<.001){u.y+=(floor(-u.y/.079)+1.)*.079;u.x=.5247+(u.x-.5247)/.76;}if(u.x<0.||u.x>1.||u.y<0.||u.y>1.)return 0.;return textureLod(P,u,l).a;}
 float ga(vec2 q){vec2 u=(q-B.xy)/B.zw;if(u.x<0.||u.x>1.||u.y<0.||u.y>1.)return 0.;return texture(G,u).r;}
 float h12(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
 float edge(float x,float a,float b,float s){return smoothstep(a-s,a+s,x)*(1.-smoothstep(b-s,b+s,x));}
