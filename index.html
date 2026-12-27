@@ -387,6 +387,9 @@ body{font-synthesis:none;color:var(--ink)}
 .mail:hover{color:#FFC526}
 dialog button{background:var(--paper);color:var(--ink)}
 
+/* The birth date sits on the back cover. Where the back cover is hidden, it shows here instead. */
+.dob{display:none}
+@media (max-width:760px),(max-aspect-ratio:1/1),(max-height:600px) and (min-aspect-ratio:1/1){.dob{display:inline}}
 </style>
 </head>
 <body>
@@ -400,7 +403,7 @@ dialog button{background:var(--paper);color:var(--ink)}
       <li><a href="#pannacea">Me, as a mango cooler<span>Pannacea</span></a></li>
       <li><a href="#contents">And four more inside<span>Contents</span></a></li>
     </ul>
-    <div class="bot"><span>Mumbai<br>Open to internships</span><svg class="bar" viewBox="0 -6 165 52" role="img" aria-label="Barcode reading Mansi More"><rect y="-6" width="165" height="52" fill="#fff"/><path d="M10 0h2v40h-2zM13 0h1v40h-1zM16 0h1v40h-1zM21 0h1v40h-1zM23 0h3v40h-3zM27 0h2v40h-2zM32 0h1v40h-1zM34 0h1v40h-1zM38 0h2v40h-2zM43 0h1v40h-1zM45 0h3v40h-3zM51 0h2v40h-2zM54 0h2v40h-2zM57 0h3v40h-3zM61 0h1v40h-1zM65 0h2v40h-2zM70 0h1v40h-1zM74 0h1v40h-1zM76 0h2v40h-2zM79 0h2v40h-2zM83 0h2v40h-2zM87 0h1v40h-1zM89 0h3v40h-3zM93 0h2v40h-2zM98 0h1v40h-1zM102 0h3v40h-3zM106 0h2v40h-2zM109 0h2v40h-2zM114 0h1v40h-1zM116 0h3v40h-3zM120 0h1v40h-1zM124 0h2v40h-2zM127 0h1v40h-1zM131 0h1v40h-1zM134 0h2v40h-2zM139 0h1v40h-1zM142 0h2v40h-2zM147 0h3v40h-3zM151 0h1v40h-1zM153 0h2v40h-2z" fill="#111"/></svg></div>
+    <div class="bot"><span>Mumbai<br>Open to internships<br>Born 24 June 2005</span><svg class="bar" viewBox="0 -6 165 52" role="img" aria-label="Barcode reading Mansi More"><rect y="-6" width="165" height="52" fill="#fff"/><path d="M10 0h2v40h-2zM13 0h1v40h-1zM16 0h1v40h-1zM21 0h1v40h-1zM23 0h3v40h-3zM27 0h2v40h-2zM32 0h1v40h-1zM34 0h1v40h-1zM38 0h2v40h-2zM43 0h1v40h-1zM45 0h3v40h-3zM51 0h2v40h-2zM54 0h2v40h-2zM57 0h3v40h-3zM61 0h1v40h-1zM65 0h2v40h-2zM70 0h1v40h-1zM74 0h1v40h-1zM76 0h2v40h-2zM79 0h2v40h-2zM83 0h2v40h-2zM87 0h1v40h-1zM89 0h3v40h-3zM93 0h2v40h-2zM98 0h1v40h-1zM102 0h3v40h-3zM106 0h2v40h-2zM109 0h2v40h-2zM114 0h1v40h-1zM116 0h3v40h-3zM120 0h1v40h-1zM124 0h2v40h-2zM127 0h1v40h-1zM131 0h1v40h-1zM134 0h2v40h-2zM139 0h1v40h-1zM142 0h2v40h-2zM147 0h3v40h-3zM151 0h1v40h-1zM153 0h2v40h-2z" fill="#111"/></svg></div>
   </div>
   <div class="spine" aria-hidden="true"><span>Mansi More</span><span>Portfolio 2026</span></div>
   <div class="front">
@@ -567,7 +570,7 @@ dialog button{background:var(--paper);color:var(--ink)}
 <section class="about" id="about">
   <div class="who"><p class="say">I start with one idea from everyday life and test it until it can carry a name, a pack and a launch.</p>
   <p class="can">Branding, packaging, editorial and advertising.<br>Illustrator, Photoshop, Figma, Canva and AI tools.</p>
-  <p class="can now">Open to internships.</p></div>
+  <p class="can now">Open to internships.<span class="dob"><br>Born 24 June 2005.</span></p></div>
 </section>
 
 <!-- ================= BACK PAGE ================= -->
